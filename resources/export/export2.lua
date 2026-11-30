@@ -402,13 +402,14 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 	local value = source[1]
 
 	if builtins[value] then
-		return {
-			kind = "builtin",
-			value = value,
-		}
+		return builtins[value]
 	elseif value == "table" then
 		return {
 			kind = "table",
+		}
+	elseif value == "function" then
+		return {
+			kind = "function",
 		}
 	else
 		return {
