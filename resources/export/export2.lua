@@ -211,13 +211,14 @@ local function isInMeta(source)
 	return relative ~= ".." and relative:sub(1, 3) ~= "../" and relative:sub(1, 3) ~= "..\\"
 end
 
-local primitives = {
-	["nil"] = true,
-	any = true,
-	boolean = true,
-	string = true,
-	number = true,
-	integer = true
+local builtins = {
+	["nil"] = { kind = "builtin", value = "nil" },
+	unknown = { kind = "builtin", value = "unknown" },
+	any = { kind = "builtin", value = "any" },
+	boolean = { kind = "builtin", value = "boolean" },
+	string = { kind = "builtin", value = "string" },
+	number = { kind = "builtin", value = "number" },
+	integer = { kind = "builtin", value = "integer" },
 }
 
 export.makeInferObject = setmetatable({}, {
@@ -229,18 +230,23 @@ export.makeInferObject = setmetatable({}, {
 })
 
 export.makeInferObject["builtin"] = function(source)
-	return {
-		kind = "builtin",
-		value = source.type,
-	}
+	if not builtins[source.type] then
+		error(string.format("MakeInferObject['builtin'] error: '%s' is not a builtin", source.type))
+	end
+
+	return builtins[source.type]
 end
 
---TODO: generates these iterating over primitives?
 export.makeInferObject["nil"] = export.makeInferObject["builtin"]
+
 export.makeInferObject["any"] = export.makeInferObject["builtin"]
+
 export.makeInferObject["boolean"] = export.makeInferObject["builtin"]
+
 export.makeInferObject["string"] = export.makeInferObject["builtin"]
+
 export.makeInferObject["number"] = export.makeInferObject["builtin"]
+
 export.makeInferObject["integer"] = export.makeInferObject["builtin"]
 
 export.makeInferObject["global"] = function(source)
@@ -252,10 +258,17 @@ export.makeInferObject["global"] = function(source)
 			print(export.inspect(source))
 		end ]]
 
-	if isInMeta(source) then
+	if builtins[source.name] then
+		return builtins[source.name]
+	--TODO: CHECK SOURCE
+	elseif source.name == "table" then
 		return {
-			kind = "builtin",
-			value = source.name,
+			kind = "table",
+		}
+	--TODO: CHECK SOURCE
+	elseif source.name == "function" then
+		return {
+			kind = "function",
 		}
 	else
 		return {
@@ -377,7 +390,6 @@ export.makeInferObject["doc.type"] = function(source, uri)
 	end
 end
 
-
 export.makeInferObject["doc.type.name"] = function(source, uri)
 	--[[ local generics = {}
 
@@ -389,7 +401,7 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 
 	local value = source[1]
 
-	if primitives[value] then
+	if builtins[value] then
 		return {
 			kind = "builtin",
 			value = value,
