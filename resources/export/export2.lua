@@ -211,6 +211,15 @@ local function isInMeta(source)
 	return relative ~= ".." and relative:sub(1, 3) ~= "../" and relative:sub(1, 3) ~= "..\\"
 end
 
+local primitives = {
+	["nil"] = true,
+	any = true,
+	boolean = true,
+	string = true,
+	number = true,
+	integer = true
+}
+
 export.makeInferObject = setmetatable({}, {
 	__index = function(_, k)
 		return function()
@@ -226,11 +235,13 @@ export.makeInferObject["builtin"] = function(source)
 	}
 end
 
+--TODO: generates these iterating over primitives?
 export.makeInferObject["nil"] = export.makeInferObject["builtin"]
+export.makeInferObject["any"] = export.makeInferObject["builtin"]
 export.makeInferObject["boolean"] = export.makeInferObject["builtin"]
 export.makeInferObject["string"] = export.makeInferObject["builtin"]
-export.makeInferObject["integer"] = export.makeInferObject["builtin"]
 export.makeInferObject["number"] = export.makeInferObject["builtin"]
+export.makeInferObject["integer"] = export.makeInferObject["builtin"]
 
 export.makeInferObject["global"] = function(source)
 	if source.cate ~= "type" then
@@ -350,11 +361,10 @@ export.makeInferObject["function"] = function(source, uri)
 	}
 end
 
--- TODO: UNION
 export.makeInferObject["doc.type"] = function(source, uri)
 	local types = {}
-	for _, tp in ipairs(source.types) do
-		types[#types + 1] = export.makeInferObject[tp.type](tp, uri)
+	for _, type_ in ipairs(source.types) do
+		types[#types + 1] = export.makeInferObject[type_.type](type_, uri)
 	end
 
 	if #types == 1 then
@@ -367,6 +377,7 @@ export.makeInferObject["doc.type"] = function(source, uri)
 	end
 end
 
+
 export.makeInferObject["doc.type.name"] = function(source, uri)
 	--[[ local generics = {}
 
@@ -378,7 +389,7 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 
 	local value = source[1]
 
-	if value == "nil" or value == "any" or value == "boolean" or value == "string" or value == "number" or value == "integer" then
+	if primitives[value] then
 		return {
 			kind = "builtin",
 			value = value,
