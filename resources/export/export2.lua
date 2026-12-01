@@ -445,18 +445,19 @@ export.makeInferObject["doc.type.array"] = function(source, uri)
 	}
 end
 
+--TODO: return { type: "generictypereference", type = type, parameters = parameters }
 export.makeInferObject["doc.type.sign"] = function(source, uri)
 	-- print(source.node.type, export.inspect())
-	local inferObject = export.makeInferObject[source.node.type](source.node)
+	local baseType = export.makeInferObject[source.node.type](source.node)
 
 	local parameters = {}
 	for i, sign in ipairs(source.signs or {}) do
 		parameters[i] = export.makeInferObject[sign.type](sign, uri)
 	end
 
-	inferObject.parameters = parameters
+	baseType.parameters = parameters
 
-	return inferObject
+	return baseType
 
 	--[[ local buf = {}
 	for i, sign in ipairs(source.signs) do
@@ -645,14 +646,7 @@ function export.inferObject(...)
 		local view = infer:view(wsRootUri)
 
 		if infer.views["any"] then
-			local sourceInfer = {
-				view = view,
-				type = {
-					kind = "builtin",
-					value = "any",
-				},
-			}
-			return sourceInfer, infer, source
+			return { view = view, type = builtins["any"] }, infer, source
 		end
 
 		--[[ if debug then
@@ -680,31 +674,13 @@ function export.inferObject(...)
 		end
 
 		if #types == 1 then
-			local sourceInfer = {
-				view = view,
-				type = types[1],
-			}
-			return sourceInfer, infer, source
+			return { view = view, type = types[1] }, infer, source
 		elseif #types > 1 then
-			local sourceInfer = {
-				view = view,
-				type = {
-					kind = "union",
-					types = types,
-				},
-			}
-			return sourceInfer, infer, source
+			return { view = view, type = { kind = "union", types = types } }, infer, source
 		end
 	end
 
-	local sourceInfer = {
-		view = "unknown",
-		type = {
-			kind = "builtin",
-			value = "unknown",
-		},
-	}
-	return sourceInfer, nil, nil
+	return { view = "unknown", type = builtins["unknown"] }, nil, nil
 end
 
 function export.followTypes(inferSource, inferObject, documentObjectField)
