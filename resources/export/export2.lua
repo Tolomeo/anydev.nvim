@@ -235,7 +235,7 @@ export.makeInferObject["builtin"] = function(source)
 		error(string.format("MakeInferObject['builtin'] error: '%s' is not a builtin", source.type))
 	end
 
-	return builtins[source.type]
+	return util.deepCopy(builtins[source.type])
 end
 
 export.makeInferObject["nil"] = export.makeInferObject["builtin"]
@@ -260,7 +260,7 @@ export.makeInferObject["global"] = function(source)
 		end ]]
 
 	if builtins[source.name] then
-		return builtins[source.name]
+		return util.deepCopy(builtins[source.name])
 	--TODO: CHECK SOURCE
 	elseif source.name == "function" then
 		return {
@@ -295,7 +295,7 @@ export.makeInferObject["table"] = function(source, uri)
 		return ("%s[]"):format(node)
 	end ]]
 
-	return builtins["table"]
+	return util.deepCopy(builtins["table"])
 	--[[ return {
 		kind = "table",
 	} ]]
@@ -399,7 +399,7 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 	local value = source[1]
 
 	if builtins[value] then
-		return builtins[value]
+		return util.deepCopy(builtins[value])
 	elseif value == "function" then
 		return {
 			kind = "function",
@@ -494,7 +494,7 @@ export.makeInferObject["doc.type.table"] = function(source, uri)
 		elseif field.name.type == "doc.type" then
 			kind = "index"
 			name = ("%s"):format(vm.getInfer(field.name):view(uri))
-		elseif type(field.name[1] == "string") then
+		elseif type(field.name[1]) == "string" then
 			kind = "property"
 			name = field.name[1]
 		else
@@ -644,7 +644,7 @@ function export.inferObject(...)
 
 		--TODO: if view == "any"
 		if infer.views["any"] then
-			return { view = view, type = builtins["any"] }, infer, source
+			return { view = view, type = util.deepCopy(builtins["any"]) }, infer, source
 		end
 
 		--[[ if debug then
@@ -655,21 +655,33 @@ function export.inferObject(...)
 		local typeNodes = {}
 
 		for typeNode in infer.node:eachObject() do
-			local typeNodeView = vm.getInfer(typeNode):view()
-			typeNodes[typeNodeView] = typeNode
+			--[[ local typeNodeView = vm.getInfer(typeNode):view()
+			typeNodes[typeNodeView] = typeNode ]]
+
+			if typeNode.hideView then
+				goto continue
+			end
+
+			local typeNodeView = vm.viewObject(typeNode, wsRootUri)
+
+			if typeNodeView then
+				typeNodes[typeNodeView] = typeNode
+			end
+
+			::continue::
 		end
 
 		local types = {}
 		local subViews = infer:getSubViews(wsRootUri) or {}
 
-		-- print("source subviews", export.inspect(subViews))
+		print("source subviews", export.inspect(subViews))
 
 		for _, subView in ipairs(subViews) do
-			--[[ if subView == "table" then
+			if subView == "table" then
 				local children = vm.getFields(source)
 
 				if not children then
-					table.insert(types, builtins["table"])
+					table.insert(types, util.deepCopy(builtins["table"]))
 					goto continue
 				end
 
@@ -680,7 +692,7 @@ function export.inferObject(...)
 				end
 
 				if #children == 0 then
-					table.insert(types, builtins["table"])
+					table.insert(types, util.deepCopy(builtins["table"]))
 					goto continue
 				end
 
@@ -691,22 +703,22 @@ function export.inferObject(...)
 				end
 
 				if #fields == 0 then
-					table.insert(types, builtins["table"])
+					table.insert(types, util.deepCopy(builtins["table"]))
 					goto continue
 				end
 
 				table.sort(fields, export.sortDoc)
 				table.insert(types, { kind = "table", fields = fields })
-			else ]]
-			local typeNode = typeNodes[subView]
-			local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
+			else
+				local typeNode = typeNodes[subView]
+				local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
 
-			if not nodeType then
-				goto continue
+				if not nodeType then
+					goto continue
+				end
+
+				table.insert(types, nodeType)
 			end
-
-			table.insert(types, nodeType)
-			-- end
 
 			::continue::
 		end
@@ -720,7 +732,7 @@ function export.inferObject(...)
 		end
 	end
 
-	return { view = "unknown", type = builtins["unknown"] }, nil, nil
+	return { view = "unknown", type = util.deepCopy(builtins["unknown"]) }, nil, nil
 end
 
 function export.followTypes(inferSource, inferObject, documentObjectField)
@@ -899,6 +911,7 @@ export.makeDocObject["setfield"] = function(source, init)
 	local doc = init
 
 	local field = source.field
+	local value = source.value
 
 	if field[1] == "__index" then
 		print(
@@ -922,7 +935,7 @@ export.makeDocObject["setfield"] = function(source, init)
 	doc.name = field[1]
 	doc.meta = export.documentObjectMeta(source)
 
-	local inferObject, _, inferSource = export.inferObject(source.field, source.value)
+	local inferObject, _, inferSource = export.inferObject(field, value)
 	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
 
 	-- debug = false
