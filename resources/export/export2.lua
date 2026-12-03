@@ -219,6 +219,7 @@ local builtins = {
 	string = { kind = "builtin", value = "string" },
 	number = { kind = "builtin", value = "number" },
 	integer = { kind = "builtin", value = "integer" },
+	table = { kind = "builtin", value = "table" },
 }
 
 export.makeInferObject = setmetatable({}, {
@@ -261,11 +262,6 @@ export.makeInferObject["global"] = function(source)
 	if builtins[source.name] then
 		return builtins[source.name]
 	--TODO: CHECK SOURCE
-	elseif source.name == "table" then
-		return {
-			kind = "table",
-		}
-	--TODO: CHECK SOURCE
 	elseif source.name == "function" then
 		return {
 			kind = "function",
@@ -299,9 +295,10 @@ export.makeInferObject["table"] = function(source, uri)
 		return ("%s[]"):format(node)
 	end ]]
 
-	return {
+	return builtins["table"]
+	--[[ return {
 		kind = "table",
-	}
+	} ]]
 end
 
 export.makeInferObject["function"] = function(source, uri)
@@ -403,10 +400,6 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 
 	if builtins[value] then
 		return builtins[value]
-	elseif value == "table" then
-		return {
-			kind = "table",
-		}
 	elseif value == "function" then
 		return {
 			kind = "function",
@@ -641,13 +634,13 @@ function export.inferObject(...)
 	local sources = { ... }
 	local wsRootUri = ws.rootUri
 
-	for i, source in ipairs(sources) do
+	for _, source in ipairs(sources) do
 		local infer = vm.getInfer(source)
 		local view = infer:view(wsRootUri)
 
-		print(i)
+		-- print(i)
 		-- print("source", export.inspect(source))
-		print("source view", view)
+		-- print("source view", view)
 
 		--TODO: if view == "any"
 		if infer.views["any"] then
@@ -669,18 +662,56 @@ function export.inferObject(...)
 		local types = {}
 		local subViews = infer:getSubViews(wsRootUri) or {}
 
-		print("source subviews", export.inspect(subViews))
+		-- print("source subviews", export.inspect(subViews))
 
 		for _, subView in ipairs(subViews) do
+			--[[ if subView == "table" then
+				local children = vm.getFields(source)
+
+				if not children then
+					table.insert(types, builtins["table"])
+					goto continue
+				end
+
+				for i = #children, 1, -1 do
+					if isInMeta(children[i]) then
+						table.remove(children, i)
+					end
+				end
+
+				if #children == 0 then
+					table.insert(types, builtins["table"])
+					goto continue
+				end
+
+				local fields = {}
+				for _, field in ipairs(children) do
+					local fieldDoc = export.documentObject(field)
+					table.insert(fields, fieldDoc)
+				end
+
+				if #fields == 0 then
+					table.insert(types, builtins["table"])
+					goto continue
+				end
+
+				table.sort(fields, export.sortDoc)
+				table.insert(types, { kind = "table", fields = fields })
+			else ]]
 			local typeNode = typeNodes[subView]
 			local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
 
-			if nodeType then
-				table.insert(types, nodeType)
+			if not nodeType then
+				goto continue
 			end
+
+			table.insert(types, nodeType)
+			-- end
+
+			::continue::
 		end
 
-		print("types", #types)
+		-- print("types", #types)
 
 		if #types == 1 then
 			return { view = view, type = types[1] }, infer, source
@@ -697,7 +728,7 @@ function export.followTypes(inferSource, inferObject, documentObjectField)
 
 	local inferObjectTypes = inferObject.type.kind == "union" and inferObject.type.types or { inferObject.type }
 
-	for _, inferObjectType in ipairs(inferObjectTypes) do
+	--[[ for _, inferObjectType in ipairs(inferObjectTypes) do
 		if
 			(inferObjectType.kind == "table" and not inferObjectType.fields)
 			or (inferObjectType.kind == "builtin" and inferObjectType.value == "table")
@@ -713,7 +744,7 @@ function export.followTypes(inferSource, inferObject, documentObjectField)
 				inferObjectType.value = "table"
 			end
 		end
-	end
+	end ]]
 
 	return inferObject
 end
@@ -814,17 +845,6 @@ export.makeDocObject["variable"] = function(source, init)
 	)
 
 	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
-	-- return export.documentObject(definitions[1])
-	--[[ local doc = util.tableMerge(init, export.documentObject(definitions[1]))
-
-	local definition = definitions[1]
-
-	doc.meta = export.documentObjectMeta(definition)
-
-	local docInfer = export.inferObject(definition)
-	doc.infer = export.followTypes(definition, docInfer)
-
-	return doc ]]
 end
 
 -- TODO: global types
@@ -1117,14 +1137,14 @@ export.serializeAndExport = function(docs, outputDir)
 
 		local jsons = { { name = parentName, doc = parent } }
 
-		if parent.infer.type.kind ~= "table" or not parent.infer.type.fields then
+		if parent.infer.type.kind ~= "table" then
 			return jsons
 		end
 
 		for i = #parent.infer.type.fields, 1, -1 do
 			local field = parent.infer.type.fields[i]
 
-			if field.infer.type.kind ~= "table" or not parent.infer.type.fields then
+			if field.infer.type.kind ~= "table" then
 				goto continue
 			end
 
