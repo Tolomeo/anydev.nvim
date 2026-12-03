@@ -641,10 +641,15 @@ function export.inferObject(...)
 	local sources = { ... }
 	local wsRootUri = ws.rootUri
 
-	for _, source in ipairs(sources) do
+	for i, source in ipairs(sources) do
 		local infer = vm.getInfer(source)
 		local view = infer:view(wsRootUri)
 
+		print(i)
+		-- print("source", export.inspect(source))
+		print("source view", view)
+
+		--TODO: if view == "any"
 		if infer.views["any"] then
 			return { view = view, type = builtins["any"] }, infer, source
 		end
@@ -664,6 +669,8 @@ function export.inferObject(...)
 		local types = {}
 		local subViews = infer:getSubViews(wsRootUri) or {}
 
+		print("source subviews", export.inspect(subViews))
+
 		for _, subView in ipairs(subViews) do
 			local typeNode = typeNodes[subView]
 			local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
@@ -672,6 +679,8 @@ function export.inferObject(...)
 				table.insert(types, nodeType)
 			end
 		end
+
+		print("types", #types)
 
 		if #types == 1 then
 			return { view = view, type = types[1] }, infer, source
@@ -804,7 +813,9 @@ export.makeDocObject["variable"] = function(source, init)
 		string.format("Global '%s' with an unexpected number of definitions received", source.name)
 	)
 
-	local doc = util.tableMerge(init, export.documentObject(definitions[1]))
+	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
+	-- return export.documentObject(definitions[1])
+	--[[ local doc = util.tableMerge(init, export.documentObject(definitions[1]))
 
 	local definition = definitions[1]
 
@@ -813,7 +824,7 @@ export.makeDocObject["variable"] = function(source, init)
 	local docInfer = export.inferObject(definition)
 	doc.infer = export.followTypes(definition, docInfer)
 
-	return doc
+	return doc ]]
 end
 
 -- TODO: global types
@@ -1106,14 +1117,14 @@ export.serializeAndExport = function(docs, outputDir)
 
 		local jsons = { { name = parentName, doc = parent } }
 
-		if parent.infer.type.kind ~= "table" then
+		if parent.infer.type.kind ~= "table" or not parent.infer.type.fields then
 			return jsons
 		end
 
 		for i = #parent.infer.type.fields, 1, -1 do
 			local field = parent.infer.type.fields[i]
 
-			if field.infer.type.kind ~= "table" then
+			if field.infer.type.kind ~= "table" or not parent.infer.type.fields then
 				goto continue
 			end
 
