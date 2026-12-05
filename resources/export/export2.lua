@@ -220,6 +220,7 @@ local builtins = {
 	number = { kind = "builtin", value = "number" },
 	integer = { kind = "builtin", value = "integer" },
 	table = { kind = "builtin", value = "table" },
+	["function"] = { kind = "builtin", value = "function" },
 }
 
 export.makeInferObject = setmetatable({}, {
@@ -261,11 +262,6 @@ export.makeInferObject["global"] = function(source)
 
 	if builtins[source.name] then
 		return util.deepCopy(builtins[source.name])
-	--TODO: CHECK SOURCE
-	elseif source.name == "function" then
-		return {
-			kind = "function",
-		}
 	else
 		return {
 			kind = "typereference",
@@ -404,11 +400,6 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 
 	if builtins[value] then
 		return util.deepCopy(builtins[value])
-	--TODO: REPLACE WITH BUILTIN FUNCTION
-	elseif value == "function" then
-		return {
-			kind = "function",
-		}
 	else
 		return {
 			kind = "typereference",
@@ -606,6 +597,9 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 	for _, arg in ipairs(source.args) do
 		local name = arg.name[1]
+		--[[ local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
+			return view == "table" and util.deepCopy(builtins["table"]) or nil
+		end) ]]
 		local argType, argInfer = export.inferObject({ arg })
 		local optional = argInfer and argInfer.node:isOptional() or false
 
@@ -616,6 +610,9 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 	for _, ret in ipairs(source.returns) do
 		local name = ret.name and ret.name[1] or ""
+		--[[ local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
+			return view == "table" and util.deepCopy(builtins["table"]) or nil
+		end) ]]
 		local retType, retInfer = export.inferObject({ ret })
 		local optional = retInfer and retInfer.node:isOptional() or false
 
