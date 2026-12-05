@@ -321,7 +321,7 @@ export.makeInferObject["function"] = function(source, uri)
 
 				if generic.extends then
 					for _, genericTypeConstraint in ipairs(generic.extends.types) do
-						local constraintType = export.inferObject(genericTypeConstraint)
+						local constraintType = export.inferObject({ genericTypeConstraint })
 						table.insert(constraints, constraintType)
 					end
 				end
@@ -340,7 +340,8 @@ export.makeInferObject["function"] = function(source, uri)
 				and arg.bindDocs[1].comment
 				and getDesc(arg.bindDocs[1].comment)
 			or ""
-		local argType, argInfer = export.inferObject(arg)
+
+		local argType, argInfer = export.inferObject({ arg })
 		local optional = argInfer and argInfer.node:isOptional() or false
 
 		table.insert(arguments, { name = name, documentation = documentation, infer = argType, optional = optional })
@@ -354,10 +355,21 @@ export.makeInferObject["function"] = function(source, uri)
 
 		assert(ret ~= nil, "ERROR: could not infer return type")
 
+		print(export.inspect(ret.comment))
+		if ret.bindDocs then
+			print(export.inspect(ret.bindDocs))
+		end
+
 		--TODO: insert unknown when ret is nil
 		local name = ret.name or ""
 		local documentation = ret.comment and getDesc(ret.comment) or ""
-		local retType, retInfer = export.inferObject(ret)
+		local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
+			if view == "table" and not ret.comment then
+				return util.deepCopy(builtins["table"])
+			end
+
+			return nil
+		end)
 		local optional = retInfer and retInfer.node:isOptional() or false
 
 		table.insert(returns, { name = name, documentation = documentation, infer = retType, optional = optional })
@@ -419,7 +431,7 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 end
 
 export.makeInferObject["generic"] = function(source, uri)
-	local inferObject = export.inferObject(source.proto)
+	local inferObject = export.inferObject({ source.proto })
 	return inferObject
 end
 
@@ -431,7 +443,7 @@ export.makeInferObject["doc.generic.name"] = function(source, uri)
 end
 
 export.makeInferObject["doc.type.array"] = function(source, uri)
-	local itemsInfer = export.inferObject(source.node)
+	local itemsInfer = export.inferObject({ source.node })
 	return {
 		kind = "array",
 		items = itemsInfer,
@@ -507,7 +519,7 @@ export.makeInferObject["doc.type.table"] = function(source, uri)
 			or type(field.name[1] == "string") and field.name[1]
 			or ("[%q]"):format(field.name[1]) ]]
 		local documentation = ""
-		local fieldType, fieldInfer = export.inferObject(field)
+		local fieldType, fieldInfer = export.inferObject({ field })
 		local optional = fieldInfer and fieldInfer.node:isOptional() or false
 
 		table.insert(
@@ -587,7 +599,7 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 				if generic.extends then
 					for _, genericTypeConstraint in ipairs(generic.extends.types) do
-						local constraintInfer = export.inferObject(genericTypeConstraint)
+						local constraintInfer = export.inferObject({ genericTypeConstraint })
 						table.insert(constraints, constraintInfer)
 					end
 				end
@@ -601,7 +613,7 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 	for _, arg in ipairs(source.args) do
 		local name = arg.name[1]
-		local argType, argInfer = export.inferObject(arg)
+		local argType, argInfer = export.inferObject({ arg })
 		local optional = argInfer and argInfer.node:isOptional() or false
 
 		table.insert(arguments, { name = name, infer = argType, optional = optional })
@@ -611,7 +623,7 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 	for _, ret in ipairs(source.returns) do
 		local name = ret.name and ret.name[1] or ""
-		local retType, retInfer = export.inferObject(ret)
+		local retType, retInfer = export.inferObject({ ret })
 		local optional = retInfer and retInfer.node:isOptional() or false
 
 		table.insert(returns, { name = name, infer = retType, optional = optional })
@@ -630,8 +642,11 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 end
 
 --TODO: Finish implementing infer:view logics
-function export.inferObject(...)
-	local sources = { ... }
+function export.inferObject(sources, resolveType)
+	resolveType = resolveType or function()
+		return nil
+	end
+
 	local wsRootUri = ws.rootUri
 
 	for _, source in ipairs(sources) do
@@ -674,9 +689,16 @@ function export.inferObject(...)
 		local types = {}
 		local subViews = infer:getSubViews(wsRootUri) or {}
 
-		print("source subviews", export.inspect(subViews))
+		-- print("source subviews", export.inspect(subViews))
 
 		for _, subView in ipairs(subViews) do
+			local resolvedType = resolveType(source, typeNodes[subView], subView)
+
+			if resolvedType then
+				table.insert(types, resolvedType)
+				goto continue
+			end
+
 			if subView == "table" then
 				local children = vm.getFields(source)
 
@@ -691,6 +713,7 @@ function export.inferObject(...)
 					end
 				end
 
+				--TODO: REMOVE?
 				if #children == 0 then
 					table.insert(types, util.deepCopy(builtins["table"]))
 					goto continue
@@ -935,7 +958,7 @@ export.makeDocObject["setfield"] = function(source, init)
 	doc.name = field[1]
 	doc.meta = export.documentObjectMeta(source)
 
-	local inferObject, _, inferSource = export.inferObject(field, value)
+	local inferObject, _, inferSource = export.inferObject({ field, value })
 	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
 
 	-- debug = false
@@ -966,7 +989,7 @@ export.makeDocObject["setmethod"] = function(source, init)
 	doc.name = method[1]
 	doc.meta = export.documentObjectMeta(source, { "method" })
 
-	local inferObject = export.inferObject(method)
+	local inferObject = export.inferObject({ method })
 	doc.infer = export.followTypes(method, inferObject)
 
 	return doc
@@ -986,7 +1009,7 @@ export.makeDocObject["setindex"] = function(source, init)
 	doc.name = index[1]
 	doc.meta = export.documentObjectMeta(source)
 
-	local inferObject = export.inferObject(value)
+	local inferObject = export.inferObject({ value })
 	doc.infer = export.followTypes(value, inferObject)
 
 	return doc
@@ -999,12 +1022,13 @@ export.makeDocObject["tablefield"] = function(source, init)
 	assert(source.value ~= nil, "Tablefield source without value property")
 
 	local field = source.field
+	local value = source.value
 
 	doc.kind = "property"
 	doc.name = field[1]
 	doc.meta = export.documentObjectMeta(source)
 
-	local inferObject, _, inferSource = export.inferObject(source.field, source.value)
+	local inferObject, _, inferSource = export.inferObject({ field, value })
 	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
 
 	return doc
@@ -1025,7 +1049,7 @@ export.makeDocObject["tableindex"] = function(source, init)
 	doc.name = index[1]
 	doc.meta = export.documentObjectMeta(source)
 
-	local inferObject, _, inferSource = export.inferObject(index, value)
+	local inferObject, _, inferSource = export.inferObject({ index, value })
 	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
 
 	return doc
@@ -1051,7 +1075,7 @@ export.makeDocObject["doc.field"] = function(source, init)
 	end
 
 	-- TODO: follow?
-	local inferObject = export.inferObject(extends)
+	local inferObject = export.inferObject({ extends })
 	doc.infer = export.followTypes(extends, inferObject)
 
 	--[[ doc.file = export.getLocalPath(guide.getUri(source))

@@ -4,6 +4,33 @@
         "type": {
             "fields": [
                 {
+                    "documentation": " for testing only! there is no guarantee of API stability with this!\n",
+                    "infer": {
+                        "type": {
+                            "kind": "typereference",
+                            "value": "STHighlighter"
+                        },
+                        "view": "STHighlighter"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/semantic_tokens.lua",
+                        "finish": [
+                            1015,
+                            17
+                        ],
+                        "start": [
+                            1015,
+                            0
+                        ]
+                    },
+                    "meta": [
+                        "private"
+                    ],
+                    "name": "__STHighlighter",
+                    "type": "setfield"
+                },
+                {
                     "documentation": " |lsp-handler| for the method `workspace/semanticTokens/refresh`\n\n Refresh requests are sent by the server to indicate a project-wide change\n that requires all tokens to be re-requested by the client. This handler will\n invalidate the current results of all buffers and automatically kick off a\n new request for buffers that are displayed in a window. For those that aren't, a\n the BufWinEnter event should take care of it next time it's displayed.",
                     "infer": {
                         "type": {
@@ -317,7 +344,8 @@
                                     "documentation": "Semantic token, provided as `ev.data.token` in |LspTokenUpdate|",
                                     "infer": {
                                         "type": {
-                                            "kind": "table"
+                                            "kind": "builtin",
+                                            "value": "table"
                                         },
                                         "view": "table"
                                     },
@@ -485,7 +513,8 @@
                                     "documentation": "Optional keyword arguments",
                                     "infer": {
                                         "type": {
-                                            "kind": "table"
+                                            "kind": "builtin",
+                                            "value": "table"
                                         },
                                         "view": "table?"
                                     },

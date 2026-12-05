@@ -27,6 +27,100 @@
                                                     "value": "integer"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -105,6 +199,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -348,6 +536,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -463,6 +745,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -553,6 +929,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -753,6 +1223,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -831,6 +1395,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -909,6 +1567,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -1097,7 +1849,8 @@
                                                     "kind": "function"
                                                 },
                                                 {
-                                                    "kind": "table"
+                                                    "kind": "builtin",
+                                                    "value": "table"
                                                 },
                                                 {
                                                     "kind": "typereference",
@@ -1165,7 +1918,8 @@
                                     "documentation": "",
                                     "infer": {
                                         "type": {
-                                            "kind": "table"
+                                            "kind": "builtin",
+                                            "value": "table"
                                         },
                                         "view": "table?"
                                     },
@@ -1237,6 +1991,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
@@ -1393,6 +2241,100 @@
                                                     "kind": "function"
                                                 },
                                                 {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the\n index in the subject of the first character after the match, or the captured values (if the\n pattern captured any value). An optional numeric argument `init` makes the match start at\n that position in the subject string. As usual in Lua libraries, a negative value counts from the end.\n Unlike typical pattern-matching functions, `match` works only in anchored mode; that is, it tries\n to match the pattern with a prefix of the given subject string (at position `init`), not with\n an arbitrary substring of the subject. So, if we want to find a pattern anywhere in a string,\n we must either write a loop in Lua or write a pattern that matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
+                                                            "infer": {
+                                                                "type": {
+                                                                    "arguments": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "typereference",
+                                                                                    "value": "vim.lpeg.Pattern"
+                                                                                },
+                                                                                "view": "vim.lpeg.Pattern"
+                                                                            },
+                                                                            "name": "self",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "string"
+                                                                                },
+                                                                                "view": "string"
+                                                                            },
+                                                                            "name": "subject",
+                                                                            "optional": false
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "integer"
+                                                                                },
+                                                                                "view": "integer?"
+                                                                            },
+                                                                            "name": "init",
+                                                                            "optional": true
+                                                                        },
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ],
+                                                                    "generics": [],
+                                                                    "kind": "function",
+                                                                    "returns": [
+                                                                        {
+                                                                            "documentation": "",
+                                                                            "infer": {
+                                                                                "type": {
+                                                                                    "kind": "builtin",
+                                                                                    "value": "any"
+                                                                                },
+                                                                                "view": "any"
+                                                                            },
+                                                                            "name": "...",
+                                                                            "optional": false
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "view": "function"
+                                                            },
+                                                            "kind": "property",
+                                                            "location": {
+                                                                "file": "lua/vim/_meta/lpeg.lua",
+                                                                "finish": [
+                                                                    88,
+                                                                    22
+                                                                ],
+                                                                "start": [
+                                                                    88,
+                                                                    9
+                                                                ]
+                                                            },
+                                                            "meta": [
+                                                                "method",
+                                                                "public"
+                                                            ],
+                                                            "name": "match",
+                                                            "type": "setmethod"
+                                                        }
+                                                    ],
                                                     "kind": "table"
                                                 },
                                                 {
