@@ -748,66 +748,6 @@ function export.inferObject(sources, resolveType)
 	return { view = "unknown", type = util.deepCopy(builtins["unknown"]) }, nil, nil
 end
 
-function export.followTypes(inferSource, inferObject, documentObjectField)
-	documentObjectField = documentObjectField or export.documentObject
-
-	local inferObjectTypes = inferObject.type.kind == "union" and inferObject.type.types or { inferObject.type }
-
-	--[[ for _, inferObjectType in ipairs(inferObjectTypes) do
-		if
-			(inferObjectType.kind == "table" and not inferObjectType.fields)
-			or (inferObjectType.kind == "builtin" and inferObjectType.value == "table")
-		then
-			local fields = export.documentObjectFields(inferSource, documentObjectField)
-
-			if #fields > 0 then
-				inferObjectType.kind = "table"
-				inferObjectType.value = nil
-				inferObjectType.fields = fields
-			else
-				inferObjectType.kind = "builtin"
-				inferObjectType.value = "table"
-			end
-		end
-	end ]]
-
-	return inferObject
-end
-
---TODO: merge fields with the same name (look at vim.v)
---TODO: optional fields
-function export.documentObjectFields(source, documentObjectField)
-	local sources = {}
-	local has_seen = {}
-
-	local function addFields(fields)
-		for _, fieldObj in ipairs(fields or {}) do
-			if not has_seen[fieldObj] then
-				has_seen[fieldObj] = true
-				sources[#sources + 1] = fieldObj
-			end
-		end
-	end
-
-	addFields(vm.getFields(source))
-
-	local docs = {}
-
-	for _, fieldObj in ipairs(sources) do
-		-- if not isSourceBuiltin(fieldObj) then
-		local fieldDoc = documentObjectField(fieldObj)
-
-		if fieldDoc then
-			docs[#docs + 1] = fieldDoc
-		end
-		-- end
-	end
-
-	table.sort(docs, export.sortDoc)
-
-	return docs
-end
-
 --[[ export.makeDocObject["doc.type"] = function(source, init, has_seen)
 	local doc = init
 	print(export.inspect(init))
@@ -947,9 +887,7 @@ export.makeDocObject["setfield"] = function(source, init)
 	doc.kind = "property"
 	doc.name = field[1]
 	doc.meta = export.documentObjectMeta(source)
-
-	local inferObject, _, inferSource = export.inferObject({ field, value })
-	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
+	doc.infer = export.inferObject({ field, value })
 
 	-- debug = false
 
@@ -978,9 +916,7 @@ export.makeDocObject["setmethod"] = function(source, init)
 	doc.kind = "property"
 	doc.name = method[1]
 	doc.meta = export.documentObjectMeta(source, { "method" })
-
-	local inferObject = export.inferObject({ method })
-	doc.infer = export.followTypes(method, inferObject)
+	doc.infer = export.inferObject({ method })
 
 	return doc
 end
@@ -998,9 +934,7 @@ export.makeDocObject["setindex"] = function(source, init)
 	end
 	doc.name = index[1]
 	doc.meta = export.documentObjectMeta(source)
-
-	local inferObject = export.inferObject({ value })
-	doc.infer = export.followTypes(value, inferObject)
+	doc.infer = export.inferObject({ value })
 
 	return doc
 end
@@ -1017,9 +951,7 @@ export.makeDocObject["tablefield"] = function(source, init)
 	doc.kind = "property"
 	doc.name = field[1]
 	doc.meta = export.documentObjectMeta(source)
-
-	local inferObject, _, inferSource = export.inferObject({ field, value })
-	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
+	doc.infer = export.inferObject({ field, value })
 
 	return doc
 end
@@ -1035,12 +967,9 @@ export.makeDocObject["tableindex"] = function(source, init)
 	else
 		doc.kind = "index"
 	end
-
 	doc.name = index[1]
 	doc.meta = export.documentObjectMeta(source)
-
-	local inferObject, _, inferSource = export.inferObject({ index, value })
-	doc.infer = inferSource and export.followTypes(inferSource, inferObject) or inferObject
+	doc.infer = export.inferObject({ index, value })
 
 	return doc
 end
@@ -1050,8 +979,6 @@ export.makeDocObject["doc.field"] = function(source, init)
 	assert(source.extends ~= nil, "ERROR: doc.field source missing extends")
 
 	local doc = init
-
-	doc.meta = export.documentObjectMeta(source)
 
 	local field = source.field
 	local extends = source.extends
@@ -1063,10 +990,8 @@ export.makeDocObject["doc.field"] = function(source, init)
 		doc.kind = "index"
 		doc.name = ("%s"):format(vm.getInfer(field):view(ws.rootUri))
 	end
-
-	-- TODO: follow?
-	local inferObject = export.inferObject({ extends })
-	doc.infer = export.followTypes(extends, inferObject)
+	doc.meta = export.documentObjectMeta(source)
+	doc.infer = export.inferObject({ extends })
 
 	--[[ doc.file = export.getLocalPath(guide.getUri(source))
 	doc.extends = source.extends and export.documentObject(source.extends, has_seen) --check if bug?
