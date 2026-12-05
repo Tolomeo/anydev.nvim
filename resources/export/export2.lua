@@ -317,7 +317,6 @@ export.makeInferObject["function"] = function(source, uri)
 
 				if generic.extends then
 					for _, genericTypeConstraint in ipairs(generic.extends.types) do
-						--TODO: MAKEINFEROBJECT
 						local constraintType = export.inferObject({ genericTypeConstraint })
 						table.insert(constraints, constraintType)
 					end
@@ -640,7 +639,6 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 	return vm.viewKey(source, uri)
 end
 
---TODO: Finish implementing infer:view logics
 function export.inferObject(sources, resolveType)
 	resolveType = resolveType or function()
 		return nil
@@ -656,8 +654,7 @@ function export.inferObject(sources, resolveType)
 		-- print("source", export.inspect(source))
 		-- print("source view", view)
 
-		--TODO: if view == "any"
-		if infer.views["any"] then
+		if view == "any" then
 			return { view = view, type = util.deepCopy(builtins["any"]) }, infer, source
 		end
 
@@ -699,12 +696,7 @@ function export.inferObject(sources, resolveType)
 			end
 
 			if subView == "table" then
-				local children = vm.getFields(source)
-
-				if not children then
-					table.insert(types, util.deepCopy(builtins["table"]))
-					goto continue
-				end
+				local children = vm.getFields(source) or {}
 
 				for i = #children, 1, -1 do
 					if isInMeta(children[i]) then
@@ -712,13 +704,8 @@ function export.inferObject(sources, resolveType)
 					end
 				end
 
-				--TODO: REMOVE?
-				if #children == 0 then
-					table.insert(types, util.deepCopy(builtins["table"]))
-					goto continue
-				end
-
 				local fields = {}
+
 				for _, field in ipairs(children) do
 					local fieldDoc = export.documentObject(field)
 					table.insert(fields, fieldDoc)
@@ -748,7 +735,7 @@ function export.inferObject(sources, resolveType)
 		-- print("types", #types)
 
 		if #types == 1 then
-			if (types[1].type) then
+			if types[1].type then
 				-- print(export.inspect(types[1]))
 				print(export.inspect(types[1]))
 			end
