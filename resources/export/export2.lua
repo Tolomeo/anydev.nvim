@@ -341,7 +341,9 @@ export.makeInferObject["function"] = function(source, uri)
 				and getDesc(arg.bindDocs[1].comment)
 			or ""
 
-		local argType, argInfer = export.inferObject({ arg })
+		local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
+			return view == "table" and util.deepCopy(builtins["table"]) or nil
+		end)
 		local optional = argInfer and argInfer.node:isOptional() or false
 
 		table.insert(arguments, { name = name, documentation = documentation, infer = argType, optional = optional })
@@ -355,20 +357,10 @@ export.makeInferObject["function"] = function(source, uri)
 
 		assert(ret ~= nil, "ERROR: could not infer return type")
 
-		print(export.inspect(ret.comment))
-		if ret.bindDocs then
-			print(export.inspect(ret.bindDocs))
-		end
-
-		--TODO: insert unknown when ret is nil
 		local name = ret.name or ""
 		local documentation = ret.comment and getDesc(ret.comment) or ""
 		local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
-			if view == "table" and not ret.comment then
-				return util.deepCopy(builtins["table"])
-			end
-
-			return nil
+			return (view == "table" and not ret.comment) and util.deepCopy(builtins["table"]) or nil
 		end)
 		local optional = retInfer and retInfer.node:isOptional() or false
 
@@ -412,6 +404,7 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 
 	if builtins[value] then
 		return util.deepCopy(builtins[value])
+	--TODO: REPLACE WITH BUILTIN FUNCTION
 	elseif value == "function" then
 		return {
 			kind = "function",
