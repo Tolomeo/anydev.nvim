@@ -317,6 +317,7 @@ export.makeInferObject["function"] = function(source, uri)
 
 				if generic.extends then
 					for _, genericTypeConstraint in ipairs(generic.extends.types) do
+						--TODO: MAKEINFEROBJECT
 						local constraintType = export.inferObject({ genericTypeConstraint })
 						table.insert(constraints, constraintType)
 					end
@@ -358,6 +359,13 @@ export.makeInferObject["function"] = function(source, uri)
 		local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
 			return (view == "table" and not ret.comment) and util.deepCopy(builtins["table"]) or nil
 		end)
+
+		--[[ if documentation == ": List of values" then
+			print(export.inspect(ret))
+			print("")
+			print(export.inspect(retType))
+		end ]]
+
 		local optional = retInfer and retInfer.node:isOptional() or false
 
 		table.insert(returns, { name = name, documentation = documentation, infer = retType, optional = optional })
@@ -416,7 +424,7 @@ end
 
 export.makeInferObject["generic"] = function(source, uri)
 	local inferObject = export.inferObject({ source.proto })
-	return inferObject
+	return inferObject.type
 end
 
 export.makeInferObject["doc.generic.name"] = function(source, uri)
@@ -427,17 +435,16 @@ export.makeInferObject["doc.generic.name"] = function(source, uri)
 end
 
 export.makeInferObject["doc.type.array"] = function(source, uri)
-	local itemsInfer = export.inferObject({ source.node })
+	local items = export.inferObject({ source.node })
 	return {
 		kind = "array",
-		items = itemsInfer,
+		items = items.type,
 	}
 end
 
---TODO: return { type: "generictypereference", type = type, parameters = parameters }
 export.makeInferObject["doc.type.sign"] = function(source, uri)
 	-- print(source.node.type, export.inspect())
-	local baseType = export.makeInferObject[source.node.type](source.node)
+	local base = export.makeInferObject[source.node.type](source.node)
 
 	local arguments = {}
 	for i, sign in ipairs(source.signs or {}) do
@@ -446,7 +453,7 @@ export.makeInferObject["doc.type.sign"] = function(source, uri)
 
 	return {
 		kind = "typegenericreference",
-		type = baseType,
+		base = base,
 		arguments = arguments,
 	}
 
@@ -741,6 +748,10 @@ function export.inferObject(sources, resolveType)
 		-- print("types", #types)
 
 		if #types == 1 then
+			if (types[1].type) then
+				-- print(export.inspect(types[1]))
+				print(export.inspect(types[1]))
+			end
 			return { view = view, type = types[1] }, infer, source
 		elseif #types > 1 then
 			return { view = view, type = { kind = "union", types = types } }, infer, source
