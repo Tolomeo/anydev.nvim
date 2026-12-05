@@ -439,14 +439,16 @@ export.makeInferObject["doc.type.sign"] = function(source, uri)
 	-- print(source.node.type, export.inspect())
 	local baseType = export.makeInferObject[source.node.type](source.node)
 
-	local parameters = {}
+	local arguments = {}
 	for i, sign in ipairs(source.signs or {}) do
-		parameters[i] = export.makeInferObject[sign.type](sign, uri)
+		arguments[i] = export.makeInferObject[sign.type](sign, uri)
 	end
 
-	baseType.parameters = parameters
-
-	return baseType
+	return {
+		kind = "typegenericreference",
+		type = baseType,
+		arguments = arguments,
+	}
 
 	--[[ local buf = {}
 	for i, sign in ipairs(source.signs) do
