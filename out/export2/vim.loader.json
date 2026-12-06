@@ -1,21 +1,25 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Prints all cache stats",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "boolean"
@@ -23,16 +27,14 @@
                                                         "view": "boolean?"
                                                     },
                                                     "kind": "property",
-                                                    "name": "print",
-                                                    "optional": true
+                                                    "name": "print"
                                                 }
                                             ],
                                             "kind": "table"
                                         },
                                         "view": "{ print: boolean }?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -41,14 +43,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.loader.Stats"
                                         },
                                         "view": "vim.loader.Stats"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -75,19 +77,20 @@
                 {
                     "documentation": " Debug function that wraps all loaders and tracks stats\n Must be called before vim.loader.enable()",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.loader._profile.Opts"
                                         },
                                         "view": "(vim.loader._profile.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -117,6 +120,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -147,19 +151,20 @@
                 {
                     "documentation": " Enables or disables the experimental Lua module loader:\n\n Enable (`enable=true`):\n * overrides |loadfile()|\n * adds the Lua loader using the byte-compilation cache\n * adds the libs loader\n * removes the default Nvim loader\n\n Disable (`enable=false`):\n * removes the loaders\n * adds the default Nvim loader\n\n @since 0\n\n@*param* `enable` — true/nil to enable, false to disable",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "enable",
-                                    "optional": true
+                                    "name": "enable"
                                 }
                             ],
                             "generics": [],
@@ -189,6 +194,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": true,
                         "type": {
                             "kind": "builtin",
                             "value": "boolean"
@@ -216,6 +222,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": true,
                         "type": {
                             "kind": "builtin",
                             "value": "boolean"
@@ -243,31 +250,32 @@
                 {
                     "documentation": " Finds Lua modules for the given module name.\n\n @since 0\n\n@*param* `modname` — Module name, or `\"*\"` to find the top-level modules instead\n\n@*param* `opts` — Options for finding a module:",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Module name, or `\"*\"` to find the top-level modules instead",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "modname",
-                                    "optional": false
+                                    "name": "modname"
                                 },
                                 {
                                     "documentation": "Options for finding a module:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.loader.find.Opts"
                                         },
                                         "view": "(vim.loader.find.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -276,6 +284,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -285,8 +294,7 @@
                                         },
                                         "view": "vim.loader.ModuleInfo[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -313,31 +321,32 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Module name, or `\"*\"` to find the top-level modules instead",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "modname",
-                                    "optional": false
+                                    "name": "modname"
                                 },
                                 {
                                     "documentation": "Options for finding a module:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.loader.find.Opts"
                                         },
                                         "view": "(vim.loader.find.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -346,6 +355,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -355,8 +365,7 @@
                                         },
                                         "view": "vim.loader.ModuleInfo[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -383,6 +392,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "builtin",
                             "value": "string"
@@ -410,19 +420,20 @@
                 {
                     "documentation": " Resets the cache for the path, or all the paths if path is nil.\n\n @since 0\n\n@*param* `path` — path to reset",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "path to reset",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "path",
-                                    "optional": true
+                                    "name": "path"
                                 }
                             ],
                             "generics": [],

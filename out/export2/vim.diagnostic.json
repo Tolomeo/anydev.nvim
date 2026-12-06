@@ -1,16 +1,19 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Get virtual text chunks to display using |nvim_buf_set_extmark()|.\n\n Exported for backward compatibility with\n vim.lsp.diagnostic.get_virtual_text_chunks_for_line(). When that function is eventually removed,\n this can be made local.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
@@ -30,20 +33,19 @@
                                         },
                                         "view": "table<integer, vim.Diagnostic>"
                                     },
-                                    "name": "line_diags",
-                                    "optional": false
+                                    "name": "line_diags"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts.VirtualText"
                                         },
                                         "view": "vim.diagnostic.Opts.VirtualText"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -52,6 +54,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -67,8 +70,7 @@
                                         },
                                         "view": "table|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -95,31 +97,32 @@
                 {
                     "documentation": " Configure diagnostic options globally or for a specific diagnostic\n namespace.\n\n Configuration can be specified globally, per-namespace, or ephemerally\n (i.e. only for a single call to |vim.diagnostic.set()| or\n |vim.diagnostic.show()|). Ephemeral configuration has highest priority,\n followed by namespace configuration, and finally global configuration.\n\n For example, if a user enables virtual text globally with\n\n ```lua\n vim.diagnostic.config({ virtual_text = true })\n ```\n\n and a diagnostic producer sets diagnostics with\n\n ```lua\n vim.diagnostic.set(ns, 0, diagnostics, { virtual_text = false })\n ```\n\n then virtual text will not be enabled for those diagnostics.\n\n@*param* `opts` — When omitted or `nil`, retrieve the current\n\n       configuration. Otherwise, a configuration table (see |vim.diagnostic.Opts|).\n\n@*param* `namespace` — Update the options for the given namespace.\n\n                          When omitted, update the global diagnostic options.\n\n@*return* — : Current diagnostic config if {opts} is omitted.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "When omitted or `nil`, retrieve the current",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts"
                                         },
                                         "view": "(vim.diagnostic.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "Update the options for the given namespace.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "namespace",
-                                    "optional": true
+                                    "name": "namespace"
                                 }
                             ],
                             "generics": [],
@@ -128,14 +131,14 @@
                                 {
                                     "documentation": ": Current diagnostic config if {opts} is omitted.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts"
                                         },
                                         "view": "(vim.diagnostic.Opts)?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },
@@ -162,31 +165,32 @@
                 {
                     "documentation": " Get current diagnostics count.\n\n@*param* `bufnr` — Buffer number to get diagnostics from. Use 0 for\n\n                      current buffer or nil for all buffers.\n\n@*return* — : Table with actually present severity values as keys\n\n                (see |diagnostic-severity|) and integer counts as values.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number to get diagnostics from. Use 0 for",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.GetOpts"
                                         },
                                         "view": "(vim.diagnostic.GetOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -195,6 +199,7 @@
                                 {
                                     "documentation": ": Table with actually present severity values as keys",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
@@ -214,8 +219,7 @@
                                         },
                                         "view": "table<integer, integer>"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -242,11 +246,13 @@
                 {
                     "documentation": " Enables or disables diagnostics.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.diagnostic.enable(not vim.diagnostic.is_enabled())\n ```\n\n@*param* `enable` — true/nil to enable, false to disable",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -262,20 +268,19 @@
                                         },
                                         "view": "boolean|nil"
                                     },
-                                    "name": "enable",
-                                    "optional": false
+                                    "name": "enable"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Filter"
                                         },
                                         "view": "(vim.diagnostic.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],
@@ -305,11 +310,13 @@
                 {
                     "documentation": " Convert a list of quickfix items to a list of diagnostics.\n\n@*param* `list` — List of quickfix items from |getqflist()| or |getloclist()|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "List of quickfix items from |getqflist()| or |getloclist()|.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -319,20 +326,19 @@
                                         },
                                         "view": "vim.quickfix.entry[]"
                                     },
-                                    "name": "list",
-                                    "optional": false
+                                    "name": "list"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.fromqflist.Opts"
                                         },
                                         "view": "(vim.diagnostic.fromqflist.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -341,6 +347,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -350,8 +357,7 @@
                                         },
                                         "view": "vim.Diagnostic[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -378,31 +384,32 @@
                 {
                     "documentation": " Get current diagnostics.\n\n Modifying diagnostics in the returned table has no effect.\n To set diagnostics in a buffer, use |vim.diagnostic.set()|.\n\n@*param* `bufnr` — Buffer number to get diagnostics from. Use 0 for\n\n                      current buffer or nil for all buffers.\n\n@*return* — : Fields `bufnr`, `end_lnum`, `end_col`, and `severity`\n\n                           are guaranteed to be present.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number to get diagnostics from. Use 0 for",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.GetOpts"
                                         },
                                         "view": "(vim.diagnostic.GetOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -411,6 +418,7 @@
                                 {
                                     "documentation": ": Fields `bufnr`, `end_lnum`, `end_col`, and `severity`",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -420,8 +428,7 @@
                                         },
                                         "view": "vim.Diagnostic[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -448,19 +455,20 @@
                 {
                     "documentation": " Get namespace metadata.\n\n@*param* `namespace` — Diagnostic namespace\n\n@*return* — : Namespace metadata",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Diagnostic namespace",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "namespace",
-                                    "optional": false
+                                    "name": "namespace"
                                 }
                             ],
                             "generics": [],
@@ -469,14 +477,14 @@
                                 {
                                     "documentation": ": Namespace metadata",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.NS"
                                         },
                                         "view": "vim.diagnostic.NS"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -503,6 +511,7 @@
                 {
                     "documentation": " Get current diagnostic namespaces.\n\n@*return* — : List of active diagnostic namespaces |vim.diagnostic|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -511,6 +520,7 @@
                                 {
                                     "documentation": ": List of active diagnostic namespaces |vim.diagnostic|.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
@@ -530,8 +540,7 @@
                                         },
                                         "view": "table<integer, vim.diagnostic.NS>"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -558,19 +567,20 @@
                 {
                     "documentation": " Get the next diagnostic closest to the cursor position.\n\n@*return* — : Next diagnostic",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -579,14 +589,14 @@
                                 {
                                     "documentation": ": Next diagnostic",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.Diagnostic"
                                         },
                                         "view": "(vim.Diagnostic)?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },
@@ -613,19 +623,20 @@
                 {
                     "documentation": " Return the position of the next diagnostic in the current buffer.\n\n@*return* — : Next diagnostic position as a `(row, col)` tuple or false if no next\n\n                      diagnostic.\n\n```lua\nreturn #1:\n    | false\n```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -634,6 +645,7 @@
                                 {
                                     "documentation": ": Next diagnostic position as a `(row, col)` tuple or false if no next",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -649,8 +661,7 @@
                                         },
                                         "view": "table|false"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -678,19 +689,20 @@
                 {
                     "documentation": " Get the previous diagnostic closest to the cursor position.\n\n@*return* — : Previous diagnostic",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -699,14 +711,14 @@
                                 {
                                     "documentation": ": Previous diagnostic",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.Diagnostic"
                                         },
                                         "view": "(vim.Diagnostic)?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },
@@ -733,19 +745,20 @@
                 {
                     "documentation": " Return the position of the previous diagnostic in the current buffer.\n\n@*return* — : Previous diagnostic position as a `(row, col)` tuple\n\n                     or `false` if there is no prior diagnostic.\n\n```lua\nreturn #1:\n    | false\n```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -754,6 +767,7 @@
                                 {
                                     "documentation": ": Previous diagnostic position as a `(row, col)` tuple",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -769,8 +783,7 @@
                                         },
                                         "view": "table|false"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -798,19 +811,20 @@
                 {
                     "documentation": " Move to the next diagnostic.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -841,19 +855,20 @@
                 {
                     "documentation": " Move to the previous diagnostic in the current buffer.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "(vim.diagnostic.JumpOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -884,6 +899,7 @@
                 {
                     "documentation": " @nodoc",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
@@ -924,31 +940,32 @@
                 {
                     "documentation": " Hide currently displayed diagnostics.\n\n This only clears the decorations displayed in the buffer. Diagnostics can\n be redisplayed with |vim.diagnostic.show()|. To completely remove\n diagnostics, use |vim.diagnostic.reset()|.\n\n To hide diagnostics and prevent them from re-displaying, use\n |vim.diagnostic.enable()|.\n\n@*param* `namespace` — Diagnostic namespace. When omitted, hide\n\n                          diagnostics from all namespaces.\n\n@*param* `bufnr` — Buffer number, or 0 for current buffer. When\n\n                      omitted, hide diagnostics in all buffers.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Diagnostic namespace. When omitted, hide",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "namespace",
-                                    "optional": true
+                                    "name": "namespace"
                                 },
                                 {
                                     "documentation": "Buffer number, or 0 for current buffer. When",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 }
                             ],
                             "generics": [],
@@ -978,19 +995,20 @@
                 {
                     "documentation": " Check whether diagnostics are enabled.\n\n @since 12",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Filter"
                                         },
                                         "view": "(vim.diagnostic.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],
@@ -999,14 +1017,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1033,19 +1051,20 @@
                 {
                     "documentation": " Move to a diagnostic.\n\n@*return* — The diagnostic that was moved to.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.JumpOpts"
                                         },
                                         "view": "vim.diagnostic.JumpOpts"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1054,14 +1073,14 @@
                                 {
                                     "documentation": "The diagnostic that was moved to.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.Diagnostic"
                                         },
                                         "view": "(vim.Diagnostic)?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1088,35 +1107,37 @@
                 {
                     "documentation": " Parse a diagnostic from a string.\n\n For example, consider a line of output from a linter:\n\n ```\n WARNING filename:27:3: Variable 'foo' does not exist\n ```\n\n This can be parsed into |vim.Diagnostic| structure with:\n\n ```lua\n local s = \"WARNING filename:27:3: Variable 'foo' does not exist\"\n local pattern = \"^(%w+) %w+:(%d+):(%d+): (.+)$\"\n local groups = { \"severity\", \"lnum\", \"col\", \"message\" }\n vim.diagnostic.match(s, pattern, groups, { WARNING = vim.diagnostic.WARN })\n ```\n\n@*param* `str` — String to parse diagnostics from.\n\n@*param* `pat` — Lua pattern with capture groups.\n\n@*param* `groups` — List of fields in a |vim.Diagnostic| structure to\n\n                    associate with captures from {pat}.\n\n@*param* `severity_map` — A table mapping the severity field from {groups}\n\n                          with an item from |vim.diagnostic.severity|.\n\n@*param* `defaults` — Table of default values for any fields not listed in {groups}.\n\n                       When omitted, numeric values default to 0 and \"severity\" defaults to\n                       ERROR.\n\n@*return* — : |vim.Diagnostic| structure or `nil` if {pat} fails to match {str}.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "String to parse diagnostics from.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "str",
-                                    "optional": false
+                                    "name": "str"
                                 },
                                 {
                                     "documentation": "Lua pattern with capture groups.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "pat",
-                                    "optional": false
+                                    "name": "pat"
                                 },
                                 {
                                     "documentation": "List of fields in a |vim.Diagnostic| structure to",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -1126,32 +1147,31 @@
                                         },
                                         "view": "string[]"
                                     },
-                                    "name": "groups",
-                                    "optional": false
+                                    "name": "groups"
                                 },
                                 {
                                     "documentation": "A table mapping the severity field from {groups}",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table"
                                     },
-                                    "name": "severity_map",
-                                    "optional": false
+                                    "name": "severity_map"
                                 },
                                 {
                                     "documentation": "Table of default values for any fields not listed in {groups}.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table?"
                                     },
-                                    "name": "defaults",
-                                    "optional": true
+                                    "name": "defaults"
                                 }
                             ],
                             "generics": [],
@@ -1160,14 +1180,14 @@
                                 {
                                     "documentation": ": |vim.Diagnostic| structure or `nil` if {pat} fails to match {str}.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.Diagnostic"
                                         },
                                         "view": "(vim.Diagnostic)?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1194,31 +1214,32 @@
                 {
                     "documentation": " Show diagnostics in a floating window.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts.Float"
                                         },
                                         "view": "(vim.diagnostic.Opts.Float)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "unknown"
                                         },
                                         "view": "unknown"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ],
                             "generics": [],
@@ -1227,26 +1248,26 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "float_bufnr",
-                                    "optional": true
+                                    "name": "float_bufnr"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "winid",
-                                    "optional": true
+                                    "name": "winid"
                                 }
                             ]
                         },
@@ -1273,31 +1294,32 @@
                 {
                     "documentation": " Remove all diagnostics from the given namespace.\n\n Unlike |vim.diagnostic.hide()|, this function removes all saved\n diagnostics. They cannot be redisplayed using |vim.diagnostic.show()|. To\n simply remove diagnostic decorations in a way that they can be\n re-displayed, use |vim.diagnostic.hide()|.\n\n@*param* `namespace` — Diagnostic namespace. When omitted, remove\n\n                          diagnostics from all namespaces.\n\n@*param* `bufnr` — Remove diagnostics for the given buffer. When omitted,\n\n                     diagnostics are removed for all buffers.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Diagnostic namespace. When omitted, remove",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "namespace",
-                                    "optional": true
+                                    "name": "namespace"
                                 },
                                 {
                                     "documentation": "Remove diagnostics for the given buffer. When omitted,",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 }
                             ],
                             "generics": [],
@@ -1327,35 +1349,37 @@
                 {
                     "documentation": " Set diagnostics for the given namespace and buffer.\n\n@*param* `namespace` — The diagnostic namespace\n\n@*param* `bufnr` — Buffer number\n\n@*param* `opts` — Display options to pass to |vim.diagnostic.show()|",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The diagnostic namespace",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "namespace",
-                                    "optional": false
+                                    "name": "namespace"
                                 },
                                 {
                                     "documentation": "Buffer number",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -1365,20 +1389,19 @@
                                         },
                                         "view": "vim.Diagnostic.Set[]"
                                     },
-                                    "name": "diagnostics",
-                                    "optional": false
+                                    "name": "diagnostics"
                                 },
                                 {
                                     "documentation": "Display options to pass to |vim.diagnostic.show()|",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts"
                                         },
                                         "view": "(vim.diagnostic.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1408,19 +1431,20 @@
                 {
                     "documentation": " Add buffer diagnostics to the location list.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.setloclist.Opts"
                                         },
                                         "view": "(vim.diagnostic.setloclist.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1450,19 +1474,20 @@
                 {
                     "documentation": " Add all diagnostics to the quickfix list.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.setqflist.Opts"
                                         },
                                         "view": "(vim.diagnostic.setqflist.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1492,6 +1517,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "enum"
                         },
@@ -1518,35 +1544,37 @@
                 {
                     "documentation": " Display diagnostics for the given namespace and buffer.\n\n@*param* `namespace` — Diagnostic namespace. When omitted, show\n\n                          diagnostics from all namespaces.\n\n@*param* `bufnr` — Buffer number, or 0 for current buffer. When omitted, show\n\n                      diagnostics in all buffers.\n\n@*param* `diagnostics` — The diagnostics to display. When omitted, use the\n\n                             saved diagnostics for the given namespace and\n                             buffer. This can be used to display a list of diagnostics\n                             without saving them or to display only a subset of\n                             diagnostics. May not be used when {namespace}\n                             or {bufnr} is nil.\n\n@*param* `opts` — Display options.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Diagnostic namespace. When omitted, show",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "namespace",
-                                    "optional": true
+                                    "name": "namespace"
                                 },
                                 {
                                     "documentation": "Buffer number, or 0 for current buffer. When omitted, show",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "The diagnostics to display. When omitted, use the",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -1556,20 +1584,19 @@
                                         },
                                         "view": "vim.Diagnostic[]?"
                                     },
-                                    "name": "diagnostics",
-                                    "optional": true
+                                    "name": "diagnostics"
                                 },
                                 {
                                     "documentation": "Display options.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.diagnostic.Opts"
                                         },
                                         "view": "(vim.diagnostic.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1599,19 +1626,20 @@
                 {
                     "documentation": " Returns formatted string with diagnostics for the current buffer.\n The severities with 0 diagnostics are left out.\n Example `E:2 W:3 I:4 H:5`\n\n To customise appearance, see |vim.diagnostic.Opts.Status|.\n\n@*param* `bufnr` — Buffer number to get diagnostics from.\n\n                      Defaults to 0 for the current buffer",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number to get diagnostics from.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "bufnr",
-                                    "optional": true
+                                    "name": "bufnr"
                                 }
                             ],
                             "generics": [],
@@ -1620,14 +1648,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1654,11 +1682,13 @@
                 {
                     "documentation": " Convert a list of diagnostics to a list of quickfix items that can be\n passed to |setqflist()| or |setloclist()|.\n\n@*return* — : Quickfix list items |setqflist-what|",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -1668,8 +1698,7 @@
                                         },
                                         "view": "vim.Diagnostic[]"
                                     },
-                                    "name": "diagnostics",
-                                    "optional": false
+                                    "name": "diagnostics"
                                 }
                             ],
                             "generics": [],
@@ -1678,6 +1707,7 @@
                                 {
                                     "documentation": ": Quickfix list items |setqflist-what|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -1687,8 +1717,7 @@
                                         },
                                         "view": "table[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },

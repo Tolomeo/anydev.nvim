@@ -1,16 +1,19 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Highlight the yanked text during a |TextYankPost| event.\n\n Add the following to your `init.vim`:\n\n ```vim\n autocmd TextYankPost * silent! lua vim.hl.on_yank {higroup='Visual', timeout=300}\n ```\n\n@*param* `opts` — Optional parameters\n\n              - event     event structure (default vim.v.event)\n              - higroup   highlight group for yanked region (default \"IncSearch\")\n              - on_macro  highlight when executing macro (default false)\n              - on_visual highlight when yanking visual selection (default true)\n              - priority  integer priority (default |vim.hl.priorities|`.user`)\n              - timeout   time in ms before highlight is cleared (default 150)",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Optional parameters",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -26,8 +29,7 @@
                                         },
                                         "view": "table|nil"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -57,47 +59,49 @@
                 {
                     "documentation": " Apply highlight group to range of text.\n\n@*param* `buf` — Buffer number to apply highlighting to\n\n@*param* `ns` — Namespace to add highlight to\n\n@*param* `higroup` — Highlight group to use for highlighting\n\n@*param* `start` — Start of region as a (line, column) tuple or string accepted by |getpos()|\n\n@*param* `finish` — End of region as a (line, column) tuple or string accepted by |getpos()|\n\n@*return* `range_timer` — A timer which manages how much time the\n\n highlight has left\n\n@*return* `range_clear` — A function which allows clearing the highlight manually.\n\n nil is returned if timeout is not specified",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number to apply highlighting to",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "buf",
-                                    "optional": false
+                                    "name": "buf"
                                 },
                                 {
                                     "documentation": "Namespace to add highlight to",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "ns",
-                                    "optional": false
+                                    "name": "ns"
                                 },
                                 {
                                     "documentation": "Highlight group to use for highlighting",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "higroup",
-                                    "optional": false
+                                    "name": "higroup"
                                 },
                                 {
                                     "documentation": "Start of region as a (line, column) tuple or string accepted by |getpos()|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -110,6 +114,7 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -117,12 +122,12 @@
                                                                 "view": "integer"
                                                             },
                                                             "kind": "index",
-                                                            "name": "1",
-                                                            "optional": false
+                                                            "name": "1"
                                                         },
                                                         {
                                                             "documentation": "",
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -130,8 +135,7 @@
                                                                 "view": "integer"
                                                             },
                                                             "kind": "index",
-                                                            "name": "2",
-                                                            "optional": false
+                                                            "name": "2"
                                                         }
                                                     ],
                                                     "kind": "table"
@@ -140,12 +144,12 @@
                                         },
                                         "view": "string|[integer, integer]"
                                     },
-                                    "name": "start",
-                                    "optional": false
+                                    "name": "start"
                                 },
                                 {
                                     "documentation": "End of region as a (line, column) tuple or string accepted by |getpos()|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -158,6 +162,7 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -165,12 +170,12 @@
                                                                 "view": "integer"
                                                             },
                                                             "kind": "index",
-                                                            "name": "1",
-                                                            "optional": false
+                                                            "name": "1"
                                                         },
                                                         {
                                                             "documentation": "",
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -178,8 +183,7 @@
                                                                 "view": "integer"
                                                             },
                                                             "kind": "index",
-                                                            "name": "2",
-                                                            "optional": false
+                                                            "name": "2"
                                                         }
                                                     ],
                                                     "kind": "table"
@@ -188,20 +192,19 @@
                                         },
                                         "view": "string|[integer, integer]"
                                     },
-                                    "name": "finish",
-                                    "optional": false
+                                    "name": "finish"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.hl.range.Opts"
                                         },
                                         "view": "(vim.hl.range.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -210,18 +213,19 @@
                                 {
                                     "documentation": "A timer which manages how much time the",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "uv.uv_timer_t"
                                         },
                                         "view": "(uv.uv_timer_t)?"
                                     },
-                                    "name": "range_timer",
-                                    "optional": true
+                                    "name": "range_timer"
                                 },
                                 {
                                     "documentation": "A function which allows clearing the highlight manually.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "arguments": [],
                                             "generics": [],
@@ -230,8 +234,7 @@
                                         },
                                         "view": "fun()?"
                                     },
-                                    "name": "range_clear",
-                                    "optional": true
+                                    "name": "range_clear"
                                 }
                             ]
                         },

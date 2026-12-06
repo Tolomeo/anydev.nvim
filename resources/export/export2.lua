@@ -340,9 +340,10 @@ export.makeInferObject["function"] = function(source, uri)
 		local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end)
-		local optional = argInfer and argInfer.node:isOptional() or false
+		-- local optional = argInfer and argInfer.node:isOptional() or false
 
-		table.insert(arguments, { name = name, documentation = documentation, infer = argType, optional = optional })
+		-- table.insert(arguments, { name = name, documentation = documentation, infer = argType, optional = optional })
+		table.insert(arguments, { name = name, documentation = documentation, infer = argType })
 	end
 
 	local returns = {}
@@ -365,9 +366,10 @@ export.makeInferObject["function"] = function(source, uri)
 			print(export.inspect(retType))
 		end ]]
 
-		local optional = retInfer and retInfer.node:isOptional() or false
+		-- local optional = retInfer and retInfer.node:isOptional() or false
 
-		table.insert(returns, { name = name, documentation = documentation, infer = retType, optional = optional })
+		-- table.insert(returns, { name = name, documentation = documentation, infer = retType, optional = optional })
+		table.insert(returns, { name = name, documentation = documentation, infer = retType })
 	end
 
 	return {
@@ -512,11 +514,12 @@ export.makeInferObject["doc.type.table"] = function(source, uri)
 			or ("[%q]"):format(field.name[1]) ]]
 		local documentation = ""
 		local fieldType, fieldInfer = export.inferObject({ field })
-		local optional = fieldInfer and fieldInfer.node:isOptional() or false
+		-- local optional = fieldInfer and fieldInfer.node:isOptional() or false
 
 		table.insert(
 			fields,
-			{ kind = kind, name = name, documentation = documentation, infer = fieldType, optional = optional }
+			-- { kind = kind, name = name, documentation = documentation, infer = fieldType, optional = optional }
+			{ kind = kind, name = name, documentation = documentation, infer = fieldType }
 		)
 
 		::continue::
@@ -609,9 +612,10 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end) ]]
 		local argType, argInfer = export.inferObject({ arg })
-		local optional = argInfer and argInfer.node:isOptional() or false
+		-- local optional = argInfer and argInfer.node:isOptional() or false
 
-		table.insert(arguments, { name = name, infer = argType, optional = optional })
+		-- table.insert(arguments, { name = name, infer = argType, optional = optional })
+		table.insert(arguments, { name = name, infer = argType })
 	end
 
 	local returns = {}
@@ -622,9 +626,10 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end) ]]
 		local retType, retInfer = export.inferObject({ ret })
-		local optional = retInfer and retInfer.node:isOptional() or false
+		-- local optional = retInfer and retInfer.node:isOptional() or false
 
-		table.insert(returns, { name = name, infer = retType, optional = optional })
+		-- table.insert(returns, { name = name, infer = retType, optional = optional })
+		table.insert(returns, { name = name, infer = retType })
 	end
 
 	return {
@@ -649,13 +654,14 @@ function export.inferObject(sources, resolveType)
 	for _, source in ipairs(sources) do
 		local infer = vm.getInfer(source)
 		local view = infer:view(wsRootUri)
+		local optional = infer.node:isOptional()
 
 		-- print(i)
 		-- print("source", export.inspect(source))
 		-- print("source view", view)
 
 		if view == "any" then
-			return { view = view, type = util.deepCopy(builtins["any"]) }, infer, source
+			return { view = view, type = util.deepCopy(builtins["any"]), optional = optional }, infer, source
 		end
 
 		--[[ if debug then
@@ -739,13 +745,13 @@ function export.inferObject(sources, resolveType)
 				-- print(export.inspect(types[1]))
 				print(export.inspect(types[1]))
 			end
-			return { view = view, type = types[1] }, infer, source
+			return { view = view, type = types[1], optional = optional }, infer, source
 		elseif #types > 1 then
-			return { view = view, type = { kind = "union", types = types } }, infer, source
+			return { view = view, type = { kind = "union", types = types }, optional = optional }, infer, source
 		end
 	end
 
-	return { view = "unknown", type = util.deepCopy(builtins["unknown"]) }, nil, nil
+	return { view = "unknown", type = util.deepCopy(builtins["unknown"]), optional = false }, nil, nil
 end
 
 --[[ export.makeDocObject["doc.type"] = function(source, init, has_seen)

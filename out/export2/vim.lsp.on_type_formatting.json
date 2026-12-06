@@ -1,36 +1,38 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Enables/disables on-type formatting globally or for the {filter}ed scope. The following are some\n practical usage examples:\n\n ```lua\n -- Enable for all clients\n vim.lsp.on_type_formatting.enable()\n\n -- Enable for a specific client\n vim.api.nvim_create_autocmd('LspAttach', {\n   callback = function(ev)\n     local client_id = ev.data.client_id\n     local client = assert(vim.lsp.get_client_by_id(client_id))\n     if client.name == 'rust-analyzer' then\n       vim.lsp.on_type_formatting.enable(true, { client_id = client_id })\n     end\n   end,\n })\n ```\n\n@*param* `enable` — true/nil to enable, false to disable.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "enable",
-                                    "optional": true
+                                    "name": "enable"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.on_type_formatting.enable.Filter"
                                         },
                                         "view": "(vim.lsp.on_type_formatting.enable.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],

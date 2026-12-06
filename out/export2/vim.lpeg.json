@@ -1,16 +1,19 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Returns a pattern that matches only if the input string at the current position is preceded by `patt`.\n Pattern `patt` must match only strings with some fixed length, and it cannot contain captures.\n Like the `and` predicate, this pattern never consumes any input, independently of success or failure.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -38,8 +41,7 @@
                                         },
                                         "view": "boolean|string|integer|table|vim.lpeg.Pattern"
                                     },
-                                    "name": "pattern",
-                                    "optional": false
+                                    "name": "pattern"
                                 }
                             ],
                             "generics": [],
@@ -48,14 +50,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Pattern"
                                         },
                                         "view": "vim.lpeg.Pattern"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -82,11 +84,13 @@
                 {
                     "documentation": " Creates a simple capture, which captures the substring of the subject that matches `patt`.\n The captured value is a string. If `patt` has other captures, their values are returned after this one.\n\n Example:\n\n ```lua\n local function split (s, sep)\n   sep = lpeg.P(sep)\n   local elem = lpeg.C((1 - sep) ^ 0)\n   local p = elem * (sep * elem) ^ 0\n   return lpeg.match(p, s)\n end\n local a, b, c = split('a,b,c', ',')\n assert(a == 'a')\n assert(b == 'b')\n assert(c == 'c')\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -118,8 +122,7 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 }
                             ],
                             "generics": [],
@@ -128,14 +131,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -162,19 +165,20 @@
                 {
                     "documentation": " Creates an argument capture. This pattern matches the empty string and produces the value given as the\n nth extra argument given in the call to `lpeg.match`.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "n",
-                                    "optional": false
+                                    "name": "n"
                                 }
                             ],
                             "generics": [],
@@ -183,14 +187,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -217,19 +221,20 @@
                 {
                     "documentation": " Creates a back capture. This pattern matches the empty string and produces the values produced by the most recent\n group capture named `name` (where `name` can be any Lua value). Most recent means the last complete outermost\n group capture with the given name. A Complete capture means that the entire pattern corresponding to the capture\n has matched. An Outermost capture means that the capture is not inside another complete capture.\n In the same way that LPeg does not specify when it evaluates captures, it does not specify whether it reuses\n values previously produced by the group or re-evaluates them.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "name",
-                                    "optional": false
+                                    "name": "name"
                                 }
                             ],
                             "generics": [],
@@ -238,14 +243,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -272,19 +277,20 @@
                 {
                     "documentation": " Creates a constant capture. This pattern matches the empty string and produces all given values as its captured values.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ],
                             "generics": [],
@@ -293,14 +299,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -327,11 +333,13 @@
                 {
                     "documentation": " Creates a fold capture. If `patt` produces a list of captures C1 C2 ... Cn, this capture will produce the value\n `func(...func(func(C1, C2), C3)...,Cn)`, that is, it will fold (or accumulate, or reduce) the captures from\n `patt` using function `func`. This capture assumes that `patt` should produce at least one capture with at\n least one value (of any type), which becomes the initial value of an accumulator. (If you need a specific\n initial value, you may prefix a constant capture to `patt`.) For each subsequent capture, LPeg calls `func`\n with this accumulator as the first argument and all values produced by the capture as extra arguments;\n the first result from this call becomes the new value for the accumulator. The final value of the accumulator\n becomes the captured value.\n\n Example:\n\n ```lua\n local number = lpeg.R('09') ^ 1 / tonumber\n local list = number * (',' * number) ^ 0\n local function add(acc, newvalue) return acc + newvalue end\n local sum = lpeg.Cf(list, add)\n assert(sum:match('10,30,43') == 83)\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -363,35 +371,35 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
                                                         },
                                                         "view": "any"
                                                     },
-                                                    "name": "acc",
-                                                    "optional": false
+                                                    "name": "acc"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
                                                         },
                                                         "view": "any"
                                                     },
-                                                    "name": "newvalue",
-                                                    "optional": false
+                                                    "name": "newvalue"
                                                 }
                                             ],
                                             "generics": [],
@@ -400,8 +408,7 @@
                                         },
                                         "view": "fun(acc: any, newvalue: any)"
                                     },
-                                    "name": "func",
-                                    "optional": false
+                                    "name": "func"
                                 }
                             ],
                             "generics": [],
@@ -410,14 +417,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -444,11 +451,13 @@
                 {
                     "documentation": " Creates a group capture. It groups all values returned by `patt` into a single capture.\n The group may be anonymous (if no name is given) or named with the given name (which\n can be any non-nil Lua value).",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -480,20 +489,19 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "name",
-                                    "optional": true
+                                    "name": "name"
                                 }
                             ],
                             "generics": [],
@@ -502,14 +510,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -536,11 +544,13 @@
                 {
                     "documentation": " Creates a match-time capture. Unlike all other captures, this one is evaluated immediately when a match occurs\n (even if it is part of a larger pattern that fails later). It forces the immediate evaluation of all its nested captures\n and then calls `function`. The given function gets as arguments the entire subject, the current position\n (after the match of `patt`), plus any capture values produced by `patt`. The first value returned by `function`\n defines how the match happens. If the call returns a number, the match succeeds and the returned number\n becomes the new current position. (Assuming a subject sand current position `i`, the returned number must be\n in the range `[i, len(s) + 1]`.) If the call returns `true`, the match succeeds without consuming any input\n (so, to return true is equivalent to return `i`). If the call returns `false`, `nil`, or no value, the match fails.\n Any extra values returned by the function become the values produced by the capture.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -572,46 +582,46 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
                                                         },
                                                         "view": "string"
                                                     },
-                                                    "name": "s",
-                                                    "optional": false
+                                                    "name": "s"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
                                                         },
                                                         "view": "integer"
                                                     },
-                                                    "name": "i",
-                                                    "optional": false
+                                                    "name": "i"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
                                                         },
                                                         "view": "any"
                                                     },
-                                                    "name": "...",
-                                                    "optional": false
+                                                    "name": "..."
                                                 }
                                             ],
                                             "generics": [],
@@ -619,6 +629,7 @@
                                             "returns": [
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "union",
                                                             "types": [
@@ -634,26 +645,24 @@
                                                         },
                                                         "view": "boolean|integer"
                                                     },
-                                                    "name": "position",
-                                                    "optional": false
+                                                    "name": "position"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
                                                         },
                                                         "view": "any"
                                                     },
-                                                    "name": "...",
-                                                    "optional": false
+                                                    "name": "..."
                                                 }
                                             ]
                                         },
                                         "view": "fun(s: string, i: integer, ...any):(position: boolean|integer, ...any)"
                                     },
-                                    "name": "fn",
-                                    "optional": false
+                                    "name": "fn"
                                 }
                             ],
                             "generics": [],
@@ -662,14 +671,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -696,6 +705,7 @@
                 {
                     "documentation": " Creates a position capture. It matches the empty string and captures the position in the\n subject where the match occurs. The captured value is a number.\n\n Example:\n\n ```lua\n local I = lpeg.Cp()\n local function anywhere(p) return lpeg.P({I * p * I + 1 * lpeg.V(1)}) end\n local match_start, match_end = anywhere('world'):match('hello world!')\n assert(match_start == 7)\n assert(match_end == 12)\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -704,14 +714,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -738,11 +748,13 @@
                 {
                     "documentation": " Creates a substitution capture. This function creates a substitution capture, which\n captures the substring of the subject that matches `patt`, with substitutions.\n For any capture inside `patt` with a value, the substring that matched the capture\n is replaced by the capture value (which should be a string). The final captured\n value is the string resulting from all replacements.\n\n Example:\n\n ```lua\n local function gsub (s, patt, repl)\n   patt = lpeg.P(patt)\n   patt = lpeg.Cs((patt / repl + 1) ^ 0)\n   return lpeg.match(patt, s)\n end\n assert(gsub('Hello, xxx!', 'xxx', 'World') == 'Hello, World!')\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -774,8 +786,7 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 }
                             ],
                             "generics": [],
@@ -784,14 +795,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -818,11 +829,13 @@
                 {
                     "documentation": " Creates a table capture. This capture returns a table with all values from all anonymous captures\n made by `patt` inside this table in successive integer keys, starting at 1.\n Moreover, for each named capture group created by `patt`, the first value of the group is put into\n the table with the group name as its key. The captured value is only the table.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -854,8 +867,7 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "patt",
-                                    "optional": false
+                                    "name": "patt"
                                 }
                             ],
                             "generics": [],
@@ -864,14 +876,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Capture"
                                         },
                                         "view": "vim.lpeg.Capture"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -898,11 +910,13 @@
                 {
                     "documentation": " Converts the given value into a proper pattern. The following rules are applied:\n * If the argument is a pattern, it is returned unmodified.\n * If the argument is a string, it is translated to a pattern that matches the string literally.\n * If the argument is a non-negative number `n`, the result is a pattern that matches exactly `n` characters.\n * If the argument is a negative number `-n`, the result is a pattern that succeeds only if\n the input string has less than `n` characters left: `lpeg.P(-n)` is equivalent to `-lpeg.P(n)`\n (see the unary minus operation).\n * If the argument is a boolean, the result is a pattern that always succeeds or always fails\n (according to the boolean value), without consuming any input.\n * If the argument is a table, it is interpreted as a grammar (see Grammars).\n * If the argument is a function, returns a pattern equivalent to a match-time capture over the empty string.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -934,8 +948,7 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "value",
-                                    "optional": false
+                                    "name": "value"
                                 }
                             ],
                             "generics": [],
@@ -944,14 +957,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Pattern"
                                         },
                                         "view": "vim.lpeg.Pattern"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -978,19 +991,20 @@
                 {
                     "documentation": " Returns a pattern that matches any single character belonging to one of the given ranges.\n Each `range` is a string `xy` of length 2, representing all characters with code between the codes of\n `x` and `y` (both inclusive). As an example, the pattern `lpeg.R('09')` matches any digit, and\n `lpeg.R('az', 'AZ')` matches any ASCII letter.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ],
                             "generics": [],
@@ -999,14 +1013,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Pattern"
                                         },
                                         "view": "vim.lpeg.Pattern"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1033,19 +1047,20 @@
                 {
                     "documentation": " Returns a pattern that matches any single character that appears in the given string (the `S` stands for Set).\n As an example, the pattern `lpeg.S('+-*/')` matches any arithmetic operator. Note that, if `s` is a character\n (that is, a string of length 1), then `lpeg.P(s)` is equivalent to `lpeg.S(s)` which is equivalent to\n `lpeg.R(s..s)`. Note also that both `lpeg.S('')` and `lpeg.R()` are patterns that always fail.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "string",
-                                    "optional": false
+                                    "name": "string"
                                 }
                             ],
                             "generics": [],
@@ -1054,14 +1069,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Pattern"
                                         },
                                         "view": "vim.lpeg.Pattern"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1088,11 +1103,13 @@
                 {
                     "documentation": " Creates a non-terminal (a variable) for a grammar. This operation creates a non-terminal (a variable)\n for a grammar. The created non-terminal refers to the rule indexed by `v` in the enclosing grammar.\n\n Example:\n\n ```lua\n local b = lpeg.P({'(' * ((1 - lpeg.S '()') + lpeg.V(1)) ^ 0 * ')'})\n assert(b:match('((string))') == 11)\n assert(b:match('(') == nil)\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1132,8 +1149,7 @@
                                         },
                                         "view": "boolean|string|number|function|table...(+3)"
                                     },
-                                    "name": "v",
-                                    "optional": false
+                                    "name": "v"
                                 }
                             ],
                             "generics": [],
@@ -1142,14 +1158,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Pattern"
                                         },
                                         "view": "vim.lpeg.Pattern"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1176,19 +1192,20 @@
                 {
                     "documentation": " Returns a table with patterns for matching some character classes according to the current locale.\n The table has fields named `alnum`, `alpha`, `cntrl`, `digit`, `graph`, `lower`, `print`, `punct`,\n `space`, `upper`, and `xdigit`, each one containing a correspondent pattern. Each pattern matches\n any single character that belongs to its class.\n If called with an argument `table`, then it creates those fields inside the given table and returns\n that table.\n\n Example:\n\n ```lua\n lpeg.locale(lpeg)\n local space = lpeg.space ^ 0\n local name = lpeg.C(lpeg.alpha ^ 1) * space\n local sep = lpeg.S(',;') * space\n local pair = lpeg.Cg(name * '=' * space * name) * sep ^ -1\n local list = lpeg.Cf(lpeg.Ct('') * pair ^ 0, rawset)\n local t = list:match('a=b, c = hi; next = pi')\n assert(t.a == 'b')\n assert(t.c == 'hi')\n assert(t.next == 'pi')\n local locale = lpeg.locale()\n assert(type(locale.digit) == 'userdata')\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table?"
                                     },
-                                    "name": "tab",
-                                    "optional": true
+                                    "name": "tab"
                                 }
                             ],
                             "generics": [],
@@ -1197,14 +1214,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lpeg.Locale"
                                         },
                                         "view": "vim.lpeg.Locale"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1231,11 +1248,13 @@
                 {
                     "documentation": " Matches the given `pattern` against the `subject` string. If the match succeeds, returns the index in the\n subject of the first character after the match, or the captured values (if the pattern captured any value).\n An optional numeric argument `init` makes the match start at that position in the subject string. As usual\n in Lua libraries, a negative value counts from the end. Unlike typical pattern-matching functions, `match`\n works only in anchored mode; that is, it tries to match the pattern with a prefix of the given subject\n string (at position `init`), not with an arbitrary substring of the subject. So, if we want to find a\n pattern anywhere in a string, we must either write a loop in Lua or write a pattern that\n matches anywhere.\n\n Example:\n\n ```lua\n local pattern = lpeg.R('az') ^ 1 * -1\n assert(pattern:match('hello') == 6)\n assert(lpeg.match(pattern, 'hello') == 6)\n assert(pattern:match('1 hello') == nil)\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1267,44 +1286,43 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "pattern",
-                                    "optional": false
+                                    "name": "pattern"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "subject",
-                                    "optional": false
+                                    "name": "subject"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "init",
-                                    "optional": true
+                                    "name": "init"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ],
                             "generics": [],
@@ -1313,14 +1331,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ]
                         },
@@ -1347,19 +1365,20 @@
                 {
                     "documentation": " Sets a limit for the size of the backtrack stack used by LPeg to track calls and choices.\n The default limit is `400`. Most well-written patterns need little backtrack levels and\n therefore you seldom need to change this limit; before changing it you should try to rewrite\n your pattern to avoid the need for extra space. Nevertheless, a few useful patterns may overflow.\n Also, with recursive grammars, subjects with deep recursion may also need larger limits.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "max",
-                                    "optional": false
+                                    "name": "max"
                                 }
                             ],
                             "generics": [],
@@ -1389,11 +1408,13 @@
                 {
                     "documentation": " Returns the string `\"pattern\"` if the given value is a pattern, otherwise `nil`.\n\n\n```lua\nreturn #1:\n    | \"pattern\"\n```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1425,8 +1446,7 @@
                                         },
                                         "view": "boolean|string|integer|function|table...(+1)"
                                     },
-                                    "name": "value",
-                                    "optional": false
+                                    "name": "value"
                                 }
                             ],
                             "generics": [],
@@ -1435,6 +1455,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1450,8 +1471,7 @@
                                         },
                                         "view": "\"pattern\"|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -1478,6 +1498,7 @@
                 {
                     "documentation": " Returns a string with the running version of LPeg.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -1486,14 +1507,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },

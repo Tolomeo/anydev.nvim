@@ -1,36 +1,38 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Enable or disable a linked editing session globally or for a specific client. The following is a\n practical usage example:\n\n ```lua\n vim.lsp.start({\n   name = 'html',\n   cmd = '…',\n   on_attach = function(client)\n     vim.lsp.linked_editing_range.enable(true, { client_id = client.id })\n   end,\n })\n ```\n\n@*param* `enable` — `true` or `nil` to enable, `false` to disable.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "`true` or `nil` to enable, `false` to disable.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "enable",
-                                    "optional": true
+                                    "name": "enable"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.linked_editing_range.enable.Filter"
                                         },
                                         "view": "(vim.lsp.linked_editing_range.enable.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],

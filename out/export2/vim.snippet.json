@@ -1,11 +1,13 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "vim.snippet.Session"
@@ -33,6 +35,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "vim.snippet.Session"
@@ -60,19 +63,20 @@
                 {
                     "documentation": " Returns `true` if there's an active snippet in the current buffer,\n applying the given filter if provided.\n\n@*param* `filter` — Filter to constrain the search with:\n\n - `direction` (vim.snippet.Direction): Navigation direction. Will return `true` if the snippet\n can be jumped in the given direction.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Filter to constrain the search with:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.snippet.ActiveFilter"
                                         },
                                         "view": "(vim.snippet.ActiveFilter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],
@@ -81,14 +85,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -115,19 +119,20 @@
                 {
                     "documentation": " Expands the given snippet text.\n Refer to https://microsoft.github.io/language-server-protocol/specification/#snippet_syntax\n for the specification of valid input.\n\n Tabstops are highlighted with |hl-SnippetTabstop| and |hl-SnippetTabstopActive|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "input",
-                                    "optional": false
+                                    "name": "input"
                                 }
                             ],
                             "generics": [],
@@ -157,19 +162,20 @@
                 {
                     "documentation": " Jumps to the next (or previous) placeholder in the current snippet, if possible.\n\n By default `<Tab>` is setup to jump if a snippet is active. The default mapping looks like:\n\n ```lua\n vim.keymap.set({ 'i', 's' }, '<Tab>', function()\n    if vim.snippet.active({ direction = 1 }) then\n      return '<Cmd>lua vim.snippet.jump(1)<CR>'\n    else\n      return '<Tab>'\n    end\n  end, { desc = '...', expr = true, silent = true })\n ```\n\n@*param* `direction` — Navigation direction. -1 for previous, 1 for next.\n\n```lua\ndirection:\n    | -1\n    | 1\n```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Navigation direction. -1 for previous, 1 for next.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.snippet.Direction"
                                         },
                                         "view": "vim.snippet.Direction"
                                     },
-                                    "name": "direction",
-                                    "optional": false
+                                    "name": "direction"
                                 }
                             ],
                             "generics": [],
@@ -199,6 +205,7 @@
                 {
                     "documentation": "",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "builtin",
                             "value": "nil"
@@ -226,6 +233,7 @@
                 {
                     "documentation": " Exits the current snippet.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],

@@ -1,24 +1,26 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Converts `path` to an absolute path. Expands tilde (~) at the beginning of the path\n to the user's home directory. Does not check if the path exists, normalize the path, resolve\n symlinks or hardlinks (including `.` and `..`), or expand environment variables. If the path is\n already absolute, it is returned unchanged. Also converts `\\` path separators to `/`.\n\n @since 13\n\n@*param* `path` — Path\n\n@*return* `Absolute` — path",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 }
                             ],
                             "generics": [],
@@ -27,14 +29,14 @@
                                 {
                                     "documentation": "path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "Absolute",
-                                    "optional": false
+                                    "name": "Absolute"
                                 }
                             ]
                         },
@@ -61,25 +63,27 @@
                 {
                     "documentation": " Gets the basename of the given path (not expanded/resolved).\n\n@*param* `file` — Path\n\n@*return* `Basename` — of {file}",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "genericreference",
                                             "value": "T"
                                         },
                                         "view": "<T:string|nil>"
                                     },
-                                    "name": "file",
-                                    "optional": false
+                                    "name": "file"
                                 }
                             ],
                             "generics": [
                                 {
                                     "constraints": [
                                         {
+                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "string"
@@ -87,6 +91,7 @@
                                             "view": "string"
                                         },
                                         {
+                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "nil"
@@ -102,14 +107,14 @@
                                 {
                                     "documentation": "of {file}",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "genericreference",
                                             "value": "T"
                                         },
                                         "view": "<T:string|nil>"
                                     },
-                                    "name": "Basename",
-                                    "optional": false
+                                    "name": "Basename"
                                 }
                             ]
                         },
@@ -136,31 +141,32 @@
                 {
                     "documentation": " Gets an iterator over items found in `path` (normalized via |vim.fs.normalize()|).\n\n@*param* `path` — Directory to iterate over, normalized via |vim.fs.normalize()|.\n\n@*param* `opts` — Optional keyword arguments:\n\n@*return* `over` — items in {path}. Each iteration yields two values: \"name\" and \"type\".\n\n        \"name\" is the basename of the item relative to {path}.\n        \"type\" is one of the following:\n        \"file\", \"directory\", \"link\", \"fifo\", \"socket\", \"char\", \"block\", \"unknown\".",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Directory to iterate over, normalized via |vim.fs.normalize()|.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 },
                                 {
                                     "documentation": "Optional keyword arguments:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.fs.dir.Opts"
                                         },
                                         "view": "(vim.fs.dir.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -169,14 +175,14 @@
                                 {
                                     "documentation": "items in {path}. Each iteration yields two values: \"name\" and \"type\".",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "Iterator"
                                         },
                                         "view": "Iterator"
                                     },
-                                    "name": "over",
-                                    "optional": false
+                                    "name": "over"
                                 }
                             ]
                         },
@@ -203,25 +209,27 @@
                 {
                     "documentation": " Gets the parent directory of the given path (not expanded/resolved, the caller must do that).\n\n@*param* `file` — Path\n\n@*return* `Parent` — directory of {file}",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "genericreference",
                                             "value": "T"
                                         },
                                         "view": "<T:string|nil>"
                                     },
-                                    "name": "file",
-                                    "optional": false
+                                    "name": "file"
                                 }
                             ],
                             "generics": [
                                 {
                                     "constraints": [
                                         {
+                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "string"
@@ -229,6 +237,7 @@
                                             "view": "string"
                                         },
                                         {
+                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "nil"
@@ -244,14 +253,14 @@
                                 {
                                     "documentation": "directory of {file}",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "genericreference",
                                             "value": "T"
                                         },
                                         "view": "<T:string|nil>"
                                     },
-                                    "name": "Parent",
-                                    "optional": false
+                                    "name": "Parent"
                                 }
                             ]
                         },
@@ -278,31 +287,32 @@
                 {
                     "documentation": " Return the file's last extension, if any.\n\n Similar to |fnamemodify()| with the |::e| modifier. The extension does not include a leading\n period.\n\n Examples:\n\n ```lua\n vim.fs.ext('archive.tar.gz') -- 'gz'\n vim.fs.ext('~/.git') -- ''\n vim.fs.ext('plugin/myplug.lua') -- 'lua'\n ```\n\n@*param* `file` — Path\n\n@*param* `opts` — Reserved for future use\n\n@*return* `Extension` — of {file}",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "file",
-                                    "optional": false
+                                    "name": "file"
                                 },
                                 {
                                     "documentation": "Reserved for future use",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -311,14 +321,14 @@
                                 {
                                     "documentation": "of {file}",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "Extension",
-                                    "optional": false
+                                    "name": "Extension"
                                 }
                             ]
                         },
@@ -345,11 +355,13 @@
                 {
                     "documentation": " Find files or directories (or other items as specified by `opts.type`) in the given path.\n\n Finds items given in {names} starting from {path}. If {upward} is \"true\"\n then the search traverses upward through parent directories; otherwise,\n the search traverses downward. Note that downward searches are recursive\n and may search through many directories! If {stop} is non-nil, then the\n search stops when the directory given in {stop} is reached. The search\n terminates when {limit} (default 1) matches are found. You can set {type}\n to \"file\", \"directory\", \"link\", \"socket\", \"char\", \"block\", or \"fifo\"\n to narrow the search to find only that type.\n\n Examples:\n\n ```lua\n -- List all test directories under the runtime directory.\n local dirs = vim.fs.find(\n   { 'test', 'tst', 'testdir' },\n   { limit = math.huge, type = 'directory', path = './runtime/' }\n )\n\n -- Get all \"lib/*.cpp\" and \"lib/*.hpp\" files, using Lua patterns.\n -- Or use `vim.glob.to_lpeg(…):match(…)` for glob/wildcard matching.\n local files = vim.fs.find(function(name, path)\n   return name:match('.*%.[ch]pp$') and path:match('[/\\\\]lib$')\n end, { limit = math.huge, type = 'file' })\n ```\n\n@*param* `names` — Names of the items to find.\n\n             Must be base names, paths and globs are not supported when {names} is a string or a table.\n             If {names} is a function, it is called for each traversed item with args:\n             - name: base name of the current item\n             - path: full path of the current item\n\n             The function should return `true` if the given item is considered a match.\n\n@*param* `opts` — Optional keyword arguments:\n\n@*return* — Normalized paths |vim.fs.normalize()| of all matching items",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Names of the items to find.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -361,25 +373,25 @@
                                                     "arguments": [
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "string"
                                                                 },
                                                                 "view": "string"
                                                             },
-                                                            "name": "name",
-                                                            "optional": false
+                                                            "name": "name"
                                                         },
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "string"
                                                                 },
                                                                 "view": "string"
                                                             },
-                                                            "name": "path",
-                                                            "optional": false
+                                                            "name": "path"
                                                         }
                                                     ],
                                                     "generics": [],
@@ -387,14 +399,14 @@
                                                     "returns": [
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "boolean"
                                                                 },
                                                                 "view": "boolean"
                                                             },
-                                                            "name": "",
-                                                            "optional": false
+                                                            "name": ""
                                                         }
                                                     ]
                                                 },
@@ -409,20 +421,19 @@
                                         },
                                         "view": "string|fun(name: string, path: string):boolean|string[]"
                                     },
-                                    "name": "names",
-                                    "optional": false
+                                    "name": "names"
                                 },
                                 {
                                     "documentation": "Optional keyword arguments:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.fs.find.Opts"
                                         },
                                         "view": "(vim.fs.find.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -431,6 +442,7 @@
                                 {
                                     "documentation": "Normalized paths |vim.fs.normalize()| of all matching items",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -440,8 +452,7 @@
                                         },
                                         "view": "string[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -468,19 +479,20 @@
                 {
                     "documentation": " Concatenates partial paths (one absolute or relative path followed by zero or more relative\n paths). Slashes are normalized: redundant slashes are removed, and (on Windows) backslashes are\n replaced with forward-slashes. Empty segments are removed. Paths are not expanded/resolved.\n\n Examples:\n - \"foo/\", \"/bar\" => \"foo/bar\"\n - \"\", \"after/plugin\" => \"after/plugin\"\n - Windows: \"a\\foo\\\", \"\\bar\" => \"a/foo/bar\"",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "...",
-                                    "optional": false
+                                    "name": "..."
                                 }
                             ],
                             "generics": [],
@@ -489,14 +501,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -523,31 +535,32 @@
                 {
                     "documentation": " Normalize a path to a standard format. A tilde (~) character at the beginning of the path is\n expanded to the user's home directory and environment variables are also expanded. \".\" and \"..\"\n components are also resolved, except when the path is relative and trying to resolve it would\n result in an absolute path.\n - \".\" as the only part in a relative path:\n   - \".\" => \".\"\n   - \"././\" => \".\"\n - \"..\" when it leads outside the current directory\n   - \"foo/../../bar\" => \"../bar\"\n   - \"../../foo\" => \"../../foo\"\n - \"..\" in the root directory returns the root directory.\n   - \"/../../\" => \"/\"\n\n On Windows, backslash (\\) characters are converted to forward slashes (/).\n\n Examples:\n ```lua\n [[C:\\Users\\jdoe]]                         => \"C:/Users/jdoe\"\n \"~/src/neovim\"                            => \"/home/jdoe/src/neovim\"\n \"$XDG_CONFIG_HOME/nvim/init.vim\"          => \"/Users/jdoe/.config/nvim/init.vim\"\n \"~/src/nvim/api/../tui/./tui.c\"           => \"/home/jdoe/src/nvim/tui/tui.c\"\n \"./foo/bar\"                               => \"foo/bar\"\n \"foo/../../../bar\"                        => \"../../bar\"\n \"/home/jdoe/../../../bar\"                 => \"/bar\"\n \"C:foo/../../baz\"                         => \"C:../baz\"\n \"C:/foo/../../baz\"                        => \"C:/baz\"\n [[\\\\?\\UNC\\server\\share\\foo\\..\\..\\..\\bar]] => \"//?/UNC/server/share/bar\"\n ```\n\n@*param* `path` — Path to normalize\n\n@*return* — : Normalized path",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path to normalize",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.fs.normalize.Opts"
                                         },
                                         "view": "(vim.fs.normalize.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -556,14 +569,14 @@
                                 {
                                     "documentation": ": Normalized path",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -590,19 +603,20 @@
                 {
                     "documentation": " Iterate over all the parents of the given path (not expanded/resolved, the caller must do that).\n\n Example:\n\n ```lua\n local root_dir\n for dir in vim.fs.parents(vim.api.nvim_buf_get_name(0)) do\n   if vim.fn.isdirectory(dir .. '/.git') == 1 then\n     root_dir = dir\n     break\n   end\n end\n\n if root_dir then\n   print('Found git repository at', root_dir)\n end\n ```\n\n@*param* `start` — Initial path.\n\n@*return* — Iterator\n\n@*return*\n\n@*return*",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Initial path.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "start",
-                                    "optional": false
+                                    "name": "start"
                                 }
                             ],
                             "generics": [],
@@ -611,29 +625,30 @@
                                 {
                                     "documentation": "Iterator",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
                                                         },
                                                         "view": "any"
                                                     },
-                                                    "name": "_",
-                                                    "optional": false
+                                                    "name": "_"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
                                                         },
                                                         "view": "string"
                                                     },
-                                                    "name": "dir",
-                                                    "optional": false
+                                                    "name": "dir"
                                                 }
                                             ],
                                             "generics": [],
@@ -641,37 +656,37 @@
                                             "returns": [
                                                 {
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
                                                         },
                                                         "view": "string?"
                                                     },
-                                                    "name": "",
-                                                    "optional": true
+                                                    "name": ""
                                                 }
                                             ]
                                         },
                                         "view": "fun(_: any, dir: string):string?"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "nil"
                                         },
                                         "view": "nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -687,8 +702,7 @@
                                         },
                                         "view": "string|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -715,43 +729,44 @@
                 {
                     "documentation": " Gets `target` path relative to `base`, or `nil` if `base` is not an ancestor.\n\n Example:\n\n ```lua\n vim.fs.relpath('/var', '/var/lib') -- 'lib'\n vim.fs.relpath('/var', '/usr/bin') -- nil\n ```\n\n @since 13\n\n@*param* `opts` — Reserved for future use",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "base",
-                                    "optional": false
+                                    "name": "base"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "target",
-                                    "optional": false
+                                    "name": "target"
                                 },
                                 {
                                     "documentation": "Reserved for future use",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -760,6 +775,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -775,8 +791,7 @@
                                         },
                                         "view": "string|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -803,31 +818,32 @@
                 {
                     "documentation": " Removes a file or directory.\n\n Removes symlinks without touching the origin. To remove the origin, resolve it explicitly\n with |uv.fs_realpath()|:\n ```lua\n vim.fs.rm(vim.uv.fs_realpath('symlink-dir'), { recursive = true })\n ```\n\n @since 13\n\n@*param* `path` — Path to remove (not expanded/resolved).",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path to remove (not expanded/resolved).",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.fs.rm.Opts"
                                         },
                                         "view": "(vim.fs.rm.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -857,11 +873,13 @@
                 {
                     "documentation": " Find the first parent directory containing a specific \"marker\", relative to a file path or\n buffer.\n\n If the buffer is unnamed (has no backing file) or has a non-empty 'buftype' then the search\n begins from Nvim's |current-directory|.\n\n Examples:\n\n ```lua\n -- Find the root of a Python project, starting from file 'main.py'\n vim.fs.root(vim.fs.joinpath(vim.env.PWD, 'main.py'), {'pyproject.toml', 'setup.py' })\n\n -- Find the root of a git repository\n vim.fs.root(0, '.git')\n\n -- Find the parent directory containing any file with a .csproj extension\n vim.fs.root(0, function(name, path)\n   return vim.fs.ext(name) == 'csproj'\n end)\n\n -- Find the first ancestor directory containing EITHER \"stylua.toml\" or \".luarc.json\"; if\n -- not found, find the first ancestor containing \".git\":\n vim.fs.root(0, { { 'stylua.toml', '.luarc.json' }, '.git' })\n ```\n\n @since 12\n\n@*param* `source` — Buffer number (0 for current buffer) or file path (absolute or\n\n               relative, expanded via `abspath()`) to begin the search from.\n               Filename, function, or list thereof, that decides how to find the root. To\n               indicate \"equal priority\", specify items in a nested list `{ { 'a.txt', 'b.lua' }, … }`.\n               A function item must return true if `name` and `path` are a match. Each item\n               (which may itself be a nested list) is evaluated in-order against all ancestors,\n               until a match is found.\n\n@*return* — Directory path containing one of the given markers, or nil if no directory was\n\n                   found.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number (0 for current buffer) or file path (absolute or",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -877,12 +895,12 @@
                                         },
                                         "view": "string|integer"
                                     },
-                                    "name": "source",
-                                    "optional": false
+                                    "name": "source"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -902,25 +920,25 @@
                                                                 "arguments": [
                                                                     {
                                                                         "infer": {
+                                                                            "optional": false,
                                                                             "type": {
                                                                                 "kind": "builtin",
                                                                                 "value": "string"
                                                                             },
                                                                             "view": "string"
                                                                         },
-                                                                        "name": "name",
-                                                                        "optional": false
+                                                                        "name": "name"
                                                                     },
                                                                     {
                                                                         "infer": {
+                                                                            "optional": false,
                                                                             "type": {
                                                                                 "kind": "builtin",
                                                                                 "value": "string"
                                                                             },
                                                                             "view": "string"
                                                                         },
-                                                                        "name": "path",
-                                                                        "optional": false
+                                                                        "name": "path"
                                                                     }
                                                                 ],
                                                                 "generics": [],
@@ -928,14 +946,14 @@
                                                                 "returns": [
                                                                     {
                                                                         "infer": {
+                                                                            "optional": false,
                                                                             "type": {
                                                                                 "kind": "builtin",
                                                                                 "value": "boolean"
                                                                             },
                                                                             "view": "boolean"
                                                                         },
-                                                                        "name": "",
-                                                                        "optional": false
+                                                                        "name": ""
                                                                     }
                                                                 ]
                                                             },
@@ -954,25 +972,25 @@
                                                     "arguments": [
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "string"
                                                                 },
                                                                 "view": "string"
                                                             },
-                                                            "name": "name",
-                                                            "optional": false
+                                                            "name": "name"
                                                         },
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "string"
                                                                 },
                                                                 "view": "string"
                                                             },
-                                                            "name": "path",
-                                                            "optional": false
+                                                            "name": "path"
                                                         }
                                                     ],
                                                     "generics": [],
@@ -980,14 +998,14 @@
                                                     "returns": [
                                                         {
                                                             "infer": {
+                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "boolean"
                                                                 },
                                                                 "view": "boolean"
                                                             },
-                                                            "name": "",
-                                                            "optional": false
+                                                            "name": ""
                                                         }
                                                     ]
                                                 }
@@ -995,8 +1013,7 @@
                                         },
                                         "view": "string|(string|fun(name: string, path: string):boolean|string[])[]|fun(name: string, path: string):boolean"
                                     },
-                                    "name": "marker",
-                                    "optional": false
+                                    "name": "marker"
                                 }
                             ],
                             "generics": [],
@@ -1005,14 +1022,14 @@
                                 {
                                     "documentation": "Directory path containing one of the given markers, or nil if no directory was",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "",
-                                    "optional": true
+                                    "name": ""
                                 }
                             ]
                         },

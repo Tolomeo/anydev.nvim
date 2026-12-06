@@ -1,11 +1,13 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Get an available command used to open the path or URL.\n\n@*return* — Command, or nil if not found.\n\n@*return* — Error message on failure, or nil on success.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -14,6 +16,7 @@
                                 {
                                     "documentation": "Command, or nil if not found.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -32,12 +35,12 @@
                                         },
                                         "view": "string[]|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 },
                                 {
                                     "documentation": "Error message on failure, or nil on success.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -53,8 +56,7 @@
                                         },
                                         "view": "string|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -81,6 +83,7 @@
                 {
                     "documentation": " Returns all URLs at cursor, if any.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -89,6 +92,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -98,8 +102,7 @@
                                         },
                                         "view": "string[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -126,35 +129,37 @@
                 {
                     "documentation": " Prompts the user for input, allowing arbitrary (potentially asynchronous) work until\n `on_confirm`.\n\n Example:\n\n ```lua\n local opts = { prompt = 'Enter value for shiftwidth: ', scope = 'buffer' }\n vim.ui.input(opts, function(input)\n     vim.o.shiftwidth = tonumber(input)\n end)\n ```\n\n@*param* `opts` — Additional options. See |input()|\n\n               `input` is what the user typed (it might be\n               an empty string if nothing was entered), or\n               `nil` if the user aborted the dialog.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Additional options. See |input()|",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.ui.input.Opts"
                                         },
                                         "view": "(vim.ui.input.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
                                                         },
                                                         "view": "string?"
                                                     },
-                                                    "name": "input",
-                                                    "optional": true
+                                                    "name": "input"
                                                 }
                                             ],
                                             "generics": [],
@@ -163,8 +168,7 @@
                                         },
                                         "view": "fun(input?: string)"
                                     },
-                                    "name": "on_confirm",
-                                    "optional": false
+                                    "name": "on_confirm"
                                 }
                             ],
                             "generics": [],
@@ -194,31 +198,32 @@
                 {
                     "documentation": " Opens `path` with the system default handler (macOS `open`, Windows `explorer.exe`, Linux\n `xdg-open`, …), or returns (but does not show) an error message on failure.\n\n Can also be invoked with `:Open`. [:Open](file:///usr/local/share/nvim/runtime/lua/vim)\n\n Expands \"~/\" and environment variables in filesystem paths.\n\n Examples:\n\n ```lua\n -- Asynchronous.\n vim.ui.open(\"https://neovim.io/\")\n vim.ui.open(\"~/path/to/file\")\n -- Use the \"osurl\" command to handle the path or URL.\n vim.ui.open(\"gh#neovim/neovim!29490\", { cmd = { 'osurl' } })\n -- Synchronous (wait until the process exits).\n local cmd, err = vim.ui.open(\"$VIMRUNTIME\")\n if cmd then\n   cmd:wait()\n end\n ```\n\n@*param* `path` — Path or URL to open\n\n@*param* `opt` — Options\n\n\n@*return* — Command object, or nil if not found.\n\n@*return* — Error message on failure, or nil on success.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path or URL to open",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 },
                                 {
                                     "documentation": "Options",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.ui.open.Opts"
                                         },
                                         "view": "(vim.ui.open.Opts)?"
                                     },
-                                    "name": "opt",
-                                    "optional": true
+                                    "name": "opt"
                                 }
                             ],
                             "generics": [],
@@ -227,6 +232,7 @@
                                 {
                                     "documentation": "Command object, or nil if not found.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -242,12 +248,12 @@
                                         },
                                         "view": "vim.SystemObj|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 },
                                 {
                                     "documentation": "Error message on failure, or nil on success.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -263,8 +269,7 @@
                                         },
                                         "view": "string|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -291,6 +296,7 @@
                 {
                     "documentation": " Gets a status description summarizing currently running progress messages.\n Convenient for inclusion in 'statusline'.\n\n@*return* — Progress status",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -299,14 +305,14 @@
                                 {
                                     "documentation": "Progress status",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -333,11 +339,13 @@
                 {
                     "documentation": " Prompts the user to pick from a list of items, allowing arbitrary (potentially asynchronous)\n work until `on_choice`.\n\n Plugins may override `vim.ui.select` to provide a custom \"picker\" interface; they are expected\n to call the `format_item` and `preview_item` handlers (if any) provided by the caller. They may\n also use the `kind` hint (if provided by the caller) to decide how to handle some items.\n\n Note: the default `vim.ui.select` currently doesn't support preview.\n\n Example:\n\n ```lua\n vim.ui.select({ 'tabs', 'spaces' }, {\n   prompt = 'Select tabs or spaces:',\n   format_item = function(item)\n     return ('I choose %s!'):format(item)\n   end,\n   preview_item = function(item)\n     local lines = { 'This is ' .. vim.inspect(item) }\n     local buf = vim.api.nvim_create_buf(false, true)\n     vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)\n     vim.bo[buf].bufhidden = 'wipe'\n     return { buf = buf }\n   end,\n }, function(choice)\n   vim.o.expandtab = choice == 'spaces'\n   vim.print(('Selected \"%s\" => expandtab=%s'):format(choice, vim.o.expandtab))\n end)\n ```\n\n@*param* `items` — Arbitrary items\n\n@*param* `opts` — Options\n\n@*param* `on_choice` — Called once the user made a choice.\n\n `idx` is the 1-based index of `item` within `items`, or `nil` if the user aborted the dialog.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Arbitrary items",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "genericreference",
@@ -347,28 +355,29 @@
                                         },
                                         "view": "<T>[]"
                                     },
-                                    "name": "items",
-                                    "optional": false
+                                    "name": "items"
                                 },
                                 {
                                     "documentation": "Options",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.ui.select.Opts"
                                         },
                                         "view": "vim.ui.select.Opts"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "Called once the user made a choice.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "union",
                                                             "types": [
@@ -384,11 +393,11 @@
                                                         },
                                                         "view": "<T>|nil"
                                                     },
-                                                    "name": "item",
-                                                    "optional": false
+                                                    "name": "item"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "kind": "union",
                                                             "types": [
@@ -404,8 +413,7 @@
                                                         },
                                                         "view": "integer|nil"
                                                     },
-                                                    "name": "idx",
-                                                    "optional": false
+                                                    "name": "idx"
                                                 }
                                             ],
                                             "generics": [],
@@ -414,8 +422,7 @@
                                         },
                                         "view": "fun(item: <T>|nil, idx: integer|nil)"
                                     },
-                                    "name": "on_choice",
-                                    "optional": false
+                                    "name": "on_choice"
                                 }
                             ],
                             "generics": [

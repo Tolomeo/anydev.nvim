@@ -1,24 +1,26 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " If {path} is a file: attempt to read the file, prompting the user if the file should be\n trusted.\n\n If {path} is a directory: return true if the directory is trusted (non-recursive), prompting\n the user as necessary.\n\n The user's choice is persisted in a trust database at\n $XDG_STATE_HOME/nvim/trust.\n\n\n@*param* `path` — Path to a file or directory to read.\n\n\n@*return* `If` — {path} is not trusted or does not exist, returns `nil`. Otherwise,\n\n        returns the contents of {path} if it is a file, or true if {path} is a directory.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Path to a file or directory to read.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "path",
-                                    "optional": false
+                                    "name": "path"
                                 }
                             ],
                             "generics": [],
@@ -27,6 +29,7 @@
                                 {
                                     "documentation": "{path} is not trusted or does not exist, returns `nil`. Otherwise,",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -46,8 +49,7 @@
                                         },
                                         "view": "boolean|string|nil"
                                     },
-                                    "name": "If",
-                                    "optional": false
+                                    "name": "If"
                                 }
                             ]
                         },
@@ -74,19 +76,20 @@
                 {
                     "documentation": " Manage the trust database.\n\n The trust database is located at |$XDG_STATE_HOME|/nvim/trust.\n\n@*return* `success` — true if operation was successful\n\n@*return* `msg` — full path if operation was successful, else error message",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.trust.opts"
                                         },
                                         "view": "vim.trust.opts"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -95,26 +98,26 @@
                                 {
                                     "documentation": "true if operation was successful",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean"
                                     },
-                                    "name": "success",
-                                    "optional": false
+                                    "name": "success"
                                 },
                                 {
                                     "documentation": "full path if operation was successful, else error message",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "msg",
-                                    "optional": false
+                                    "name": "msg"
                                 }
                             ]
                         },

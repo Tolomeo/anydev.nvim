@@ -1,24 +1,26 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Add the folder at path to the workspace folders. If {path} is\n not provided, the user will be prompted for a path using |input()|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "workspace_folder",
-                                    "optional": true
+                                    "name": "workspace_folder"
                                 }
                             ],
                             "generics": [],
@@ -48,6 +50,7 @@
                 {
                     "documentation": " Removes document highlights from current buffer.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -77,19 +80,20 @@
                 {
                     "documentation": " Selects a code action (LSP: \"textDocument/codeAction\" request) available at cursor position.\n\nSee:\n  * ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_codeAction\n  * [vim.lsp.protocol.CodeActionTriggerKind](file:///usr/local/share/nvim/runtime/lua/vim/lsp/protocol.lua#306#2)",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.buf.code_action.Opts"
                                         },
                                         "view": "(vim.lsp.buf.code_action.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -119,19 +123,20 @@
                 {
                     "documentation": " Retrieves the completion items at the current cursor position. Can only be\n called in Insert mode.\n\n@*param* `context` — (context support not yet implemented) Additional information\n\n about the context in which a completion was triggered (how it was triggered,\n and by which trigger character, if applicable)\n\nSee: [vim.lsp.protocol.CompletionTriggerKind](file:///usr/local/share/nvim/runtime/lua/vim/lsp/protocol.lua#89#2)",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "(context support not yet implemented) Additional information",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table"
                                     },
-                                    "name": "context",
-                                    "optional": false
+                                    "name": "context"
                                 }
                             ],
                             "generics": [],
@@ -140,6 +145,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
@@ -159,20 +165,19 @@
                                         },
                                         "view": "table<integer, integer>"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "function"
                                         },
                                         "view": "function"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -200,19 +205,20 @@
                 {
                     "documentation": " Jumps to the declaration of the symbol under the cursor.\n @note Many servers do not implement this method. Generally, see |vim.lsp.buf.definition()| instead.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.LocationOpts"
                                         },
                                         "view": "(vim.lsp.LocationOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -242,19 +248,20 @@
                 {
                     "documentation": " Jumps to the definition of the symbol under the cursor.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.LocationOpts"
                                         },
                                         "view": "(vim.lsp.LocationOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -284,6 +291,7 @@
                 {
                     "documentation": " Send request to the server to resolve document highlights for the current\n text document position. This request can be triggered by a  key mapping or\n by events such as `CursorHold`, e.g.:\n\n ```vim\n autocmd CursorHold  <buffer> lua vim.lsp.buf.document_highlight()\n autocmd CursorHoldI <buffer> lua vim.lsp.buf.document_highlight()\n autocmd CursorMoved <buffer> lua vim.lsp.buf.clear_references()\n ```\n\n Note: Usage of |vim.lsp.buf.document_highlight()| requires the following highlight groups\n       to be defined or you won't be able to see the actual highlights.\n         |hl-LspReferenceText|\n         |hl-LspReferenceRead|\n         |hl-LspReferenceWrite|",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -313,19 +321,20 @@
                 {
                     "documentation": " Lists all symbols in the current buffer in the |location-list|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.ListOpts"
                                         },
                                         "view": "(vim.lsp.ListOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -355,19 +364,20 @@
                 {
                     "documentation": " Executes an LSP server command.\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_executeCommand",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.ExecuteCommandParams"
                                         },
                                         "view": "lsp.ExecuteCommandParams"
                                     },
-                                    "name": "command_params",
-                                    "optional": false
+                                    "name": "command_params"
                                 }
                             ],
                             "generics": [],
@@ -398,19 +408,20 @@
                 {
                     "documentation": " Formats a buffer using the attached (and optionally filtered) language\n server clients.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.buf.format.Opts"
                                         },
                                         "view": "(vim.lsp.buf.format.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -440,19 +451,20 @@
                 {
                     "documentation": " Displays hover information about the symbol under the cursor in a floating\n window. The window will be dismissed on cursor move.\n Calling the function twice will jump into the floating window\n (thus by default, \"KK\" will open the hover window and focus it).\n In the floating window, all commands and mappings are available as usual,\n except that \"q\" dismisses the window.\n You can scroll the contents the same as you would any other buffer.\n\n Note: to disable hover highlights, add the following to your config:\n\n ```lua\n vim.api.nvim_create_autocmd('ColorScheme', {\n   callback = function()\n     vim.api.nvim_set_hl(0, 'LspReferenceTarget', {})\n   end,\n })\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.buf.hover.Opts"
                                         },
                                         "view": "(vim.lsp.buf.hover.Opts)?"
                                     },
-                                    "name": "config",
-                                    "optional": true
+                                    "name": "config"
                                 }
                             ],
                             "generics": [],
@@ -482,19 +494,20 @@
                 {
                     "documentation": " Lists all the implementations for the symbol under the cursor in the\n quickfix window.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.LocationOpts"
                                         },
                                         "view": "(vim.lsp.LocationOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -524,6 +537,7 @@
                 {
                     "documentation": " Lists all the call sites of the symbol under the cursor in the\n |quickfix| window. If the symbol can resolve to multiple\n items, the user can pick one in the |inputlist()|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -553,6 +567,7 @@
                 {
                     "documentation": " List workspace folders.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -561,14 +576,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -595,6 +610,7 @@
                 {
                     "documentation": " Lists all the items that are called by the symbol under the\n cursor in the |quickfix| window. If the symbol can resolve to\n multiple items, the user can pick one in the |inputlist()|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -624,31 +640,32 @@
                 {
                     "documentation": " Lists all the references to the symbol under the cursor in the quickfix window.\n\n@*param* `context` — Context for the request\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_references",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Context for the request",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.ReferenceContext"
                                         },
                                         "view": "(lsp.ReferenceContext)?"
                                     },
-                                    "name": "context",
-                                    "optional": true
+                                    "name": "context"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.ListOpts"
                                         },
                                         "view": "(vim.lsp.ListOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -678,19 +695,20 @@
                 {
                     "documentation": " Remove the folder at path from the workspace folders. If\n {path} is not provided, the user will be prompted for\n a path using |input()|.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "workspace_folder",
-                                    "optional": true
+                                    "name": "workspace_folder"
                                 }
                             ],
                             "generics": [],
@@ -720,11 +738,13 @@
                 {
                     "documentation": " Renames all references to the symbol under the cursor.\n\n@*param* `new_name` — If not provided, the user will be prompted for a new\n\n                name using |vim.ui.input()|.\n\n@*param* `opts` — Additional options:",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "If not provided, the user will be prompted for a new",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -740,20 +760,19 @@
                                         },
                                         "view": "string|nil"
                                     },
-                                    "name": "new_name",
-                                    "optional": false
+                                    "name": "new_name"
                                 },
                                 {
                                     "documentation": "Additional options:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.buf.rename.Opts"
                                         },
                                         "view": "(vim.lsp.buf.rename.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -783,31 +802,32 @@
                 {
                     "documentation": " [lsp-incremental-selection](file:///usr/local/share/nvim/runtime/lua/vim/lsp)\n\n Expands or contracts a |Visual| selection at cursor, based on ranges given by LSP. The\n `direction` parameter specifies the number of times to expand the selection. Negative values\n will shrink the selection.\n\n@*param* `timeout_ms` — (default: `1000`) Maximum time (milliseconds) to wait for a result.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "direction",
-                                    "optional": false
+                                    "name": "direction"
                                 },
                                 {
                                     "documentation": "(default: `1000`) Maximum time (milliseconds) to wait for a result.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "timeout_ms",
-                                    "optional": true
+                                    "name": "timeout_ms"
                                 }
                             ],
                             "generics": [],
@@ -837,19 +857,20 @@
                 {
                     "documentation": " Displays signature information about the symbol under the cursor in a\n floating window. Allows cycling through signature overloads with `<C-s>`,\n which can be remapped via `<Plug>(nvim.lsp.ctrl-s)`\n\n Example:\n\n ```lua\n vim.keymap.set('n', '<C-b>', '<Plug>(nvim.lsp.ctrl-s)')\n ```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.buf.signature_help.Opts"
                                         },
                                         "view": "(vim.lsp.buf.signature_help.Opts)?"
                                     },
-                                    "name": "config",
-                                    "optional": true
+                                    "name": "config"
                                 }
                             ],
                             "generics": [],
@@ -879,19 +900,20 @@
                 {
                     "documentation": " Jumps to the definition of the type of the symbol under the cursor.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.LocationOpts"
                                         },
                                         "view": "(vim.lsp.LocationOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -921,11 +943,13 @@
                 {
                     "documentation": " Lists all the subtypes or supertypes of the symbol under the\n cursor in the |quickfix| window. If the symbol can resolve to\n multiple items, the user can pick one using |vim.ui.select()|.\n\n```lua\nkind:\n    | \"subtypes\"\n    | \"supertypes\"\n```",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -941,8 +965,7 @@
                                         },
                                         "view": "\"subtypes\"|\"supertypes\""
                                     },
-                                    "name": "kind",
-                                    "optional": false
+                                    "name": "kind"
                                 }
                             ],
                             "generics": [],
@@ -972,19 +995,20 @@
                 {
                     "documentation": " Request workspace-wide diagnostics.\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_dagnostics",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.WorkspaceDiagnosticsOpts"
                                         },
                                         "view": "(vim.lsp.WorkspaceDiagnosticsOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -1014,31 +1038,32 @@
                 {
                     "documentation": " Lists all symbols in the current workspace in the quickfix window.\n\n The list is filtered against {query}; if the argument is omitted from the\n call, the user is prompted to enter a string on the command line. An empty\n string means no filtering is done.\n\n@*param* `query` — optional",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "optional",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "query",
-                                    "optional": true
+                                    "name": "query"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.ListOpts"
                                         },
                                         "view": "(vim.lsp.ListOpts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],

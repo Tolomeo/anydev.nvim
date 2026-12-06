@@ -1,24 +1,26 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Enable pull diagnostics for a buffer\n\n@*param* `bufnr` — Buffer handle, or 0 for current",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer handle, or 0 for current",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 }
                             ],
                             "generics": [],
@@ -48,43 +50,44 @@
                 {
                     "documentation": " Refresh diagnostics, only if we have attached clients that support it\n\n@*param* `bufnr` — buffer number\n\n@*param* `client_id` — Client ID to refresh (default: all clients)\n\n@*param* `only_visible` — Whether to only refresh for the visible regions of the buffer (default: false)",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "buffer number",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "Client ID to refresh (default: all clients)",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer?"
                                     },
-                                    "name": "client_id",
-                                    "optional": true
+                                    "name": "client_id"
                                 },
                                 {
                                     "documentation": "Whether to only refresh for the visible regions of the buffer (default: false)",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "only_visible",
-                                    "optional": true
+                                    "name": "only_visible"
                                 }
                             ],
                             "generics": [],
@@ -114,19 +117,20 @@
                 {
                     "documentation": " Request workspace-wide diagnostics.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.WorkspaceDiagnosticsOpts"
                                         },
                                         "view": "vim.lsp.WorkspaceDiagnosticsOpts"
                                     },
-                                    "name": "opts",
-                                    "optional": false
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -156,11 +160,13 @@
                 {
                     "documentation": " Converts the input `vim.Diagnostic`s to LSP diagnostics.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -170,8 +176,7 @@
                                         },
                                         "view": "vim.Diagnostic[]"
                                     },
-                                    "name": "diagnostics",
-                                    "optional": false
+                                    "name": "diagnostics"
                                 }
                             ],
                             "generics": [],
@@ -180,6 +185,7 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -189,8 +195,7 @@
                                         },
                                         "view": "lsp.Diagnostic[]"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -217,11 +222,13 @@
                 {
                     "documentation": " Get the diagnostics by line\n\n Marked private as this is used internally by the LSP subsystem, but\n most users should instead prefer |vim.diagnostic.get()|.\n\n@*param* `bufnr` — The buffer number\n\n@*param* `line_nr` — The line number\n\n         - severity: (lsp.DiagnosticSeverity)\n             - Only return diagnostics with this severity.\n\n@*param* `client_id` — the client id\n\n@*return* `Table` — with map of line number to list of diagnostics.\n\n              Structured: { [1] = {...}, [5] = {.... } }",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The buffer number",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -237,12 +244,12 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "The line number",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -258,17 +265,18 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "line_nr",
-                                    "optional": false
+                                    "name": "line_nr"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "lsp.DiagnosticSeverity"
@@ -276,20 +284,19 @@
                                                         "view": "(lsp.DiagnosticSeverity)?"
                                                     },
                                                     "kind": "property",
-                                                    "name": "severity",
-                                                    "optional": true
+                                                    "name": "severity"
                                                 }
                                             ],
                                             "kind": "table"
                                         },
                                         "view": "{ severity: lsp.DiagnosticSeverity }?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "the client id",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -305,8 +312,7 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "client_id",
-                                    "optional": false
+                                    "name": "client_id"
                                 }
                             ],
                             "generics": [],
@@ -315,14 +321,14 @@
                                 {
                                     "documentation": "with map of line number to list of diagnostics.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table"
                                     },
-                                    "name": "Table",
-                                    "optional": false
+                                    "name": "Table"
                                 }
                             ]
                         },
@@ -349,43 +355,44 @@
                 {
                     "documentation": " Get the diagnostic namespace associated with an LSP client |vim.diagnostic| for diagnostics\n\n@*param* `client_id` — The id of the LSP client\n\n@*param* `is_pull` — Whether the namespace is for a pull or push client. Defaults to\n\n                        `false` (push).\n\n@*param* `pull_id` — (default: nil) Optional identifier for pull diagnostic providers.\n\n                       Only used if `is_pull` is `true`.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The id of the LSP client",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "client_id",
-                                    "optional": false
+                                    "name": "client_id"
                                 },
                                 {
                                     "documentation": "Whether the namespace is for a pull or push client. Defaults to",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "is_pull",
-                                    "optional": true
+                                    "name": "is_pull"
                                 },
                                 {
                                     "documentation": "(default: nil) Optional identifier for pull diagnostic providers.",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string?"
                                     },
-                                    "name": "pull_id",
-                                    "optional": true
+                                    "name": "pull_id"
                                 }
                             ],
                             "generics": [],
@@ -394,14 +401,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -428,43 +435,44 @@
                 {
                     "documentation": " |lsp-handler| for the method \"textDocument/diagnostic\"\n\n See |vim.diagnostic.config()| for configuration options.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.ResponseError"
                                         },
                                         "view": "(lsp.ResponseError)?"
                                     },
-                                    "name": "error",
-                                    "optional": true
+                                    "name": "error"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.DocumentDiagnosticReport"
                                         },
                                         "view": "lsp.DocumentDiagnosticReport"
                                     },
-                                    "name": "result",
-                                    "optional": false
+                                    "name": "result"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
                                         },
                                         "view": "lsp.HandlerContext"
                                     },
-                                    "name": "ctx",
-                                    "optional": false
+                                    "name": "ctx"
                                 }
                             ],
                             "generics": [],
@@ -494,43 +502,44 @@
                 {
                     "documentation": " |lsp-handler| for the method \"textDocument/publishDiagnostics\"\n\n See |vim.diagnostic.config()| for configuration options.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.ResponseError"
                                         },
                                         "view": "(lsp.ResponseError)?"
                                     },
-                                    "name": "_",
-                                    "optional": true
+                                    "name": "_"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.PublishDiagnosticsParams"
                                         },
                                         "view": "lsp.PublishDiagnosticsParams"
                                     },
-                                    "name": "params",
-                                    "optional": false
+                                    "name": "params"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
                                         },
                                         "view": "lsp.HandlerContext"
                                     },
-                                    "name": "ctx",
-                                    "optional": false
+                                    "name": "ctx"
                                 }
                             ],
                             "generics": [],
@@ -560,43 +569,44 @@
                 {
                     "documentation": " |lsp-handler| for the method `workspace/diagnostic/refresh`",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "err",
-                                    "optional": false
+                                    "name": "err"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "_",
-                                    "optional": false
+                                    "name": "_"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
                                         },
                                         "view": "lsp.HandlerContext"
                                     },
-                                    "name": "ctx",
-                                    "optional": false
+                                    "name": "ctx"
                                 }
                             ],
                             "generics": [],
@@ -605,14 +615,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.NIL"
                                         },
                                         "view": "vim.NIL"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },

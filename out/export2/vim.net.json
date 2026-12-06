@@ -1,63 +1,66 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Makes an HTTP GET request to the given URL, asynchronously passing the result to the specified\n `on_response`, `outpath` or `outbuf`.\n\n Examples:\n ```lua\n -- Write response body to file\n vim.net.request('https://neovim.io/charter/', {\n   outpath = 'vision.html',\n })\n\n -- Process the response\n vim.net.request(\n   'https://api.github.com/repos/neovim/neovim',\n   {},\n   function (err, res)\n     if err then return end\n     local stars = vim.json.decode(res.body).stargazers_count\n     vim.print(('Neovim currently has %d stars'):format(stars))\n   end\n )\n\n -- Write to both file and current buffer, but cancel it\n local job = vim.net.request('https://neovim.io/charter/', {\n   outpath = 'vision.html',\n   outbuf = 0,\n })\n job:close()\n ```\n\n@*param* `url` — The URL for the request.\n\n parameter contains the raw response data (text or binary).\n\n@*return* — Table with method to cancel, similar to [vim.SystemObj].",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The URL for the request.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "url",
-                                    "optional": false
+                                    "name": "url"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.net.request.Opts"
                                         },
                                         "view": "(vim.net.request.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
                                                         },
                                                         "view": "string?"
                                                     },
-                                                    "name": "err",
-                                                    "optional": true
+                                                    "name": "err"
                                                 },
                                                 {
                                                     "infer": {
+                                                        "optional": true,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "vim.net.request.Response"
                                                         },
                                                         "view": "(vim.net.request.Response)?"
                                                     },
-                                                    "name": "response",
-                                                    "optional": true
+                                                    "name": "response"
                                                 }
                                             ],
                                             "generics": [],
@@ -66,8 +69,7 @@
                                         },
                                         "view": "fun(err?: string, response?: vim.net.request.Response)?"
                                     },
-                                    "name": "on_response",
-                                    "optional": true
+                                    "name": "on_response"
                                 }
                             ],
                             "generics": [],
@@ -76,11 +78,13 @@
                                 {
                                     "documentation": "Table with method to cancel, similar to [vim.SystemObj].",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
+                                                        "optional": false,
                                                         "type": {
                                                             "arguments": [],
                                                             "generics": [],
@@ -90,16 +94,14 @@
                                                         "view": "fun()"
                                                     },
                                                     "kind": "property",
-                                                    "name": "close",
-                                                    "optional": false
+                                                    "name": "close"
                                                 }
                                             ],
                                             "kind": "table"
                                         },
                                         "view": "{ close: fun() }"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },

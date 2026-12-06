@@ -1,11 +1,13 @@
 {
     "documentation": "",
     "infer": {
+        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " for testing only! there is no guarantee of API stability with this!\n",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "STHighlighter"
@@ -33,43 +35,44 @@
                 {
                     "documentation": " |lsp-handler| for the method `workspace/semanticTokens/refresh`\n\n Refresh requests are sent by the server to indicate a project-wide change\n that requires all tokens to be re-requested by the client. This handler will\n invalidate the current results of all buffers and automatically kick off a\n new request for buffers that are displayed in a window. For those that aren't, a\n the BufWinEnter event should take care of it next time it's displayed.",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "err",
-                                    "optional": false
+                                    "name": "err"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "_",
-                                    "optional": false
+                                    "name": "_"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
                                         },
                                         "view": "any"
                                     },
-                                    "name": "ctx",
-                                    "optional": false
+                                    "name": "ctx"
                                 }
                             ],
                             "generics": [],
@@ -78,14 +81,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.NIL"
                                         },
                                         "view": "vim.NIL"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -112,31 +115,32 @@
                 {
                     "documentation": " Enables or disables semantic tokens for the {filter}ed scope.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.lsp.semantic_tokens.enable(not vim.lsp.semantic_tokens.is_enabled())\n ```\n\n@*param* `enable` — true/nil to enable, false to disable",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
                                         },
                                         "view": "boolean?"
                                     },
-                                    "name": "enable",
-                                    "optional": true
+                                    "name": "enable"
                                 },
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.capability.enable.Filter"
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],
@@ -166,11 +170,13 @@
                 {
                     "documentation": " Force a refresh of all semantic tokens\n\n Only has an effect if the buffer is currently active for semantic token\n highlighting (|vim.lsp.semantic_tokens.enable()| has been called for it)\n\n@*param* `bufnr` — filter by buffer. All buffers if nil, current\n\n       buffer if 0",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "filter by buffer. All buffers if nil, current",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -186,8 +192,7 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 }
                             ],
                             "generics": [],
@@ -217,11 +222,13 @@
                 {
                     "documentation": " Return the semantic token(s) at the given position.\n If called without arguments, returns the token under the cursor.\n\n@*param* `bufnr` — Buffer number (0 for current buffer, default)\n\n@*param* `row` — Position row (default cursor position)\n\n@*param* `col` — Position column (default cursor position)\n\n\n@*return* — (table|nil) List of tokens at position. Each token has\n\n        the following fields:\n        - line (integer) line number, 0-based\n        - start_col (integer) start column, 0-based\n        - end_line (integer) end line number, 0-based\n        - end_col (integer) end column, 0-based\n        - type (string) token type as string, e.g. \"variable\"\n        - modifiers (table) token modifiers as a set. E.g., { static = true, readonly = true }\n        - client_id (integer)",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number (0 for current buffer, default)",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -237,12 +244,12 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "Position row (default cursor position)",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -258,12 +265,12 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "row",
-                                    "optional": false
+                                    "name": "row"
                                 },
                                 {
                                     "documentation": "Position column (default cursor position)",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -279,8 +286,7 @@
                                         },
                                         "view": "integer|nil"
                                     },
-                                    "name": "col",
-                                    "optional": false
+                                    "name": "col"
                                 }
                             ],
                             "generics": [],
@@ -289,6 +295,7 @@
                                 {
                                     "documentation": "(table|nil) List of tokens at position. Each token has",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -307,8 +314,7 @@
                                         },
                                         "view": "STTokenRangeInspect[]|nil"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -335,67 +341,68 @@
                 {
                     "documentation": " Highlight a semantic token.\n\n Apply an extmark with a given highlight group for a semantic token. The\n mark will be deleted by the semantic token engine when appropriate; for\n example, when the LSP sends updated tokens. This function is intended for\n use inside |LspTokenUpdate| callbacks.\n\n@*param* `token` — Semantic token, provided as `ev.data.token` in |LspTokenUpdate|\n\n@*param* `bufnr` — Buffer to highlight, or `0` for current buffer.\n\n@*param* `client_id` — ID of the |vim.lsp.Client|\n\n@*param* `hl_group` — Highlight group name\n\n@*param* `opts` — Optional parameters:",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Semantic token, provided as `ev.data.token` in |LspTokenUpdate|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table"
                                     },
-                                    "name": "token",
-                                    "optional": false
+                                    "name": "token"
                                 },
                                 {
                                     "documentation": "Buffer to highlight, or `0` for current buffer.",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "ID of the |vim.lsp.Client|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "client_id",
-                                    "optional": false
+                                    "name": "client_id"
                                 },
                                 {
                                     "documentation": "Highlight group name",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
                                         },
                                         "view": "string"
                                     },
-                                    "name": "hl_group",
-                                    "optional": false
+                                    "name": "hl_group"
                                 },
                                 {
                                     "documentation": "Optional parameters:",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.semantic_tokens.highlight_token.Opts"
                                         },
                                         "view": "(vim.lsp.semantic_tokens.highlight_token.Opts)?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -425,19 +432,20 @@
                 {
                     "documentation": " Query whether semantic tokens is enabled in the {filter}ed scope",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.capability.enable.Filter"
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
-                                    "name": "filter",
-                                    "optional": true
+                                    "name": "filter"
                                 }
                             ],
                             "generics": [],
@@ -446,14 +454,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "false"
                                         },
                                         "view": "false"
                                     },
-                                    "name": "",
-                                    "optional": false
+                                    "name": ""
                                 }
                             ]
                         },
@@ -480,43 +488,44 @@
                 {
                     "documentation": " Start the semantic token highlighting engine for the given buffer with the\n given client. The client must already be attached to the buffer.\n\n NOTE: This is currently called automatically by |vim.lsp.buf_attach_client()|. To\n opt-out of semantic highlighting with a server that supports it, you can\n delete the semanticTokensProvider table from the {server_capabilities} of\n your client in your |LspAttach| callback or your configuration's\n `on_attach` callback:\n\n ```lua\n client.server_capabilities.semanticTokensProvider = nil\n ```\n\n@*param* `bufnr` — Buffer number, or `0` for current buffer\n\n@*param* `client_id` — The ID of the |vim.lsp.Client|\n\n@*param* `opts` — Optional keyword arguments\n\n  - debounce (integer, default: 200): Debounce token requests\n        to the server by the given number in milliseconds",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number, or `0` for current buffer",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "The ID of the |vim.lsp.Client|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "client_id",
-                                    "optional": false
+                                    "name": "client_id"
                                 },
                                 {
                                     "documentation": "Optional keyword arguments",
                                     "infer": {
+                                        "optional": true,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
                                         },
                                         "view": "table?"
                                     },
-                                    "name": "opts",
-                                    "optional": true
+                                    "name": "opts"
                                 }
                             ],
                             "generics": [],
@@ -547,31 +556,32 @@
                 {
                     "documentation": " Stop the semantic token highlighting engine for the given buffer with the\n given client.\n\n@*param* `bufnr` — Buffer number, or `0` for current buffer\n\n@*param* `client_id` — The ID of the |vim.lsp.Client|",
                     "infer": {
+                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number, or `0` for current buffer",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "bufnr",
-                                    "optional": false
+                                    "name": "bufnr"
                                 },
                                 {
                                     "documentation": "The ID of the |vim.lsp.Client|",
                                     "infer": {
+                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
                                         },
                                         "view": "integer"
                                     },
-                                    "name": "client_id",
-                                    "optional": false
+                                    "name": "client_id"
                                 }
                             ],
                             "generics": [],
