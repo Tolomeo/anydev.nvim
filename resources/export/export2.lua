@@ -260,10 +260,6 @@ export.makeInferObject["global"] = function(source)
 		error("ERROR: trying to extract the type from a value is not supported")
 	end
 
-	--[[ if source.name == "vim.treesitter.highlighter" then
-			print(export.inspect(source))
-		end ]]
-
 	if builtins[source.name] then
 		return util.deepCopy(builtins[source.name])
 	else
@@ -336,9 +332,6 @@ export.makeInferObject["table"] = function(source, uri)
 	end ]]
 
 	return util.deepCopy(builtins["table"])
-	--[[ return {
-		kind = "table",
-	} ]]
 end
 
 export.makeInferObject["function"] = function(source, uri)
@@ -384,9 +377,7 @@ export.makeInferObject["function"] = function(source, uri)
 		local argType = export.inferObject({ arg }, function(_, _, view)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end)
-		-- local optional = argInfer and argInfer.node:isOptional() or false
 
-		-- table.insert(arguments, { name = name, documentation = documentation, infer = argType, optional = optional })
 		table.insert(arguments, { name = name, documentation = documentation, infer = argType })
 	end
 
@@ -404,16 +395,19 @@ export.makeInferObject["function"] = function(source, uri)
 			return (view == "table" and not ret.comment) and util.deepCopy(builtins["table"]) or nil
 		end)
 
-		--[[ if documentation == ": List of values" then
-			print(export.inspect(ret))
-			print("")
-			print(export.inspect(retType))
-		end ]]
-
-		-- local optional = retInfer and retInfer.node:isOptional() or false
-
-		-- table.insert(returns, { name = name, documentation = documentation, infer = retType, optional = optional })
 		table.insert(returns, { name = name, documentation = documentation, infer = retType })
+	end
+
+	local overloads = {}
+	local docs = source.bindDocs
+
+	if docs then
+		for _, doc in ipairs(docs) do
+			if doc.type == "doc.overload" then
+				local overload = export.makeInferObject[doc.overload.type](doc.overload, uri)
+				table.insert(overloads, overload)
+			end
+		end
 	end
 
 	return {
@@ -421,6 +415,7 @@ export.makeInferObject["function"] = function(source, uri)
 		generics = generics,
 		arguments = arguments,
 		returns = returns,
+		overloads = overloads,
 	}
 end
 
@@ -447,8 +442,6 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 		generics[i] = export.makeInferObject(sign, uri)
 	end ]]
 
-	-- print(export.inspect(export.makeInferObject[source[1]](source, uri)))
-
 	local value = source[1]
 
 	if builtins[value] then
@@ -459,12 +452,6 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 			value = value,
 		}
 	end
-
-	--[[ return {
-		kind = "typereference",
-		-- generics = generics,
-		value = source[1],
-	} ]]
 end
 
 export.makeInferObject["generic"] = function(source, uri)
@@ -527,11 +514,6 @@ export.makeInferObject["doc.type.sign"] = function(source, uri)
 end
 
 export.makeInferObject["doc.type.table"] = function(source, uri)
-	--[[ if #source.fields == 0 then
-			infer._hasTable = true
-			return
-		end ]]
-	-- infer._hasClass = true
 	local fields = {}
 	for i, field in ipairs(source.fields) do
 		local name
