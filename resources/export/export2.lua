@@ -211,6 +211,14 @@ local function isInMeta(source)
 	return relative ~= ".." and relative:sub(1, 3) ~= "../" and relative:sub(1, 3) ~= "..\\"
 end
 
+export.makeInferObject = setmetatable({}, {
+	__index = function(_, k)
+		return function()
+			print('MakeInferObject error: no type "' .. k .. '"')
+		end
+	end,
+})
+
 local builtins = {
 	["nil"] = { kind = "builtin", value = "nil" },
 	unknown = { kind = "builtin", value = "unknown" },
@@ -223,33 +231,29 @@ local builtins = {
 	["function"] = { kind = "builtin", value = "function" },
 }
 
-export.makeInferObject = setmetatable({}, {
-	__index = function(_, k)
-		return function()
-			print('MakeInferObject error: no type "' .. k .. '"')
-		end
-	end,
-})
-
-export.makeInferObject["builtin"] = function(source)
-	if not builtins[source.type] then
-		error(string.format("MakeInferObject['builtin'] error: '%s' is not a builtin", source.type))
-	end
-
+export.makeInferObject["nil"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["nil"] = export.makeInferObject["builtin"]
+export.makeInferObject["any"] = function(source)
+	return util.deepCopy(builtins[source.type])
+end
 
-export.makeInferObject["any"] = export.makeInferObject["builtin"]
+export.makeInferObject["boolean"] = function(source)
+	return util.deepCopy(builtins[source.type])
+end
 
-export.makeInferObject["boolean"] = export.makeInferObject["builtin"]
+export.makeInferObject["string"] = function(source)
+	return util.deepCopy(builtins[source.type])
+end
 
-export.makeInferObject["string"] = export.makeInferObject["builtin"]
+export.makeInferObject["number"] = function(source)
+	return util.deepCopy(builtins[source.type])
+end
 
-export.makeInferObject["number"] = export.makeInferObject["builtin"]
-
-export.makeInferObject["integer"] = export.makeInferObject["builtin"]
+export.makeInferObject["integer"] = function(source)
+	return util.deepCopy(builtins[source.type])
+end
 
 export.makeInferObject["global"] = function(source)
 	if source.cate ~= "type" then
@@ -337,7 +341,7 @@ export.makeInferObject["function"] = function(source, uri)
 				and getDesc(arg.bindDocs[1].comment)
 			or ""
 
-		local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
+		local argType = export.inferObject({ arg }, function(_, _, view)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end)
 		-- local optional = argInfer and argInfer.node:isOptional() or false
@@ -356,7 +360,7 @@ export.makeInferObject["function"] = function(source, uri)
 
 		local name = ret.name or ""
 		local documentation = ret.comment and getDesc(ret.comment) or ""
-		local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
+		local retType = export.inferObject({ ret }, function(_, _, view)
 			return (view == "table" and not ret.comment) and util.deepCopy(builtins["table"]) or nil
 		end)
 
@@ -513,7 +517,7 @@ export.makeInferObject["doc.type.table"] = function(source, uri)
 			or type(field.name[1] == "string") and field.name[1]
 			or ("[%q]"):format(field.name[1]) ]]
 		local documentation = ""
-		local fieldType, fieldInfer = export.inferObject({ field })
+		local fieldType = export.inferObject({ field })
 		-- local optional = fieldInfer and fieldInfer.node:isOptional() or false
 
 		table.insert(
@@ -611,10 +615,8 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 		--[[ local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end) ]]
-		local argType, argInfer = export.inferObject({ arg })
-		-- local optional = argInfer and argInfer.node:isOptional() or false
+		local argType = export.inferObject({ arg })
 
-		-- table.insert(arguments, { name = name, infer = argType, optional = optional })
 		table.insert(arguments, { name = name, infer = argType })
 	end
 
@@ -622,13 +624,11 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 
 	for _, ret in ipairs(source.returns) do
 		local name = ret.name and ret.name[1] or ""
-		--[[ local retType, retInfer = export.inferObject({ ret }, function(_, _, view)
+		--[[ local retType = export.inferObject({ ret }, function(_, _, view)
 			return view == "table" and util.deepCopy(builtins["table"]) or nil
 		end) ]]
-		local retType, retInfer = export.inferObject({ ret })
-		-- local optional = retInfer and retInfer.node:isOptional() or false
+		local retType = export.inferObject({ ret })
 
-		-- table.insert(returns, { name = name, infer = retType, optional = optional })
 		table.insert(returns, { name = name, infer = retType })
 	end
 
