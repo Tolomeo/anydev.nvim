@@ -274,16 +274,56 @@ export.makeInferObject["global"] = function(source)
 	end
 end
 
+-- TODO: enum type
+
 export.makeInferObject["table"] = function(source, uri)
 	local docs = source.bindDocs
 
 	if docs then
 		for _, doc in ipairs(docs) do
 			if doc.type == "doc.enum" then
-				-- TODO: handle enums
-				-- return "enum " .. doc.enum[1]
+				--TODO: CALCULATE META? CALCULATE OPTIONAL?
+				local meta = { "public" }
+				local infer = {
+					optional = false,
+					type = {
+						kind = "typereference",
+						value = doc.enum[1],
+					},
+					view = doc.enum[1],
+				}
+				--
+				local fields = {}
+				for _, field in ipairs(vm.getFields(source)) do
+					if field.type == "tablefield" then
+						local kind = "property"
+						local name = field.field[1]
+						table.insert(fields, { kind = kind, name = name, meta = meta, infer = infer })
+						goto continue
+					end
+
+					if field.type == "tableindex" then
+						local kind
+						if field.index.type == "string" then
+							kind = "property"
+						else
+							kind = "index"
+						end
+						local name = field.index[1]
+						table.insert(fields, { kind = kind, name = name, meta = meta, infer = infer })
+						goto continue
+					end
+
+					error(
+						string.format("MakeDocObject['table'] error: unsupported enum field of type '%s'", field.type)
+					)
+
+					::continue::
+				end
+
 				return {
-					kind = "enum",
+					kind = "table",
+					fields = fields,
 				}
 			end
 		end
