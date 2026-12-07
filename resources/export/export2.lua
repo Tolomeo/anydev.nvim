@@ -666,6 +666,27 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 	return vm.viewKey(source, uri)
 end
 
+local function fieldsOf(source)
+	local children = vm.getFields(source) or {}
+
+	for i = #children, 1, -1 do
+		if isInMeta(children[i]) then
+			table.remove(children, i)
+		end
+	end
+
+	local fields = {}
+
+	for _, field in ipairs(children) do
+		local fieldDoc = export.documentObject(field)
+		table.insert(fields, fieldDoc)
+	end
+
+	table.sort(fields, export.sortDoc)
+
+	return fields
+end
+
 function export.inferObject(sources, resolveType)
 	resolveType = resolveType or function()
 		return nil
@@ -724,27 +745,13 @@ function export.inferObject(sources, resolveType)
 			end
 
 			if subView == "table" then
-				local children = vm.getFields(source) or {}
-
-				for i = #children, 1, -1 do
-					if isInMeta(children[i]) then
-						table.remove(children, i)
-					end
-				end
-
-				local fields = {}
-
-				for _, field in ipairs(children) do
-					local fieldDoc = export.documentObject(field)
-					table.insert(fields, fieldDoc)
-				end
+				local fields = fieldsOf(source)
 
 				if #fields == 0 then
 					table.insert(types, util.deepCopy(builtins["table"]))
 					goto continue
 				end
 
-				table.sort(fields, export.sortDoc)
 				table.insert(types, { kind = "table", fields = fields })
 			else
 				local typeNode = typeNodes[subView]
