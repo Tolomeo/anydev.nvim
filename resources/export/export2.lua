@@ -198,7 +198,7 @@ end ]]
 local vm = require("vm")
 local guide = require("parser.guide")
 
-local function isInMeta(source)
+local function isBuiltin(source)
 	local uri = guide.getUri(source)
 	if not uri or uri == "" then
 		return false
@@ -209,6 +209,11 @@ local function isInMeta(source)
 	local relative = fs.relative(path, meta):string()
 
 	return relative ~= ".." and relative:sub(1, 3) ~= "../" and relative:sub(1, 3) ~= "..\\"
+end
+
+local function isMeta(source)
+	local uri = guide.getUri(source)
+	return uri ~= nil and uri ~= "" and vm.isMetaFile(uri)
 end
 
 export.makeInferObject = setmetatable({}, {
@@ -667,20 +672,71 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 end
 
 local function fieldsOf(source)
-	local children = vm.getFields(source) or {}
+	local vmFields = vm.getFields(source) or {}
 
-	for i = #children, 1, -1 do
-		if isInMeta(children[i]) then
-			table.remove(children, i)
+	for i = #vmFields, 1, -1 do
+		if isBuiltin(vmFields[i]) then
+			table.remove(vmFields, i)
 		end
+	end
+
+	local children = {}
+
+	for _, fieldSource in ipairs(vmFields) do
+		local fieldDoc = export.documentObject(fieldSource)
+
+		if not fieldDoc then
+			goto continue
+		end
+
+		if not children[fieldDoc.name] then
+			children[fieldDoc.name] = {}
+		end
+
+		table.insert(children[fieldDoc.name], { source = fieldSource, doc = fieldDoc })
+
+		::continue::
+	end
+
+	for name, child in pairs(children) do
+		if #child == 1 then
+			goto continue
+		end
+
+		for i = #child, 1, -1 do
+			if isMeta(child[i].source) then
+				children[name] = { child[i] }
+				break
+			end
+		end
+
+		::continue::
 	end
 
 	local fields = {}
 
-	for _, field in ipairs(children) do
-		local fieldDoc = export.documentObject(field)
-		table.insert(fields, fieldDoc)
+	for _, child in pairs(children) do
+		for _, field in ipairs(child) do
+			table.insert(fields, field.doc)
+		end
 	end
+
+	--[[ for key, value in pairs(children) do
+		if #value > 1 then
+			print("duplicates", key)
+			for index, duplicate in ipairs(value) do
+				print(
+					index,
+					string.format(
+						"%s:%d:%d",
+						duplicate.location.file,
+						duplicate.location.start[1],
+						duplicate.location.start[2]
+					)
+				)
+			end
+		end
+	end ]]
 
 	table.sort(fields, export.sortDoc)
 
