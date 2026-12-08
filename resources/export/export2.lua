@@ -684,9 +684,12 @@ local function fieldsOf(source)
 			table.remove(vmFields, i)
 		end
 
-		--[[ if isFunctionScoped(vmFields[i]) then
+		--NOTE: excluding definitions coming from function bodies
+		--excludes potentially valuable information, for example vim.snippet._session is skipped
+		--TODO: evaluate a better approach
+		if isFunctionScoped(vmFields[i]) then
 			table.remove(vmFields, i)
-		end ]]
+		end
 	end
 
 	local children = {}
