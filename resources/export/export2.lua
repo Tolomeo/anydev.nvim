@@ -715,24 +715,24 @@ local function fieldsOf(source)
 			goto continue
 		end
 
-		--[[ local metaSources = {}
+		local childMetaSources = {}
 		for _, childSource in ipairs(childSources) do
 			if isMeta(childSource.source) then
-				table.insert(metaSources, childSource)
+				table.insert(childMetaSources, childSource)
 			end
 		end
 
-		if #metaSources > 0 then
-			children[name] = metaSources
-			break
-		end ]]
+		if #childMetaSources > 0 then
+			children[name] = childMetaSources
+			goto continue
+		end
 
-		for i = #childSources, 1, -1 do
+		--[[ for i = #childSources, 1, -1 do
 			if isMeta(childSources[i].source) then
 				children[name] = { childSources[i] }
 				break
 			end
-		end
+		end ]]
 
 		::continue::
 	end
