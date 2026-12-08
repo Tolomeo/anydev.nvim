@@ -216,6 +216,11 @@ local function isMeta(source)
 	return uri ~= nil and uri ~= "" and vm.isMetaFile(uri)
 end
 
+local function isFunctionScoped(source)
+	local parent = guide.getParentFunction(source)
+	return parent ~= nil and parent.type == "function"
+end
+
 export.makeInferObject = setmetatable({}, {
 	__index = function(_, k)
 		return function()
@@ -678,6 +683,10 @@ local function fieldsOf(source)
 		if isBuiltin(vmFields[i]) then
 			table.remove(vmFields, i)
 		end
+
+		--[[ if isFunctionScoped(vmFields[i]) then
+			table.remove(vmFields, i)
+		end ]]
 	end
 
 	local children = {}
@@ -703,7 +712,7 @@ local function fieldsOf(source)
 			goto continue
 		end
 
-		local metaSources = {}
+		--[[ local metaSources = {}
 		for _, childSource in ipairs(childSources) do
 			if isMeta(childSource.source) then
 				table.insert(metaSources, childSource)
@@ -712,15 +721,15 @@ local function fieldsOf(source)
 
 		if #metaSources > 0 then
 			children[name] = metaSources
-			goto continue
-		end
+			break
+		end ]]
 
-		--[[ for i = #childSources, 1, -1 do
+		for i = #childSources, 1, -1 do
 			if isMeta(childSources[i].source) then
 				children[name] = { childSources[i] }
 				break
 			end
-		end ]]
+		end
 
 		::continue::
 	end
