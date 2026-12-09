@@ -676,7 +676,7 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 	return vm.viewKey(source, uri)
 end
 
-local function fieldsOf(source)
+export.fieldsObject = function(source)
 	local vmFields = vm.getFields(source) or {}
 
 	for i = #vmFields, 1, -1 do
@@ -708,43 +708,72 @@ local function fieldsOf(source)
 		end
 
 		do
-			fieldSourceGroups[fieldName][fieldSource] = fieldDoc
+			table.insert(fieldSourceGroups[fieldName], { fieldSource, fieldDoc })
 		end
 
 		::continue::
 	end
 
+	--[[ for fieldName, fieldSources in pairs(fieldSourceGroups) do
+		local duplicates = {}
+
+		for fieldSource, _ in pairs(fieldSources) do
+			table.insert(duplicates, fieldSource)
+		end
+
+		if #duplicates > 1 then
+			print(string.format("Field '%s' has %d sources", fieldName, #duplicates))
+
+			local node = vm.createNode()
+
+			for _, duplicateSource in ipairs(duplicates) do
+				node:merge(vm.compileNode(duplicateSource))
+			end
+
+			print(vm.getInfer(node):view())
+		end
+	end ]]
+
 	local fields = {}
 
-	for fieldName, fieldSources in pairs(fieldSourceGroups) do
+	for name, groupedSources in pairs(fieldSourceGroups) do
+		local metaSources = {}
+		for _, fieldSource in ipairs(groupedSources) do
+			if isMeta(fieldSource[1]) then
+				table.insert(metaSources, fieldSource)
+			end
+		end
+
+		local fieldSources = #metaSources > 0 and metaSources or groupedSources
+
 		if #fieldSources == 1 then
+			table.insert(fields, fieldSources[1][2])
 			goto continue
 		end
 
-		local metaSourceDocs = {}
-		for fieldSource, fieldDoc in pairs(fieldSources) do
-			if isMeta(fieldSource) then
-				table.insert(metaSourceDocs, fieldDoc)
-			end
+		print(string.format("FieldsObject warning: '%s' has %d sources.", name, #fieldSources))
+		print("That is currently unsupported and the first will be taken only.")
+
+		local fieldDocs = {}
+		for _, fieldSource in ipairs(fieldSources) do
+			table.insert(fieldDocs, fieldSource[2])
 		end
 
-		if #metaSourceDocs > 0 then
-			for _, fieldDoc in ipairs(metaSourceDocs) do
-				table.insert(fields, fieldDoc)
-			end
+		table.sort(fieldDocs, export.sortDoc)
 
-			goto continue
+		for index, duplicateSource in ipairs(fieldSources) do
+			print(
+				index,
+				string.format(
+					"%s:%d:%d",
+					duplicateSource[2].location.file,
+					duplicateSource[2].location.start[1],
+					duplicateSource[2].location.start[2]
+				)
+			)
 		end
 
-		for _, fieldDoc in pairs(fieldSources) do
-			table.insert(fields, fieldDoc)
-		end
-		--[[ for i = #childSources, 1, -1 do
-			if isMeta(childSources[i].source) then
-				children[name] = { childSources[i] }
-				break
-			end
-		end ]]
+		table.insert(fields, fieldSources[1][2])
 
 		::continue::
 	end
@@ -835,7 +864,7 @@ function export.inferObject(sources, resolveType)
 			end
 
 			if subView == "table" then
-				local fields = fieldsOf(source)
+				local fields = export.fieldsObject(source)
 
 				if #fields == 0 then
 					table.insert(types, util.deepCopy(builtins["table"]))
