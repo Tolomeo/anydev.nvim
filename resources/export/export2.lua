@@ -761,19 +761,19 @@ export.fieldsObject = function(source)
 
 		table.sort(fieldDocs, export.sortDoc)
 
-		for index, duplicateSource in ipairs(fieldSources) do
+		for index, duplicate in ipairs(fieldDocs) do
 			print(
 				index,
 				string.format(
 					"%s:%d:%d",
-					duplicateSource[2].location.file,
-					duplicateSource[2].location.start[1],
-					duplicateSource[2].location.start[2]
+					duplicate.location.file,
+					duplicate.location.start[1],
+					duplicate.location.start[2]
 				)
 			)
 		end
 
-		table.insert(fields, fieldSources[1][2])
+		table.insert(fields, fieldDocs[1])
 
 		::continue::
 	end
