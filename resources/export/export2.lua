@@ -98,7 +98,7 @@ function export.positionOf(rowcol)
 end
 
 function export.sortDoc(a, b)
-	if a.name and b.name and a.name ~= b.name then
+	if a.name ~= b.name then
 		return a.name < b.name
 	end
 
@@ -195,6 +195,14 @@ end ]]
 	table.sort(obj.fields, export.sortDoc)
 end ]]
 
+export.makeInferObject = setmetatable({}, {
+	__index = function(_, k)
+		return function()
+			print('MakeInferObject error: no type "' .. k .. '"')
+		end
+	end,
+})
+
 local vm = require("vm")
 local guide = require("parser.guide")
 
@@ -220,14 +228,6 @@ local function isFunctionScoped(source)
 	local parent = guide.getParentFunction(source)
 	return parent ~= nil and parent.type == "function"
 end
-
-export.makeInferObject = setmetatable({}, {
-	__index = function(_, k)
-		return function()
-			print('MakeInferObject error: no type "' .. k .. '"')
-		end
-	end,
-})
 
 local builtins = {
 	["nil"] = { kind = "builtin", value = "nil" },
@@ -692,7 +692,7 @@ local function fieldsOf(source)
 		end
 	end
 
-	local children = {}
+	local fieldSourceGroups = {}
 
 	for _, fieldSource in ipairs(vmFields) do
 		local fieldDoc = export.documentObject(fieldSource)
@@ -701,32 +701,44 @@ local function fieldsOf(source)
 			goto continue
 		end
 
-		if not children[fieldDoc.name] then
-			children[fieldDoc.name] = {}
+		local fieldName = fieldDoc.name
+
+		if not fieldSourceGroups[fieldName] then
+			fieldSourceGroups[fieldName] = {}
 		end
 
-		table.insert(children[fieldDoc.name], { source = fieldSource, doc = fieldDoc })
+		do
+			fieldSourceGroups[fieldName][fieldSource] = fieldDoc
+		end
 
 		::continue::
 	end
 
-	for name, childSources in pairs(children) do
-		if #childSources == 1 then
+	local fields = {}
+
+	for fieldName, fieldSources in pairs(fieldSourceGroups) do
+		if #fieldSources == 1 then
 			goto continue
 		end
 
-		local childMetaSources = {}
-		for _, childSource in ipairs(childSources) do
-			if isMeta(childSource.source) then
-				table.insert(childMetaSources, childSource)
+		local metaSourceDocs = {}
+		for fieldSource, fieldDoc in pairs(fieldSources) do
+			if isMeta(fieldSource) then
+				table.insert(metaSourceDocs, fieldDoc)
 			end
 		end
 
-		if #childMetaSources > 0 then
-			children[name] = childMetaSources
+		if #metaSourceDocs > 0 then
+			for _, fieldDoc in ipairs(metaSourceDocs) do
+				table.insert(fields, fieldDoc)
+			end
+
 			goto continue
 		end
 
+		for _, fieldDoc in pairs(fieldSources) do
+			table.insert(fields, fieldDoc)
+		end
 		--[[ for i = #childSources, 1, -1 do
 			if isMeta(childSources[i].source) then
 				children[name] = { childSources[i] }
@@ -737,13 +749,11 @@ local function fieldsOf(source)
 		::continue::
 	end
 
-	local fields = {}
-
-	for _, child in pairs(children) do
+	--[[ for _, child in pairs(fieldSourceGroups) do
 		for _, field in ipairs(child) do
 			table.insert(fields, field.doc)
 		end
-	end
+	end ]]
 
 	--[[ for key, value in pairs(children) do
 		if #value > 1 then
