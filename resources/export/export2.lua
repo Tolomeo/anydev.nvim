@@ -218,6 +218,22 @@ local function isFunctionScoped(source)
 	return parent ~= nil and parent.type == "function"
 end
 
+export.metaObject = function(source, meta)
+	meta = meta or {}
+
+	table.insert(meta, vm.getVisibleType(source))
+
+	if vm.isAsync(source, true) then
+		table.insert(meta, "async")
+	end
+
+	if vm.getDeprecated(source) then
+		table.insert(meta, "deprecated")
+	end
+
+	return meta
+end
+
 local builtins = {
 	["nil"] = { kind = "builtin", value = "nil" },
 	unknown = { kind = "builtin", value = "unknown" },
@@ -665,6 +681,111 @@ export.makeInferObject["doc.field.name"] = function(source, uri)
 	return vm.viewKey(source, uri)
 end
 
+function export.inferObject(sources, resolveType)
+	resolveType = resolveType or function()
+		return nil
+	end
+
+	local wsRootUri = ws.rootUri
+
+	for _, source in ipairs(sources) do
+		local infer = vm.getInfer(source)
+		local view = infer:view(wsRootUri)
+		local optional = infer.node:isOptional()
+
+		-- print(i)
+		-- print("source", export.inspect(source))
+		-- print("source view", view)
+
+		if view == "any" then
+			return { view = view, type = util.deepCopy(builtins["any"]), optional = optional }, infer, source
+		end
+
+		--[[ if debug then
+		print("view", export.inspect(infer.views))
+		print("subviews", export.inspect(infer:getSubViews()))
+	end ]]
+
+		local typeNodes = {}
+
+		for typeNode in infer.node:eachObject() do
+			--[[ local typeNodeView = vm.getInfer(typeNode):view()
+			typeNodes[typeNodeView] = typeNode ]]
+
+			if typeNode.hideView then
+				goto continue
+			end
+
+			local typeNodeView = vm.viewObject(typeNode, wsRootUri)
+
+			if typeNodeView then
+				typeNodes[typeNodeView] = typeNode
+			end
+
+			::continue::
+		end
+
+		local types = {}
+		local subViews = infer:getSubViews(wsRootUri) or {}
+
+		-- print("source subviews", export.inspect(subViews))
+
+		for _, subView in ipairs(subViews) do
+			local resolvedType = resolveType(source, typeNodes[subView], subView)
+
+			if resolvedType then
+				table.insert(types, resolvedType)
+				goto continue
+			end
+
+			if subView == "table" then
+				local fields = export.fieldsObject(source)
+
+				if #fields == 0 then
+					table.insert(types, util.deepCopy(builtins["table"]))
+					goto continue
+				end
+
+				table.insert(types, { kind = "table", fields = fields })
+			else
+				local typeNode = typeNodes[subView]
+				local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
+
+				if not nodeType then
+					goto continue
+				end
+
+				table.insert(types, nodeType)
+			end
+
+			::continue::
+		end
+
+		-- print("types", #types)
+
+		if #types == 1 then
+			if types[1].type then
+				-- print(export.inspect(types[1]))
+				print(export.inspect(types[1]))
+			end
+			return { view = view, type = types[1], optional = optional }, infer, source
+		elseif #types > 1 then
+			return { view = view, type = { kind = "union", types = types }, optional = optional }, infer, source
+		end
+	end
+
+	return { view = "unknown", type = util.deepCopy(builtins["unknown"]), optional = false }, nil, nil
+end
+
+--[[ export.makeDocObject["doc.type"] = function(source, init, has_seen)
+	local doc = init
+	print(export.inspect(init))
+
+	doc.infer = export.documentObjectType(source)
+
+	return init
+end ]]
+
 export.fieldsObject = function(source)
 	local vmFields = vm.getFields(source) or {}
 
@@ -795,111 +916,6 @@ export.fieldsObject = function(source)
 	return fields
 end
 
-function export.inferObject(sources, resolveType)
-	resolveType = resolveType or function()
-		return nil
-	end
-
-	local wsRootUri = ws.rootUri
-
-	for _, source in ipairs(sources) do
-		local infer = vm.getInfer(source)
-		local view = infer:view(wsRootUri)
-		local optional = infer.node:isOptional()
-
-		-- print(i)
-		-- print("source", export.inspect(source))
-		-- print("source view", view)
-
-		if view == "any" then
-			return { view = view, type = util.deepCopy(builtins["any"]), optional = optional }, infer, source
-		end
-
-		--[[ if debug then
-		print("view", export.inspect(infer.views))
-		print("subviews", export.inspect(infer:getSubViews()))
-	end ]]
-
-		local typeNodes = {}
-
-		for typeNode in infer.node:eachObject() do
-			--[[ local typeNodeView = vm.getInfer(typeNode):view()
-			typeNodes[typeNodeView] = typeNode ]]
-
-			if typeNode.hideView then
-				goto continue
-			end
-
-			local typeNodeView = vm.viewObject(typeNode, wsRootUri)
-
-			if typeNodeView then
-				typeNodes[typeNodeView] = typeNode
-			end
-
-			::continue::
-		end
-
-		local types = {}
-		local subViews = infer:getSubViews(wsRootUri) or {}
-
-		-- print("source subviews", export.inspect(subViews))
-
-		for _, subView in ipairs(subViews) do
-			local resolvedType = resolveType(source, typeNodes[subView], subView)
-
-			if resolvedType then
-				table.insert(types, resolvedType)
-				goto continue
-			end
-
-			if subView == "table" then
-				local fields = export.fieldsObject(source)
-
-				if #fields == 0 then
-					table.insert(types, util.deepCopy(builtins["table"]))
-					goto continue
-				end
-
-				table.insert(types, { kind = "table", fields = fields })
-			else
-				local typeNode = typeNodes[subView]
-				local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
-
-				if not nodeType then
-					goto continue
-				end
-
-				table.insert(types, nodeType)
-			end
-
-			::continue::
-		end
-
-		-- print("types", #types)
-
-		if #types == 1 then
-			if types[1].type then
-				-- print(export.inspect(types[1]))
-				print(export.inspect(types[1]))
-			end
-			return { view = view, type = types[1], optional = optional }, infer, source
-		elseif #types > 1 then
-			return { view = view, type = { kind = "union", types = types }, optional = optional }, infer, source
-		end
-	end
-
-	return { view = "unknown", type = util.deepCopy(builtins["unknown"]), optional = false }, nil, nil
-end
-
---[[ export.makeDocObject["doc.type"] = function(source, init, has_seen)
-	local doc = init
-	print(export.inspect(init))
-
-	doc.infer = export.documentObjectType(source)
-
-	return init
-end ]]
-
 function export.documentObject(source)
 	local obj = export.makeDocObject["INIT"](source)
 
@@ -971,13 +987,13 @@ export.makeDocObject["doc.class"] = function(source, init)
 	local class = source.class
 
 	doc.name = class[1]
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = {
 		optional = false,
 		view = class[1],
 		type = {
 			kind = "table",
-			fields = export.fieldsObject(source)
+			fields = export.fieldsObject(source),
 		},
 	}
 
@@ -995,40 +1011,6 @@ end
 -- TODO: global types
 export.makeDocObject["global"] = function(source, init)
 	return export.makeDocObject[source.cate](source, init)
-
-	--[[ for _, set in ipairs(definitions) do
-		if
-			set.type == "setglobal"
-			or set.type == "setfield"
-			or set.type == "setmethod"
-			or set.type == "setindex"
-			or set.type == "doc.alias"
-			or set.type == "doc.enum"
-			or set.type == "doc.class"
-		then
-			table.insert(obj.defines, export.documentObject(set, has_seen))
-		end
-	end
-	if #obj.defines == 0 then
-		return false
-	end
-	table.sort(obj.defines, export.sortDoc) ]]
-end
-
-export.documentObjectMeta = function(source, meta)
-	meta = meta or {}
-
-	table.insert(meta, vm.getVisibleType(source))
-
-	if vm.isAsync(source, true) then
-		table.insert(meta, "async")
-	end
-
-	if vm.getDeprecated(source) then
-		table.insert(meta, "deprecated")
-	end
-
-	return meta
 end
 
 export.makeDocObject["setfield"] = function(source, init)
@@ -1064,7 +1046,7 @@ export.makeDocObject["setfield"] = function(source, init)
 
 	doc.kind = "property"
 	doc.name = field[1]
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ field, value })
 
 	-- debug = false
@@ -1093,7 +1075,7 @@ export.makeDocObject["setmethod"] = function(source, init)
 
 	doc.kind = "property"
 	doc.name = method[1]
-	doc.meta = export.documentObjectMeta(source, { "method" })
+	doc.meta = export.metaObject(source, { "method" })
 	doc.infer = export.inferObject({ method })
 
 	return doc
@@ -1111,7 +1093,7 @@ export.makeDocObject["setindex"] = function(source, init)
 		doc.kind = "index"
 	end
 	doc.name = index[1]
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ value })
 
 	return doc
@@ -1128,7 +1110,7 @@ export.makeDocObject["tablefield"] = function(source, init)
 
 	doc.kind = "property"
 	doc.name = field[1]
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ field, value })
 
 	return doc
@@ -1146,7 +1128,7 @@ export.makeDocObject["tableindex"] = function(source, init)
 		doc.kind = "index"
 	end
 	doc.name = index[1]
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ index, value })
 
 	return doc
@@ -1168,7 +1150,7 @@ export.makeDocObject["doc.field"] = function(source, init)
 		doc.kind = "index"
 		doc.name = ("%s"):format(vm.getInfer(field):view(ws.rootUri))
 	end
-	doc.meta = export.documentObjectMeta(source)
+	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
 
 	--[[ doc.file = export.getLocalPath(guide.getUri(source))
@@ -1188,8 +1170,12 @@ function export.gatherGlobals()
 	print("")
 
 	local globals = { vm.getGlobal("variable", "vim") }
+	local typeGlobals = vm.getGlobals("type")
 
-	table.insert(globals, vm.getGlobals("type")[1])
+	-- table.insert(globals, vm.getGlobals("type")[1])
+	for i = 1, 2, 1 do
+		table.insert(globals, typeGlobals[i] )
+	end
 	--[[ for _, typeGlobal in ipairs(vm.getGlobals('type')) do
 		table.insert(globals, typeGlobal)
 	end ]]
