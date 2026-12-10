@@ -489,7 +489,6 @@ export.makeInferObject["doc.type.array"] = function(source, uri)
 end
 
 export.makeInferObject["doc.type.sign"] = function(source, uri)
-	-- print(source.node.type, export.inspect())
 	local base = export.makeInferObject[source.node.type](source.node)
 
 	local arguments = {}
@@ -1213,14 +1212,22 @@ export.makeDocObject["doc.field"] = function(source, init)
 	return doc
 end
 
+--TODO: GENERIC constraints
 export.makeDocObject["doc.alias"] = function(source, init)
 	local doc = init
 	local alias = source.alias
 	local extends = source.extends
+	local signs = source.signs or {}
+
+	local generics = {}
+	for _, sign in ipairs(signs) do
+		table.insert(generics, { name = sign[1], constraints = {} })
+	end
 
 	doc.name = alias[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
+	doc.generics = generics
 
 	return doc
 end
