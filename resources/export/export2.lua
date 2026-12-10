@@ -109,10 +109,6 @@ function export.sortDoc(a, b)
 	return export.positionOf(a.location.start) < export.positionOf(b.location.start)
 end
 
---[[ export.makeDocObject["doc.enum"] = function(source, obj, has_seen)
-	obj.file = export.getLocalPath(guide.getUri(source))
-end ]]
-
 --[[ export.makeDocObject["doc.field.name"] = function(source, obj, has_seen)
 	obj["[1]"] = export.documentObject(source[1], has_seen)
 	obj.view = source[1]
@@ -1021,6 +1017,11 @@ export.makeDocObject["type"] = function(source, init)
 			return util.tableMerge({ category = init.category }, doc)
 		end
 	elseif definition.type == "doc.enum" then
+		--[[ local doc = export.documentObject(definition)
+
+		if doc then
+			return util.tableMerge({ category = init.category }, doc)
+		end ]]
 	elseif definition.type == "tablefield" then
 		--TODO: FILTER OUT IN gatherGlobals
 	else
@@ -1161,6 +1162,7 @@ export.makeDocObject["doc.class"] = function(source, init)
 	local doc = init
 	local class = source.class
 
+	doc.kind = "class"
 	doc.name = class[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = {
@@ -1224,10 +1226,30 @@ export.makeDocObject["doc.alias"] = function(source, init)
 		table.insert(generics, { name = sign[1], constraints = {} })
 	end
 
+	doc.kind = "alias"
 	doc.name = alias[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
 	doc.generics = generics
+
+	return doc
+end
+
+export.makeDocObject["doc.enum"] = function(source, init)
+	local doc = init
+	local enum = source.enum
+
+	doc.kind = "enum"
+	doc.name = enum[1]
+	doc.meta = export.metaObject(source)
+	doc.infer = {
+		optional = false,
+		view = enum[1],
+		type = {
+			kind = "table",
+			fields = export.fieldsObject(source),
+		},
+	}
 
 	return doc
 end
