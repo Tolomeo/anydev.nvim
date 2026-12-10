@@ -1173,7 +1173,7 @@ function export.gatherGlobals()
 	local typeGlobals = vm.getGlobals("type")
 
 	-- table.insert(globals, vm.getGlobals("type")[1])
-	for i = 1, 2, 1 do
+	for i = 1, 3, 1 do
 		table.insert(globals, typeGlobals[i] )
 	end
 	--[[ for _, typeGlobal in ipairs(vm.getGlobals('type')) do
