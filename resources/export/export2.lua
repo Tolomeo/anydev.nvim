@@ -972,6 +972,10 @@ export.makeDocObject["variable"] = function(source, init)
 end
 
 export.makeDocObject["type"] = function(source, init)
+	if isBuiltin(source) then
+		return nil
+	end
+
 	local definitions = vm.getDefs(source)
 
 	if #definitions == 0 then
@@ -1020,10 +1024,6 @@ end
 export.makeDocObject["doc.class"] = function(source, init)
 	local doc = init
 	local class = source.class
-
-	if isBuiltin(source) then
-		return nil
-	end
 
 	doc.name = class[1]
 	doc.meta = export.metaObject(source)
