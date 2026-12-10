@@ -967,7 +967,9 @@ export.makeDocObject["variable"] = function(source, init)
 		string.format("Global '%s' with an unexpected number of definitions received", source.name)
 	)
 
-	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
+	local definition = definitions[1]
+
+	return util.tableMerge({ category = init.category }, export.documentObject(definition))
 end
 
 export.makeDocObject["type"] = function(source, init)
@@ -978,7 +980,13 @@ export.makeDocObject["type"] = function(source, init)
 		string.format("Global '%s' with an unexpected number of definitions received", source.name)
 	)
 
-	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
+	local definition = definitions[1]
+
+	if definition.type == "doc.class" then
+		return util.tableMerge({ category = init.category }, export.documentObject(definition))
+	end
+
+	return nil
 end
 
 --TODO: extends (parents)
@@ -1174,7 +1182,7 @@ function export.gatherGlobals()
 
 	-- table.insert(globals, vm.getGlobals("type")[1])
 	for i = 1, 3, 1 do
-		table.insert(globals, typeGlobals[i] )
+		table.insert(globals, typeGlobals[i])
 	end
 	--[[ for _, typeGlobal in ipairs(vm.getGlobals('type')) do
 		table.insert(globals, typeGlobal)
