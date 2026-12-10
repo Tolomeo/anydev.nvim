@@ -978,6 +978,9 @@ export.makeDocObject["type"] = function(source, init)
 
 	local definitions = vm.getDefs(source)
 
+	--TODO: return and alias of any in case there are not defs?
+	--This is currently only triggered by a 'Dict' type, which is found in a comment as a help tag
+	--and mistaken by the lsp for an alias enum member
 	if #definitions == 0 then
 		print(string.format("MakeDocObject['type'] warning: received source with no definitions."))
 		print(
