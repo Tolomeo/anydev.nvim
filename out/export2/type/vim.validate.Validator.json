@@ -1,0 +1,94 @@
+{
+    "category": "type",
+    "documentation": "```lua\nvim.validate.Validator:\n    | \"nil\"\n    | \"number\"\n    | \"string\"\n    | \"boolean\"\n    | \"table\"\n    | \"function\"\n    | \"thread\"\n    | \"userdata\"\n    | 'callable'\n```",
+    "infer": {
+        "optional": false,
+        "type": {
+            "kind": "union",
+            "types": [
+                {
+                    "kind": "stringliteral",
+                    "value": "'callable'"
+                },
+                {
+                    "items": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "stringliteral",
+                                "value": "'callable'"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "type"
+                            }
+                        ]
+                    },
+                    "kind": "array"
+                },
+                {
+                    "arguments": [
+                        {
+                            "infer": {
+                                "optional": false,
+                                "type": {
+                                    "kind": "builtin",
+                                    "value": "any"
+                                },
+                                "view": "any"
+                            },
+                            "name": "v"
+                        }
+                    ],
+                    "generics": [],
+                    "kind": "function",
+                    "returns": [
+                        {
+                            "infer": {
+                                "optional": false,
+                                "type": {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                "view": "boolean"
+                            },
+                            "name": ""
+                        },
+                        {
+                            "infer": {
+                                "optional": true,
+                                "type": {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                "view": "string?"
+                            },
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "kind": "typereference",
+                    "value": "type"
+                }
+            ]
+        },
+        "view": "'callable'|('callable'|type)[]|fun(v: any):boolean, string?|type"
+    },
+    "location": {
+        "file": "lua/vim/_core/shared.lua",
+        "finish": [
+            1102,
+            35
+        ],
+        "start": [
+            1098,
+            13
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.validate.Validator",
+    "type": "doc.alias"
+}

@@ -109,10 +109,6 @@ function export.sortDoc(a, b)
 	return export.positionOf(a.location.start) < export.positionOf(b.location.start)
 end
 
---[[ export.makeDocObject["doc.alias"] = function(source, obj, has_seen)
-	obj.file = export.getLocalPath(guide.getUri(source))
-end ]]
-
 --[[ export.makeDocObject["doc.enum"] = function(source, obj, has_seen)
 	obj.file = export.getLocalPath(guide.getUri(source))
 end ]]
@@ -1015,39 +1011,24 @@ export.makeDocObject["type"] = function(source, init)
 	if definition.type == "doc.class" then
 		-- print("doc.class", definition.class[1])
 		local doc = export.documentObject(definition)
+
 		if doc then
 			return util.tableMerge({ category = init.category }, doc)
 		end
+	elseif definition.type == "doc.alias" then
+		local doc = export.documentObject(definition)
+
+		if doc then
+			return util.tableMerge({ category = init.category }, doc)
+		end
+	elseif definition.type == "doc.enum" then
+	elseif definition.type == "tablefield" then
+		--TODO: FILTER OUT IN gatherGlobals
+	else
+		print("unexpecteeeed", definition.type)
 	end
 
 	return nil
-end
-
---TODO: extends (parents)
-export.makeDocObject["doc.class"] = function(source, init)
-	local doc = init
-	local class = source.class
-
-	doc.name = class[1]
-	doc.meta = export.metaObject(source)
-	doc.infer = {
-		optional = false,
-		view = class[1],
-		type = {
-			kind = "table",
-			fields = export.fieldsObject(source),
-		},
-	}
-
-	return doc
-	--[[ local extends = source.extends or source.value --doc.class or other
-	local field = source.field or source.method
-	obj.name = type(field) == "table" and field[1] or nil
-	obj.file = export.getLocalPath(guide.getUri(source))
-	obj.extends = extends and export.documentObject(extends, has_seen)
-	obj.async = vm.isAsync(source, true) and true or false
-	obj.deprecated = vm.getDeprecated(source) and true or false
-	obj.visible = vm.getVisibleType(source) ]]
 end
 
 -- TODO: global types
@@ -1176,6 +1157,34 @@ export.makeDocObject["tableindex"] = function(source, init)
 	return doc
 end
 
+--TODO: extends (parents)
+export.makeDocObject["doc.class"] = function(source, init)
+	local doc = init
+	local class = source.class
+
+	doc.name = class[1]
+	doc.meta = export.metaObject(source)
+	doc.infer = {
+		optional = false,
+		view = class[1],
+		type = {
+			kind = "table",
+			fields = export.fieldsObject(source),
+		},
+	}
+
+	--[[ local extends = source.extends or source.value --doc.class or other
+	local field = source.field or source.method
+	obj.name = type(field) == "table" and field[1] or nil
+	obj.file = export.getLocalPath(guide.getUri(source))
+	obj.extends = extends and export.documentObject(extends, has_seen)
+	obj.async = vm.isAsync(source, true) and true or false
+	obj.deprecated = vm.getDeprecated(source) and true or false
+	obj.visible = vm.getVisibleType(source) ]]
+
+	return doc
+end
+
 export.makeDocObject["doc.field"] = function(source, init)
 	assert(source.field ~= nil, "ERROR: doc.field source missing field")
 	assert(source.extends ~= nil, "ERROR: doc.field source missing extends")
@@ -1200,6 +1209,18 @@ export.makeDocObject["doc.field"] = function(source, init)
 	doc.async = vm.isAsync(source, true) and true or false --if vm.isAsync(set, true) then result.defines[#result.defines].extends['async'] = true end
 	doc.deprecated = vm.getDeprecated(source) and true or false --  if (depr and not depr.versions) the result.defines[#result.defines].extends['deprecated'] = true end
 	doc.visible = vm.getVisibleType(source) ]]
+
+	return doc
+end
+
+export.makeDocObject["doc.alias"] = function(source, init)
+	local doc = init
+	local alias = source.alias
+	local extends = source.extends
+
+	doc.name = alias[1]
+	doc.meta = export.metaObject(source)
+	doc.infer = export.inferObject({ extends })
 
 	return doc
 end

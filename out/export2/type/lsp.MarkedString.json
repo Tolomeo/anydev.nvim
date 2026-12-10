@@ -1,0 +1,37 @@
+{
+    "category": "type",
+    "documentation": "MarkedString can be used to render human readable text. It is either a markdown string\nor a code-block that provides a language and a code snippet. The language identifier\nis semantically equal to the optional language identifier in fenced code blocks in GitHub\nissues. See https://help.github.com/articles/creating-and-highlighting-code-blocks/#syntax-highlighting\n\nThe pair of a language and a value is an equivalent to markdown:\n```${language}\n${value}\n```\n\nNote that markdown strings will be sanitized - that means html will be escaped.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "kind": "union",
+            "types": [
+                {
+                    "kind": "builtin",
+                    "value": "string"
+                },
+                {
+                    "kind": "typereference",
+                    "value": "lsp.MarkedStringWithLanguage"
+                }
+            ]
+        },
+        "view": "string|lsp.MarkedStringWithLanguage"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            5673,
+            62
+        ],
+        "start": [
+            5673,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.MarkedString",
+    "type": "doc.alias"
+}

@@ -1,0 +1,40 @@
+{
+    "category": "type",
+    "documentation": "The definition of a symbol represented as one or many {@link Location locations}.\nFor most programming languages there is only one location at which a symbol is\ndefined.\n\nServers should prefer returning `DefinitionLink` over `Definition` if supported\nby the client.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "kind": "union",
+            "types": [
+                {
+                    "kind": "typereference",
+                    "value": "lsp.Location"
+                },
+                {
+                    "items": {
+                        "kind": "typereference",
+                        "value": "lsp.Location"
+                    },
+                    "kind": "array"
+                }
+            ]
+        },
+        "view": "lsp.Location|lsp.Location[]"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            5588,
+            52
+        ],
+        "start": [
+            5588,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.Definition",
+    "type": "doc.alias"
+}
