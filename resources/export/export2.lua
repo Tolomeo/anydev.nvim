@@ -1017,11 +1017,11 @@ export.makeDocObject["type"] = function(source, init)
 			return util.tableMerge({ category = init.category }, doc)
 		end
 	elseif definition.type == "doc.enum" then
-		--[[ local doc = export.documentObject(definition)
+		local doc = export.documentObject(definition)
 
 		if doc then
 			return util.tableMerge({ category = init.category }, doc)
-		end ]]
+		end
 	elseif definition.type == "tablefield" then
 		--TODO: FILTER OUT IN gatherGlobals
 	else
@@ -1238,18 +1238,50 @@ end
 export.makeDocObject["doc.enum"] = function(source, init)
 	local doc = init
 	local enum = source.enum
+	local bindSource = source.bindSource
+
+	-- print(enum[1])
+	local fields = {}
+	for _, field in ipairs(bindSource or {}) do
+		-- local infer = export.inferObject(field.value)
+
+		-- print(index, export.inspect(field))
+		--
+		-- print(index, field.value)
+
+		local fieldType = export.makeInferObject[field.value.type](field.value)
+		local fieldValue = type(field.value) == "string" and field.value or string.format("%s", field.value[1])
+
+		if field.type == "tablefield" then
+			local kind = "property"
+			local name = type(field.field[1]) == "string" and field.field[1] or string.format("%d", field.field[1])
+
+			table.insert(fields, { kind = kind, name = name, type = fieldType, value = fieldValue })
+			goto continue
+		end
+
+		if field.type == "tableindex" then
+			local kind
+			if field.index.type == "string" then
+				kind = "property"
+			else
+				kind = "index"
+			end
+			local name = type(field.index[1]) == "string" and field.index[1] or string.format("%d", field.index[1])
+
+			table.insert(fields, { kind = kind, name = name, type = fieldType, value = fieldValue })
+			goto continue
+		end
+
+		error(string.format("MakeDocObject['doc.enum'] error: field unsupported field type in enum '%s'", enum[1]))
+
+		::continue::
+	end
 
 	doc.kind = "enum"
 	doc.name = enum[1]
 	doc.meta = export.metaObject(source)
-	doc.infer = {
-		optional = false,
-		view = enum[1],
-		type = {
-			kind = "table",
-			fields = export.fieldsObject(source),
-		},
-	}
+	doc.fields = fields
 
 	return doc
 end
@@ -1402,5 +1434,7 @@ export.serializeAndExport = function(docs, outputDir)
 
 	return true, { jsonPath }
 end
+
+-- fitbit air screensless personalized obsidian 84
 
 return export
