@@ -1,0 +1,85 @@
+{
+    "category": "type",
+    "documentation": "Specifies how fields from a completion item should be combined with those\nfrom `completionList.itemDefaults`.\n\nIf unspecified, all fields will be treated as ApplyKind.Replace.\n\nIf a field's value is ApplyKind.Replace, the value from a completion item (if\nprovided and not `null`) will always be used instead of the value from\n`completionItem.itemDefaults`.\n\nIf a field's value is ApplyKind.Merge, the values will be merged using the rules\ndefined against each field below.\n\nServers are only allowed to return `applyKind` if the client\nsignals support for this via the `completionList.applyKindSupport`\ncapability.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nSpecifies whether commitCharacters on a completion will replace or be\nmerged with those in `completionList.itemDefaults.commitCharacters`.\n\nIf ApplyKind.Replace, the commit characters from the completion item will\nalways be used unless not provided, in which case those from\n`completionList.itemDefaults.commitCharacters` will be used. An\nempty list can be used if a completion item does not have any commit\ncharacters and also should not use those from\n`completionList.itemDefaults.commitCharacters`.\n\nIf ApplyKind.Merge the commitCharacters for the completion will be the\nunion of all values in both `completionList.itemDefaults.commitCharacters`\nand the completion's own `commitCharacters`.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.ApplyKind"
+                        },
+                        "view": "(lsp.ApplyKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2851,
+                            41
+                        ],
+                        "start": [
+                            2851,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "commitCharacters",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nSpecifies whether the `data` field on a completion will replace or\nbe merged with data from `completionList.itemDefaults.data`.\n\nIf ApplyKind.Replace, the data from the completion item will be used if\nprovided (and not `null`), otherwise\n`completionList.itemDefaults.data` will be used. An empty object can\nbe used if a completion item does not have any data but also should\nnot use the value from `completionList.itemDefaults.data`.\n\nIf ApplyKind.Merge, a shallow merge will be performed between\n`completionList.itemDefaults.data` and the completion's own data\nusing the following rules:\n\n- If a completion's `data` field is not provided (or `null`), the\n  entire `data` field from `completionList.itemDefaults.data` will be\n  used as-is.\n- If a completion's `data` field is provided, each field will\n  overwrite the field of the same name in\n  `completionList.itemDefaults.data` but no merging of nested fields\n  within that value will occur.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.ApplyKind"
+                        },
+                        "view": "(lsp.ApplyKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2875,
+                            29
+                        ],
+                        "start": [
+                            2875,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CompletionItemApplyKinds"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2834,
+            38
+        ],
+        "start": [
+            2834,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CompletionItemApplyKinds",
+    "type": "doc.class"
+}

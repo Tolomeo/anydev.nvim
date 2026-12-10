@@ -1,0 +1,125 @@
+{
+    "category": "type",
+    "documentation": "Signature help represents the signature of something\ncallable. There can be multiple signature but only one\nactive and only one active parameter.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe active parameter of the active signature.\n\nIf `null`, no parameter of the signature is active (for example a named\nargument that does not match any declared parameters). This is only valid\nif the client specifies the client capability\n`textDocument.signatureHelp.noActiveParameterSupport === true`\n\nIf omitted or the value lies outside the range of\n`signatures[activeSignature].parameters` defaults to 0 if the active\nsignature has parameters.\n\nIf the active signature has no parameters it is ignored.\n\nIn future version of the protocol this property might become\nmandatory (but still nullable) to better express the active parameter if\nthe active signature does have any.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.null"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "uinteger"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.null|uinteger)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1247,
+                            44
+                        ],
+                        "start": [
+                            1247,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "activeParameter",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe active signature. If omitted or the value lies outside the\nrange of `signatures` the value defaults to zero or is ignored if\nthe `SignatureHelp` has no signatures.\n\nWhenever possible implementors should make an active decision about\nthe active signature and shouldn't rely on a default value.\n\nIn future version of the protocol this property might become\nmandatory to better express this.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "uinteger"
+                        },
+                        "view": "uinteger?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1229,
+                            35
+                        ],
+                        "start": [
+                            1229,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "activeSignature",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nOne or more signatures.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.SignatureInformation"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.SignatureInformation[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1218,
+                            47
+                        ],
+                        "start": [
+                            1218,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "signatures",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.SignatureHelp"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            1215,
+            27
+        ],
+        "start": [
+            1215,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.SignatureHelp",
+    "type": "doc.class"
+}

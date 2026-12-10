@@ -1,0 +1,113 @@
+{
+    "category": "type",
+    "documentation": "A code lens represents a {@link Command command} that should be shown along with\nsource text, like the number of references, a way to run tests, etc.\n\nA code lens is _unresolved_ when no command is associated to it. For performance\nreasons the creation of a code lens and resolving should be done in two stages.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe command this code lens represents.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Command"
+                        },
+                        "view": "(lsp.Command)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1500,
+                            30
+                        ],
+                        "start": [
+                            1500,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "command",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA data entry field that is preserved on a code lens item between\na {@link CodeLensRequest} and a {@link CodeLensResolveRequest}",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1504,
+                            26
+                        ],
+                        "start": [
+                            1504,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe range in which this code lens is valid. Should only span a single line.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Range"
+                        },
+                        "view": "lsp.Range"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1497,
+                            25
+                        ],
+                        "start": [
+                            1497,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "range",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CodeLens"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            1494,
+            22
+        ],
+        "start": [
+            1494,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CodeLens",
+    "type": "doc.class"
+}

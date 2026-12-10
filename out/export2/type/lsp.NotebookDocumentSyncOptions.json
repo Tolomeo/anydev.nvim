@@ -1,0 +1,97 @@
+{
+    "category": "type",
+    "documentation": "Options specific to a notebook plus its cells\nto be synced to the server.\n\nIf a selector provides a notebook document\nfilter but no cell selector all cells of a\nmatching notebook document will be synced.\n\nIf a selector provides no notebook document\nfilter but only a cell selector all notebook\ndocument that contain at least one matching\ncell will be synced.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe notebooks to be synced",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.NotebookDocumentFilterWithCells"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.NotebookDocumentFilterWithNotebook"
+                                    }
+                                ]
+                            },
+                            "kind": "array"
+                        },
+                        "view": "(lsp.NotebookDocumentFilterWithCells|lsp.NotebookDocumentFilterWithNotebook)[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2338,
+                            105
+                        ],
+                        "start": [
+                            2338,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "notebookSelector",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nWhether save notification should be forwarded to\nthe server. Will only be honored if mode === `notebook`.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2342,
+                            23
+                        ],
+                        "start": [
+                            2342,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "save",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.NotebookDocumentSyncOptions"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2335,
+            41
+        ],
+        "start": [
+            2335,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.NotebookDocumentSyncOptions",
+    "type": "doc.class"
+}

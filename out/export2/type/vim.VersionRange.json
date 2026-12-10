@@ -1,0 +1,164 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.Version"
+                        },
+                        "view": "vim.Version"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/version.lua",
+                        "finish": [
+                            229,
+                            26
+                        ],
+                        "start": [
+                            229,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "from",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Check if a version is in the range (inclusive `from`, exclusive `to`).\n\n Example:\n\n ```lua\n local r = vim.version.range('1.0.0 - 2.0.0')\n print(r:has('1.9.9'))       -- true\n print(r:has('2.0.0'))       -- false\n print(r:has(vim.version())) -- check against current Nvim version\n ```\n\n Or use cmp(), le(), lt(), ge(), gt(), and/or eq() to compare a version\n against `.to` and `.from` directly:\n\n ```lua\n local r = vim.version.range('1.0.0 - 2.0.0') -- >=1.0, <2.0\n print(vim.version.ge({1,0,3}, r.from) and vim.version.lt({1,0,3}, r.to))\n ```\n\n @see # https://github.com/npm/node-semver#ranges\n @since 11",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.VersionRange"
+                                        },
+                                        "view": "vim.VersionRange"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                {
+                                                    "kind": "typereference",
+                                                    "value": "vim.Version"
+                                                }
+                                            ]
+                                        },
+                                        "view": "string|vim.Version"
+                                    },
+                                    "name": "version"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/version.lua",
+                        "finish": [
+                            256,
+                            25
+                        ],
+                        "start": [
+                            256,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "has",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.Version"
+                        },
+                        "view": "(vim.Version)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/version.lua",
+                        "finish": [
+                            230,
+                            25
+                        ],
+                        "start": [
+                            230,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "to",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.VersionRange"
+    },
+    "location": {
+        "file": "lua/vim/version.lua",
+        "finish": [
+            228,
+            26
+        ],
+        "start": [
+            228,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.VersionRange",
+    "type": "doc.class"
+}

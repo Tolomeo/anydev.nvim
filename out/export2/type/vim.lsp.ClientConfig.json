@@ -1,0 +1,1011 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Callback which can modify parameters before they are sent to the server. Invoked before LSP\n \"initialize\" phase (after `cmd` is invoked), where `params` is the parameters being sent to the\n server and `config` is the config passed to |vim.lsp.start()|.\n\n Hint: use |vim.tbl_deep_extend()| to set nested fields easily.\n ```lua\n before_init = function(_, config)\n   config.settings = vim.tbl_deep_extend('force',\n     config.settings,\n     { tailwindCSS = { experimental = { configFile = find_tailwind_global_css() } } }\n   )\n end\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "lsp.InitializeParams"
+                                        },
+                                        "view": "lsp.InitializeParams"
+                                    },
+                                    "name": "params"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.ClientConfig"
+                                        },
+                                        "view": "vim.lsp.ClientConfig"
+                                    },
+                                    "name": "config"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(params: lsp.InitializeParams, config: vim.lsp.ClientConfig)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            43,
+                            2
+                        ],
+                        "start": [
+                            42,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "before_init",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Map overriding the default capabilities defined by |vim.lsp.protocol.make_client_capabilities()|,\n passed to the language server on initialization. Hint: use make_client_capabilities() and modify\n its result.\n - Note: To send an empty dictionary use |vim.empty_dict()|, else it will be encoded as an\n   array.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.ClientCapabilities"
+                        },
+                        "view": "(lsp.ClientCapabilities)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            49,
+                            47
+                        ],
+                        "start": [
+                            49,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "capabilities",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Command `string[]` that launches the language server (treated as in |jobstart()|, must be\n absolute or on `$PATH`, shell constructs like \"~\" are not expanded), or function that creates an\n RPC client (or an in-process |lsp-server|). Function receives a `dispatchers` table and the\n resolved `config`, and must return an object in the form of |vim.lsp.rpc.PublicClient|.\n - See |vim.lsp.rpc.request()| |vim.lsp.rpc.notify()|\n - For TCP there is a builtin RPC client factory: |vim.lsp.rpc.connect()|",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.lsp.rpc.Dispatchers"
+                                                },
+                                                "view": "vim.lsp.rpc.Dispatchers"
+                                            },
+                                            "name": "dispatchers"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.lsp.ClientConfig"
+                                                },
+                                                "view": "vim.lsp.ClientConfig"
+                                            },
+                                            "name": "config"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.lsp.rpc.PublicClient"
+                                                },
+                                                "view": "vim.lsp.rpc.PublicClient"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "items": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "kind": "array"
+                                }
+                            ]
+                        },
+                        "view": "fun(dispatchers: vim.lsp.rpc.Dispatchers, config: vim.lsp.ClientConfig):vim.lsp.rpc.PublicClient|string[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            57,
+                            121
+                        ],
+                        "start": [
+                            57,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cmd",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Directory to launch the `cmd` process. Not related to `root_dir`.\n (default: cwd)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            61,
+                            26
+                        ],
+                        "start": [
+                            61,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cmd_cwd",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Environment variables passed to the LSP process on spawn. Non-string values are coerced to\n string.\n Example:\n ```lua\n { PORT = 8080, HOST = '0.0.0.0' }\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "table"
+                        },
+                        "view": "table?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            69,
+                            25
+                        ],
+                        "start": [
+                            69,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cmd_env",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Map of client-defined commands overriding the global |vim.lsp.commands|.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "lsp.Command"
+                                                },
+                                                "view": "lsp.Command"
+                                            },
+                                            "name": "command"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "table"
+                                                },
+                                                "view": "table"
+                                            },
+                                            "name": "ctx"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<string, fun(command: lsp.Command, ctx: table)>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            72,
+                            72
+                        ],
+                        "start": [
+                            72,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "commands",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Daemonize the server process so that it runs in a separate process group from Nvim.\n Nvim will shutdown the process on exit, but if Nvim fails to exit cleanly this could leave\n behind orphaned server processes.\n (default: `true`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            78,
+                            28
+                        ],
+                        "start": [
+                            78,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "detached",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Decides if/when to force-stop the server after sending the \"shutdown\" request. See |Client:stop()|.\n Note: when Nvim itself is exiting,\n - `false`: Nvim will not force-stop LSP server(s).\n - `true`: Nvim will force-stop LSP server(s) that did not comply with the \"shutdown\" request.\n - `number`: Nvim will wait up to `exit_timeout` milliseconds before performing force-stop.\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|integer)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            86,
+                            40
+                        ],
+                        "start": [
+                            86,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "exit_timeout",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Experimental client flags:",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.lsp.Client.Flags"
+                        },
+                        "view": "(vim.lsp.Client.Flags)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            89,
+                            38
+                        ],
+                        "start": [
+                            89,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "flags",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Language ID as string. Defaults to the buffer filetype.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "bufnr"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "filetype"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "(fun(bufnr: integer, filetype: string):string)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            92,
+                            73
+                        ],
+                        "start": [
+                            92,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "get_language_id",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Map of LSP method names to |lsp-handler|s.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "builtin",
+                                    "value": "function"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<string, function>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            95,
+                            43
+                        ],
+                        "start": [
+                            95,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "handlers",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Values to pass in the initialization request as `initializationOptions`. See `initialize` in\n the LSP spec.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPObject"
+                        },
+                        "view": "(lsp.LSPObject)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            99,
+                            38
+                        ],
+                        "start": [
+                            99,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "init_options",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Name in logs and user messages.\n (default: client-id)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            103,
+                            23
+                        ],
+                        "start": [
+                            103,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "name",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Called \"position encoding\" in LSP spec. The encoding that the LSP server expects, used for\n communication. Not validated. Can be modified in `on_init` before text is sent to the server.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'utf-16'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'utf-32'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'utf-8'"
+                                }
+                            ]
+                        },
+                        "view": "('utf-16'|'utf-32'|'utf-8')?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            107,
+                            53
+                        ],
+                        "start": [
+                            107,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "offset_encoding",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Callback invoked when client attaches to a buffer.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.lsp.Client"
+                                                },
+                                                "view": "vim.lsp.Client"
+                                            },
+                                            "name": "client"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ],
+                            "base": {
+                                "kind": "typereference",
+                                "value": "elem_or_list"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "elem_or_list<fun(client: vim.lsp.Client, bufnr: integer)>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            110,
+                            79
+                        ],
+                        "start": [
+                            110,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_attach",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Callback invoked when the client operation throws an error. `code` is a number describing the error.\n Other arguments may be passed depending on the error kind.  See `vim.lsp.rpc.client_errors`\n for possible errors. Use `vim.lsp.rpc.client_errors[code]` to get human-friendly name.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "code"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "err"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(code: integer, err: string)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            116,
+                            2
+                        ],
+                        "start": [
+                            115,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_error",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Callback invoked on client exit.\n   - code: exit code of the process\n   - signal: number describing the signal used to terminate (if any)\n   - client_id: client handle",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "code"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "signal"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "client_id"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ],
+                            "base": {
+                                "kind": "typereference",
+                                "value": "elem_or_list"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "elem_or_list<fun(code: integer, signal: integer, client_id: integer)>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            121,
+                            89
+                        ],
+                        "start": [
+                            121,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_exit",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Callback invoked after LSP \"initialize\", where `result` is a table of `capabilities` and\n anything else the server may send. For example, clangd sends `init_result.offsetEncoding` if\n `capabilities.offsetEncoding` was sent to it. You can only modify the `client.offset_encoding`\n here before any notifications are sent.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.lsp.Client"
+                                                },
+                                                "view": "vim.lsp.Client"
+                                            },
+                                            "name": "client"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "lsp.InitializeResult"
+                                                },
+                                                "view": "lsp.InitializeResult"
+                                            },
+                                            "name": "init_result"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ],
+                            "base": {
+                                "kind": "typereference",
+                                "value": "elem_or_list"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "elem_or_list<fun(client: vim.lsp.Client, init_result: lsp.InitializeResult)>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            127,
+                            96
+                        ],
+                        "start": [
+                            127,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_init",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Directory where the LSP server will base its workspaceFolders, rootUri, and rootPath on initialization.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            130,
+                            27
+                        ],
+                        "start": [
+                            130,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "root_dir",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Map of language server-specific settings, decided by the client. Sent to the LS if requested via\n `workspace/configuration`. Keys are case-sensitive.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPObject"
+                        },
+                        "view": "(lsp.LSPObject)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            134,
+                            34
+                        ],
+                        "start": [
+                            134,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "settings",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Passed directly to the language server in the initialize request. Invalid/empty values will\n (default: \"off\")",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'messages'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'off'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'verbose'"
+                                }
+                            ]
+                        },
+                        "view": "('messages'|'off'|'verbose')?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            138,
+                            44
+                        ],
+                        "start": [
+                            138,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "trace",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n List of workspace folders passed to the language server. For backwards compatibility rootUri and\n rootPath are derived from the first workspace folder in this list. Can be `null` if the client\n supports workspace folders but none are configured. See `workspaceFolders` in LSP spec.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.WorkspaceFolder"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.WorkspaceFolder[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            143,
+                            51
+                        ],
+                        "start": [
+                            143,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "workspace_folders",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Server requires a workspace (no \"single file\" support). Note: Without\n a workspace, cross-file features (navigation, hover) may or may not work depending on the\n language server, even if the server doesn't require a workspace.\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/client.lua",
+                        "finish": [
+                            149,
+                            38
+                        ],
+                        "start": [
+                            149,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "workspace_required",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.ClientConfig"
+    },
+    "location": {
+        "file": "lua/vim/lsp/client.lua",
+        "finish": [
+            27,
+            31
+        ],
+        "start": [
+            27,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.ClientConfig",
+    "type": "doc.class"
+}

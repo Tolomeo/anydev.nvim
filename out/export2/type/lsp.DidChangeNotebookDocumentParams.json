@@ -1,0 +1,85 @@
+{
+    "category": "type",
+    "documentation": "The params sent in a change notebook document notification.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe actual changes to the notebook document.\n\nThe changes describe single state changes to the notebook document.\nSo if there are two changes c1 (at array index 0) and c2 (at array\nindex 1) for a notebook in state S then c1 moves the notebook from\nS to S' and c2 from S' to S''. So c1 is computed on the state S and\nc2 is computed on the state S'.\n\nTo mirror the content of a notebook using change events use the following approach:\n- start with the same initial content\n- apply the 'notebookDocument/didChange' notifications in the order you receive them.\n- apply the `NotebookChangeEvent`s in a single notification in the order\n  you receive them.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.NotebookDocumentChangeEvent"
+                        },
+                        "view": "lsp.NotebookDocumentChangeEvent"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            712,
+                            48
+                        ],
+                        "start": [
+                            712,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "change",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe notebook document that did change. The version number points\nto the version after all provided changes have been applied. If\nonly the text document content of a cell changes the notebook version\ndoesn't necessarily have to change.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.VersionedNotebookDocumentIdentifier"
+                        },
+                        "view": "lsp.VersionedNotebookDocumentIdentifier"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            697,
+                            66
+                        ],
+                        "start": [
+                            697,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "notebookDocument",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.DidChangeNotebookDocumentParams"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            691,
+            45
+        ],
+        "start": [
+            691,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.DidChangeNotebookDocumentParams",
+    "type": "doc.class"
+}

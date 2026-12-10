@@ -1,0 +1,296 @@
+{
+    "category": "type",
+    "documentation": "Represents a diagnostic, such as a compiler error or warning. Diagnostic objects\nare only valid in the scope of a resource.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe diagnostic's code, which usually appear in the user interface.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                }
+                            ]
+                        },
+                        "view": "(string|integer)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2707,
+                            30
+                        ],
+                        "start": [
+                            2707,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "code",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn optional property to describe the error code.\nRequires the code field (above) to be present/not null.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeDescription"
+                        },
+                        "view": "(lsp.CodeDescription)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2713,
+                            46
+                        ],
+                        "start": [
+                            2713,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "codeDescription",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA data entry field that is preserved between a `textDocument/publishDiagnostics`\nnotification and `textDocument/codeAction` request.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2736,
+                            26
+                        ],
+                        "start": [
+                            2736,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe diagnostic's message. It usually appears in the user interface",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2721,
+                            24
+                        ],
+                        "start": [
+                            2721,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "message",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe range at which the message applies",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Range"
+                        },
+                        "view": "lsp.Range"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2699,
+                            25
+                        ],
+                        "start": [
+                            2699,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "range",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn array of related diagnostic information, e.g. when symbol-names within\na scope collide all definitions can be marked via this property.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.DiagnosticRelatedInformation"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.DiagnosticRelatedInformation[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2730,
+                            64
+                        ],
+                        "start": [
+                            2730,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "relatedInformation",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe diagnostic's severity. To avoid interpretation mismatches when a\nserver is used with different clients it is highly recommended that servers\nalways provide a severity value.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.DiagnosticSeverity"
+                        },
+                        "view": "(lsp.DiagnosticSeverity)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2704,
+                            42
+                        ],
+                        "start": [
+                            2704,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "severity",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA human-readable string describing the source of this\ndiagnostic, e.g. 'typescript' or 'super lint'. It usually\nappears in the user interface.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2718,
+                            24
+                        ],
+                        "start": [
+                            2718,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "source",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAdditional metadata about the diagnostic.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.DiagnosticTag"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.DiagnosticTag[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2726,
+                            35
+                        ],
+                        "start": [
+                            2726,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "tags",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.Diagnostic"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2696,
+            24
+        ],
+        "start": [
+            2696,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.Diagnostic",
+    "type": "doc.class"
+}

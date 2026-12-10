@@ -1,0 +1,181 @@
+{
+    "category": "type",
+    "documentation": "In many cases the items of an actual completion result share the same\nvalue for properties like `commitCharacters` or the range of a text\nedit. A completion list can therefore define item defaults which will\nbe used if a completion item itself doesn't specify the value.\n\nIf a completion list specifies a default value and a completion item\nalso specifies a corresponding value, the rules for combining these are\ndefined by `applyKinds` (if the client supports it), defaulting to\nApplyKind.Replace.\n\nServers are only allowed to return default values if the client\nsignals support for this via the `completionList.itemDefaults`\ncapability.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nA default commit character set.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2795,
+                            36
+                        ],
+                        "start": [
+                            2795,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "commitCharacters",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA default data value.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2815,
+                            26
+                        ],
+                        "start": [
+                            2815,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA default edit range.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.EditRangeWithInsertReplace"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.Range"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.EditRangeWithInsertReplace|lsp.Range)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2800,
+                            61
+                        ],
+                        "start": [
+                            2800,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "editRange",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA default insert text format.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.InsertTextFormat"
+                        },
+                        "view": "(lsp.InsertTextFormat)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2805,
+                            48
+                        ],
+                        "start": [
+                            2805,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "insertTextFormat",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA default insert text mode.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.InsertTextMode"
+                        },
+                        "view": "(lsp.InsertTextMode)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2810,
+                            44
+                        ],
+                        "start": [
+                            2810,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "insertTextMode",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CompletionItemDefaults"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2790,
+            36
+        ],
+        "start": [
+            2790,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CompletionItemDefaults",
+    "type": "doc.class"
+}

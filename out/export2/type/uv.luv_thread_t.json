@@ -1,0 +1,760 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " Detaches a thread. Detached threads automatically release their resources upon\n termination, eliminating the need for the application to call `uv.thread_join`.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3997,
+                            28
+                        ],
+                        "start": [
+                            3997,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "detach",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns a boolean indicating whether two threads are the same. This function is\n equivalent to the `__eq` metamethod.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "other_thread"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3823,
+                            27
+                        ],
+                        "start": [
+                            3823,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "equal",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets the specified thread's affinity setting.\n\n If `mask_size` is provided, it must be greater than or equal to\n `uv.cpumask_size()`. If the `mask_size` parameter is omitted, then the return\n of `uv.cpumask_size()` will be used. Returns an array-like table where each of\n the keys correspond to a CPU number and the values are booleans that represent\n whether the `thread` is eligible to run on that CPU.\n\n **Note:** Thread affinity getting is not atomic on Windows. Unsupported on macOS.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "mask_size"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                }
+                                            ],
+                                            "base": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            "kind": "typegenericreference"
+                                        },
+                                        "view": "table<integer, boolean>?"
+                                    },
+                                    "name": "affinity"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3899,
+                            33
+                        ],
+                        "start": [
+                            3899,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "getaffinity",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets the name of the thread specified by `thread`.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "name"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            4020,
+                            29
+                        ],
+                        "start": [
+                            4020,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "getname",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets the  thread's priority setting.\n\n Retrieves the scheduling priority of the specified thread. The returned priority\n value is platform dependent.\n\n For Linux, when schedule policy is SCHED_OTHER (default), priority is 0.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "priority"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3965,
+                            33
+                        ],
+                        "start": [
+                            3965,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "getpriority",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Waits for the `thread` to finish executing its entry function.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3982,
+                            26
+                        ],
+                        "start": [
+                            3982,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "join",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Sets the specified thread's affinity setting.\n\n `affinity` must be a table where each of the keys are a CPU number and the\n values are booleans that represent whether the `thread` should be eligible to\n run on that CPU. If the length of the `affinity` table is not greater than or\n equal to `uv.cpumask_size()`, any CPU numbers missing from the table will have\n their affinity set to `false`. If setting the affinity of more than\n `uv.cpumask_size()` CPUs is desired, `affinity` must be an array-like table\n with no gaps, since `#affinity` will be used as the `cpumask_size` if it is\n greater than `uv.cpumask_size()`.\n\n If `get_old_affinity` is `true`, the previous affinity settings for the `thread`\n will be returned. Otherwise, `true` is returned after a successful call.\n\n **Note:** Thread affinity setting is not atomic on Windows. Unsupported on macOS.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                }
+                                            ],
+                                            "base": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            "kind": "typegenericreference"
+                                        },
+                                        "view": "table<integer, boolean>"
+                                    },
+                                    "name": "affinity"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "get_old_affinity"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                }
+                                            ],
+                                            "base": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            "kind": "typegenericreference"
+                                        },
+                                        "view": "table<integer, boolean>?"
+                                    },
+                                    "name": "affinity"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3868,
+                            33
+                        ],
+                        "start": [
+                            3868,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "setaffinity",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Sets the specified thread's scheduling priority setting. It requires elevated\n privilege to set specific priorities on some platforms.\n\n The priority can be set to the following constants.\n\n - uv.constants.THREAD_PRIORITY_HIGHEST\n - uv.constants.THREAD_PRIORITY_ABOVE_NORMAL\n - uv.constants.THREAD_PRIORITY_NORMAL\n - uv.constants.THREAD_PRIORITY_BELOW_NORMAL\n - uv.constants.THREAD_PRIORITY_LOWEST\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.luv_thread_t"
+                                        },
+                                        "view": "uv.luv_thread_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "priority"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            3942,
+                            33
+                        ],
+                        "start": [
+                            3942,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "setpriority",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "uv.luv_thread_t"
+    },
+    "location": {
+        "file": "lua/uv/_meta.lua",
+        "finish": [
+            3816,
+            37
+        ],
+        "start": [
+            3816,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "uv.luv_thread_t",
+    "type": "doc.class"
+}

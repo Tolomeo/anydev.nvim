@@ -1,0 +1,144 @@
+{
+    "category": "type",
+    "documentation": "General client capabilities.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nClient capabilities specific to the client's markdown parser.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.MarkdownClientCapabilities"
+                        },
+                        "view": "(lsp.MarkdownClientCapabilities)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3926,
+                            50
+                        ],
+                        "start": [
+                            3926,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "markdown",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe position encodings supported by the client. Client and server\nhave to agree on the same position encoding to ensure that offsets\n(e.g. character position in a line) are interpreted the same on both\nsides.\n\nTo keep the protocol backwards compatible the following applies: if\nthe value 'utf-16' is missing from the array of position encodings\nservers can assume that the client supports UTF-16. UTF-16 is\ntherefore a mandatory encoding.\n\nIf omitted it defaults to ['utf-16'].\n\nImplementation considerations: since the conversion from one encoding\ninto another requires the content of the file / line the conversion\nis best done where the file is read which is usually on the server\nside.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.PositionEncodingKind"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.PositionEncodingKind[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3946,
+                            55
+                        ],
+                        "start": [
+                            3946,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "positionEncodings",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nClient capabilities specific to regular expressions.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.RegularExpressionsClientCapabilities"
+                        },
+                        "view": "(lsp.RegularExpressionsClientCapabilities)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3921,
+                            70
+                        ],
+                        "start": [
+                            3921,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "regularExpressions",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nClient capability that signals how the client\nhandles stale requests (e.g. a request\nfor which the client will not process the response\nanymore since the information is outdated).\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.StaleRequestSupportOptions"
+                        },
+                        "view": "(lsp.StaleRequestSupportOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3916,
+                            61
+                        ],
+                        "start": [
+                            3916,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "staleRequestSupport",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.GeneralClientCapabilities"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            3908,
+            39
+        ],
+        "start": [
+            3908,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.GeneralClientCapabilities",
+    "type": "doc.class"
+}

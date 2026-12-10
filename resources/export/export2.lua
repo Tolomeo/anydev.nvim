@@ -214,6 +214,9 @@ local function isMeta(source)
 end
 
 local function isFunctionScoped(source)
+	if debug then
+		print(export.inspect(source))
+	end
 	local parent = guide.getParentFunction(source)
 	return parent ~= nil and parent.type == "function"
 end
@@ -790,14 +793,10 @@ export.fieldsObject = function(source)
 	local vmFields = vm.getFields(source) or {}
 
 	for i = #vmFields, 1, -1 do
-		if isBuiltin(vmFields[i]) then
-			table.remove(vmFields, i)
-		end
-
 		--NOTE: excluding definitions coming from function bodies
 		--excludes potentially valuable information, for example vim.snippet._session is skipped
 		--TODO: evaluate a better approach
-		if isFunctionScoped(vmFields[i]) then
+		if isBuiltin(vmFields[i]) or isFunctionScoped(vmFields[i]) then
 			table.remove(vmFields, i)
 		end
 	end
@@ -975,15 +974,43 @@ end
 export.makeDocObject["type"] = function(source, init)
 	local definitions = vm.getDefs(source)
 
-	assert(
-		#definitions == 1,
-		string.format("Global '%s' with an unexpected number of definitions received", source.name)
-	)
+	if #definitions == 0 then
+		print(string.format("MakeDocObject['type'] warning: received source with no definitions."))
+		print(
+			string.format(
+				"%s:%d:%d",
+				init.location.file,
+				init.location.start and init.location.start[1] or -1,
+				init.location.start and init.location.start[2] or -1
+			)
+		)
+		print("The symbol will be skipped.")
+		return nil
+	elseif #definitions > 1 then
+		print(string.format("MakeDocObject['type'] warning: received source with %s definitions.", #definitions))
+		for index, definition in ipairs(definitions) do
+			local duplicate = export.makeDocObject["INIT"](definition)
+			print(
+				index,
+				string.format(
+					"%s:%d:%d",
+					duplicate.location.file,
+					duplicate.location.start and duplicate.location.start[1] or -1,
+					duplicate.location.start and duplicate.location.start[2] or -1
+				)
+			)
+		end
+		print("That is currently unsupported and the first will be taken only.")
+	end
 
 	local definition = definitions[1]
 
 	if definition.type == "doc.class" then
-		return util.tableMerge({ category = init.category }, export.documentObject(definition))
+		-- print("doc.class", definition.class[1])
+		local doc = export.documentObject(definition)
+		if doc then
+			return util.tableMerge({ category = init.category }, doc)
+		end
 	end
 
 	return nil
@@ -993,6 +1020,10 @@ end
 export.makeDocObject["doc.class"] = function(source, init)
 	local doc = init
 	local class = source.class
+
+	if isBuiltin(source) then
+		return nil
+	end
 
 	doc.name = class[1]
 	doc.meta = export.metaObject(source)
@@ -1181,12 +1212,12 @@ function export.gatherGlobals()
 	local typeGlobals = vm.getGlobals("type")
 
 	-- table.insert(globals, vm.getGlobals("type")[1])
-	for i = 1, 3, 1 do
+	--[[ for i = 1, 3, 1 do
 		table.insert(globals, typeGlobals[i])
-	end
-	--[[ for _, typeGlobal in ipairs(vm.getGlobals('type')) do
-		table.insert(globals, typeGlobal)
 	end ]]
+	for _, typeGlobal in ipairs(typeGlobals) do
+		table.insert(globals, typeGlobal)
+	end
 
 	return globals
 end

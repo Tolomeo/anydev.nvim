@@ -1,0 +1,440 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.SystemState"
+                        },
+                        "view": "vim.SystemState"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            80,
+                            41
+                        ],
+                        "start": [
+                            80,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "private"
+                    ],
+                    "name": "_state",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemObj"
+                                        },
+                                        "view": "vim.SystemObj"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemSig"
+                                        },
+                                        "view": "(vim.SystemSig)?"
+                                    },
+                                    "name": "signal"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            110,
+                            27
+                        ],
+                        "start": [
+                            110,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "package"
+                    ],
+                    "name": "_timeout",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "Command name and args",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            78,
+                            23
+                        ],
+                        "start": [
+                            78,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cmd",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Checks if the process handle is closing or already closed.\n\n This method returns `true` if the underlying process handle is either\n `nil` or is in the process of closing. It is useful for determining\n whether it is safe to perform operations on the process handle.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemObj"
+                                        },
+                                        "view": "vim.SystemObj"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            204,
+                            29
+                        ],
+                        "start": [
+                            204,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_closing",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Sends a signal to the process.\n\n The signal can be specified as an integer or as a string.\n\n Example:\n ```lua\n local obj = vim.system({'sleep', '10'})\n obj:kill('sigterm') -- sends SIGTERM to the process\n ```\n\n@*param* `signal` — Signal to send to the process. See |luv-constants|.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemObj"
+                                        },
+                                        "view": "vim.SystemObj"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "Signal to send to the process. See |luv-constants|.",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                }
+                                            ]
+                                        },
+                                        "view": "string|integer"
+                                    },
+                                    "name": "signal"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            104,
+                            23
+                        ],
+                        "start": [
+                            104,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "kill",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "Process ID",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            79,
+                            22
+                        ],
+                        "start": [
+                            79,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "pid",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Waits for the process to complete or until the specified timeout elapses.\n\n This method blocks execution until the associated process has exited or\n the optional `timeout` (in milliseconds) has been reached. If the process\n does not exit before the timeout, it is forcefully terminated with SIGKILL\n (signal 9), and the exit code is set to 124.\n\n If no `timeout` is provided, the method will wait indefinitely (or use the\n timeout specified in the options when the process was started).\n\n Example:\n ```lua\n local obj = vim.system({'echo', 'hello'}, { text = true })\n local result = obj:wait(1000) -- waits up to 1000ms\n print(result.code, result.signal, result.stdout, result.stderr)\n ```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemObj"
+                                        },
+                                        "view": "vim.SystemObj"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "timeout"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemCompleted"
+                                        },
+                                        "view": "vim.SystemCompleted"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            134,
+                            23
+                        ],
+                        "start": [
+                            134,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "wait",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Writes data to the stdin of the process or closes stdin.\n\n If `data` is a list of strings, each string is written followed by a\n newline.\n\n If `data` is a string, it is written as-is.\n\n If `data` is `nil`, the write side of the stream is shut down and the pipe\n is closed.\n\n Example:\n ```lua\n local obj = vim.system({'cat'}, { stdin = true })\n obj:write({'hello', 'world'}) -- writes 'hello\\nworld\\n' to stdin\n obj:write(nil) -- closes stdin\n ```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.SystemObj"
+                                        },
+                                        "view": "vim.SystemObj"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                {
+                                                    "items": {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    },
+                                                    "kind": "array"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "nil"
+                                                }
+                                            ]
+                                        },
+                                        "view": "string|string[]|nil"
+                                    },
+                                    "name": "data"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            170,
+                            24
+                        ],
+                        "start": [
+                            170,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "write",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.SystemObj"
+    },
+    "location": {
+        "file": "lua/vim/_core/system.lua",
+        "finish": [
+            77,
+            24
+        ],
+        "start": [
+            77,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.SystemObj",
+    "type": "doc.class"
+}

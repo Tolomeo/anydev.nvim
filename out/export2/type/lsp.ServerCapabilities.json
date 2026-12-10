@@ -1,0 +1,1328 @@
+{
+    "category": "type",
+    "documentation": "Defines the capabilities provided by a language\nserver.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe server provides call hierarchy support.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.CallHierarchyOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.CallHierarchyRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.CallHierarchyOptions|lsp.CallHierarchyRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2600,
+                            102
+                        ],
+                        "start": [
+                            2600,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "callHierarchyProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides code actions. CodeActionOptions may only be\nspecified if the client states that it supports\n`codeActionLiteralSupport` in its initial `initialize` request.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.CodeActionOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.CodeActionOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2560,
+                            59
+                        ],
+                        "start": [
+                            2560,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "codeActionProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides code lens.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeLensOptions"
+                        },
+                        "view": "(lsp.CodeLensOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2563,
+                            47
+                        ],
+                        "start": [
+                            2563,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "codeLensProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides color provider support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentColorOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentColorRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DocumentColorOptions|lsp.DocumentColorRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2569,
+                            94
+                        ],
+                        "start": [
+                            2569,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "colorProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides completion support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CompletionOptions"
+                        },
+                        "view": "(lsp.CompletionOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2528,
+                            51
+                        ],
+                        "start": [
+                            2528,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "completionProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides Goto Declaration support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DeclarationOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DeclarationRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DeclarationOptions|lsp.DeclarationRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2537,
+                            96
+                        ],
+                        "start": [
+                            2537,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "declarationProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides goto definition support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DefinitionOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DefinitionOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2540,
+                            59
+                        ],
+                        "start": [
+                            2540,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "definitionProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server has support for pull model diagnostics.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DiagnosticOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DiagnosticRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.DiagnosticOptions|lsp.DiagnosticRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2635,
+                            85
+                        ],
+                        "start": [
+                            2635,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "diagnosticProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document formatting.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentFormattingOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DocumentFormattingOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2575,
+                            75
+                        ],
+                        "start": [
+                            2575,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentFormattingProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document highlight support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentHighlightOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DocumentHighlightOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2552,
+                            73
+                        ],
+                        "start": [
+                            2552,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentHighlightProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document link support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.DocumentLinkOptions"
+                        },
+                        "view": "(lsp.DocumentLinkOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2566,
+                            55
+                        ],
+                        "start": [
+                            2566,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentLinkProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document formatting on typing.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.DocumentOnTypeFormattingOptions"
+                        },
+                        "view": "(lsp.DocumentOnTypeFormattingOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2581,
+                            79
+                        ],
+                        "start": [
+                            2581,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentOnTypeFormattingProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document range formatting.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentRangeFormattingOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DocumentRangeFormattingOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2578,
+                            85
+                        ],
+                        "start": [
+                            2578,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentRangeFormattingProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides document symbol support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentSymbolOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.DocumentSymbolOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2555,
+                            67
+                        ],
+                        "start": [
+                            2555,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentSymbolProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides execute command support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.ExecuteCommandOptions"
+                        },
+                        "view": "(lsp.ExecuteCommandOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2595,
+                            59
+                        ],
+                        "start": [
+                            2595,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "executeCommandProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nExperimental server capabilities.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2647,
+                            34
+                        ],
+                        "start": [
+                            2647,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "experimental",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides folding provider support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.FoldingRangeOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.FoldingRangeRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.FoldingRangeOptions|lsp.FoldingRangeRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2589,
+                            99
+                        ],
+                        "start": [
+                            2589,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "foldingRangeProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides hover support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.HoverOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.HoverOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2531,
+                            49
+                        ],
+                        "start": [
+                            2531,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "hoverProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides Goto Implementation support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.ImplementationOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.ImplementationRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.ImplementationOptions|lsp.ImplementationRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2546,
+                            105
+                        ],
+                        "start": [
+                            2546,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "implementationProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides inlay hints.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InlayHintOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InlayHintRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.InlayHintOptions|lsp.InlayHintRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2630,
+                            90
+                        ],
+                        "start": [
+                            2630,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "inlayHintProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nInline completion options used during static registration.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InlineCompletionOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.InlineCompletionOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2641,
+                            71
+                        ],
+                        "start": [
+                            2641,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "inlineCompletionProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides inline values.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InlineValueOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InlineValueRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.InlineValueOptions|lsp.InlineValueRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2625,
+                            96
+                        ],
+                        "start": [
+                            2625,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "inlineValueProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides linked editing range support.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.LinkedEditingRangeOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.LinkedEditingRangeRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.LinkedEditingRangeOptions|lsp.LinkedEditingRangeRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2605,
+                            117
+                        ],
+                        "start": [
+                            2605,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "linkedEditingRangeProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides moniker support.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MonikerOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MonikerRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.MonikerOptions|lsp.MonikerRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2615,
+                            84
+                        ],
+                        "start": [
+                            2615,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "monikerProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nDefines how notebook documents are synced.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.NotebookDocumentSyncOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.NotebookDocumentSyncRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.NotebookDocumentSyncOptions|lsp.NotebookDocumentSyncRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2525,
+                            107
+                        ],
+                        "start": [
+                            2525,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "notebookDocumentSync",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe position encoding the server picked from the encodings offered\nby the client via the client capability `general.positionEncodings`.\n\nIf the client didn't provide any position encodings the only valid\nvalue that a server can return is 'utf-16'.\n\nIf omitted it defaults to 'utf-16'.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.PositionEncodingKind"
+                        },
+                        "view": "(lsp.PositionEncodingKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2515,
+                            52
+                        ],
+                        "start": [
+                            2515,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "positionEncoding",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides find references support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.ReferenceOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.ReferenceOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2549,
+                            58
+                        ],
+                        "start": [
+                            2549,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "referencesProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides rename support. RenameOptions may only be\nspecified if the client states that it supports\n`prepareSupport` in its initial `initialize` request.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.RenameOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.RenameOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2586,
+                            51
+                        ],
+                        "start": [
+                            2586,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "renameProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides selection range support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.SelectionRangeOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.SelectionRangeRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.SelectionRangeOptions|lsp.SelectionRangeRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2592,
+                            105
+                        ],
+                        "start": [
+                            2592,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "selectionRangeProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides semantic tokens support.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.SemanticTokensOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.SemanticTokensRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.SemanticTokensOptions|lsp.SemanticTokensRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2610,
+                            97
+                        ],
+                        "start": [
+                            2610,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "semanticTokensProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides signature help support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.SignatureHelpOptions"
+                        },
+                        "view": "(lsp.SignatureHelpOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2534,
+                            57
+                        ],
+                        "start": [
+                            2534,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "signatureHelpProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nDefines how text documents are synced. Is either a detailed structure\ndefining each notification or for backwards compatibility the\nTextDocumentSyncKind number.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TextDocumentSyncKind"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TextDocumentSyncOptions"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.TextDocumentSyncKind|lsp.TextDocumentSyncOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2520,
+                            80
+                        ],
+                        "start": [
+                            2520,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "textDocumentSync",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides Goto Type Definition support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TypeDefinitionOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TypeDefinitionRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.TypeDefinitionOptions|lsp.TypeDefinitionRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2543,
+                            105
+                        ],
+                        "start": [
+                            2543,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "typeDefinitionProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides type hierarchy support.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TypeHierarchyOptions"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TypeHierarchyRegistrationOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.TypeHierarchyOptions|lsp.TypeHierarchyRegistrationOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2620,
+                            102
+                        ],
+                        "start": [
+                            2620,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "typeHierarchyProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nWorkspace specific server capabilities.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.WorkspaceOptions"
+                        },
+                        "view": "(lsp.WorkspaceOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2644,
+                            41
+                        ],
+                        "start": [
+                            2644,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "workspace",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides workspace symbol support.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.WorkspaceSymbolOptions"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|lsp.WorkspaceSymbolOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2572,
+                            69
+                        ],
+                        "start": [
+                            2572,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "workspaceSymbolProvider",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.ServerCapabilities"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2504,
+            32
+        ],
+        "start": [
+            2504,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.ServerCapabilities",
+    "type": "doc.class"
+}

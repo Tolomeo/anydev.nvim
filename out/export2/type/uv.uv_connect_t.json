@@ -1,0 +1,181 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " Cancel a pending request. Fails if the request is executing or has finished\n executing. Only cancellation of `uv_fs_t`, `uv_getaddrinfo_t`,\n `uv_getnameinfo_t` and `uv_work_t` requests is currently supported.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_req_t"
+                                        },
+                                        "view": "uv.uv_req_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            493,
+                            24
+                        ],
+                        "start": [
+                            493,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "cancel",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns the name of the struct for a given request (e.g. `\"fs\"` for `uv_fs_t`)\n and the libuv enum integer for the request's type (`uv_req_type`).",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_req_t"
+                                        },
+                                        "view": "uv.uv_req_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "type"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "enum"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            506,
+                            26
+                        ],
+                        "start": [
+                            506,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "get_type",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "uv.uv_connect_t"
+    },
+    "location": {
+        "file": "lua/uv/_meta.lua",
+        "finish": [
+            4606,
+            40
+        ],
+        "start": [
+            4606,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "uv.uv_connect_t",
+    "type": "doc.class"
+}

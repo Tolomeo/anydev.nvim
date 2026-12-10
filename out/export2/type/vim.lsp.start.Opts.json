@@ -1,0 +1,232 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    {
+                                        "items": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "kind": "array"
+                                    }
+                                ]
+                            },
+                            "kind": "array"
+                        },
+                        "view": "(string|string[])[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp.lua",
+                        "finish": [
+                            696,
+                            53
+                        ],
+                        "start": [
+                            696,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "package"
+                    ],
+                    "name": "_root_markers",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Whether to attach the client to a buffer (default true).\n If set to `false`, `reuse_client` and `bufnr` will be ignored.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp.lua",
+                        "finish": [
+                            691,
+                            26
+                        ],
+                        "start": [
+                            691,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "attach",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Buffer handle to attach to if starting or re-using a client (0 for current).",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp.lua",
+                        "finish": [
+                            687,
+                            25
+                        ],
+                        "start": [
+                            687,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "bufnr",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @inlinedoc\n\n Predicate used to decide if a client should be re-used. Used on all\n running clients. The default implementation re-uses a client if it has the\n same name and if the given workspace folders (or root_dir) are all included\n in the client's workspace folders.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.Client"
+                                        },
+                                        "view": "vim.lsp.Client"
+                                    },
+                                    "name": "client"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.ClientConfig"
+                                        },
+                                        "view": "vim.lsp.ClientConfig"
+                                    },
+                                    "name": "config"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "bufnr"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "(fun(client: vim.lsp.Client, config: vim.lsp.ClientConfig, bufnr: integer):boolean)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp.lua",
+                        "finish": [
+                            684,
+                            107
+                        ],
+                        "start": [
+                            684,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "reuse_client",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Suppress error reporting if the LSP server fails to start (default false).",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp.lua",
+                        "finish": [
+                            694,
+                            26
+                        ],
+                        "start": [
+                            694,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "silent",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.start.Opts"
+    },
+    "location": {
+        "file": "lua/vim/lsp.lua",
+        "finish": [
+            677,
+            29
+        ],
+        "start": [
+            677,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.start.Opts",
+    "type": "doc.class"
+}

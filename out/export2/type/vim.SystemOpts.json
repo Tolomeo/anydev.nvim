@@ -1,0 +1,387 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n `env` defines the job environment exactly, instead of merging current environment. Note: if\n `env` is `nil`, the current environment is used but without `NVIM` set.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            14,
+                            29
+                        ],
+                        "start": [
+                            14,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "clear_env",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @inlinedoc\n\n Set the current working directory for the sub-process.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            6,
+                            22
+                        ],
+                        "start": [
+                            6,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cwd",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Spawn the child process in a detached state - this will make it a process group leader, and will\n effectively enable the child to keep running after the parent exits. Note that the child process\n will still keep the parent's event loop alive unless the parent process calls [uv.unref()] on\n the child's process handle.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            39,
+                            26
+                        ],
+                        "start": [
+                            39,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "detach",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set environment variables for the new process. Inherits the current environment with `NVIM` set\n to |v:servername|.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "union",
+                                    "types": [
+                                        {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        {
+                                            "kind": "builtin",
+                                            "value": "number"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<string, string|number>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            10,
+                            43
+                        ],
+                        "start": [
+                            10,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "env",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Handle output from stderr.\n (Default: `true`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "view": "string?"
+                                            },
+                                            "name": "err"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "view": "string?"
+                                            },
+                                            "name": "data"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(err?: string, data?: string))?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            26,
+                            58
+                        ],
+                        "start": [
+                            26,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "stderr",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n If `true`, then a pipe to stdin is opened and can be written to via the `write()` method to\n SystemObj. If `string` or `string[]` then will be written to stdin and closed.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "items": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "kind": "array"
+                                },
+                                {
+                                    "kind": "booleanliteral",
+                                    "value": "true"
+                                }
+                            ]
+                        },
+                        "view": "(string|string[]|true)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            18,
+                            38
+                        ],
+                        "start": [
+                            18,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "stdin",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Handle output from stdout.\n (Default: `true`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "view": "string?"
+                                            },
+                                            "name": "err"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "view": "string?"
+                                            },
+                                            "name": "data"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": []
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(err?: string, data?: string))?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            22,
+                            58
+                        ],
+                        "start": [
+                            22,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "stdout",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Handle stdout and stderr as text. Normalizes line endings by replacing `\\r\\n` with `\\n`.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            29,
+                            24
+                        ],
+                        "start": [
+                            29,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "text",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Run the command with a time limit in ms. Upon timeout the process is sent the TERM signal (15)\n and the exit code is set to 124.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/system.lua",
+                        "finish": [
+                            33,
+                            27
+                        ],
+                        "start": [
+                            33,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "timeout",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.SystemOpts"
+    },
+    "location": {
+        "file": "lua/vim/_core/system.lua",
+        "finish": [
+            2,
+            25
+        ],
+        "start": [
+            2,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.SystemOpts",
+    "type": "doc.class"
+}

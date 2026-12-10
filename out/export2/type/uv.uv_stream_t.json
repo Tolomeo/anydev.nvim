@@ -1,0 +1,2007 @@
+{
+    "category": "type",
+    "documentation": " # `uv_stream_t` - Stream handle\n\n > [`uv_handle_t`][] functions also apply.\n\n Stream handles provide an abstraction of a duplex communication channel.\n [`uv_stream_t`][] is an abstract type, libuv provides 3 stream implementations\n in the form of [`uv_tcp_t`][], [`uv_pipe_t`][] and [`uv_tty_t`][].",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " This call is used in conjunction with `uv.listen()` to accept incoming\n connections. Call this function after receiving a callback to accept the\n connection.\n\n When the connection callback is called it is guaranteed that this function\n will complete successfully the first time. If you attempt to use it more than\n once, it may fail. It is suggested to only call this function once per\n connection call.\n Example\n ```lua\n server:listen(128, function (err)\n   local client = uv.new_tcp()\n   server:accept(client)\n end)\n ```\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "client_stream"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1607,
+                            27
+                        ],
+                        "start": [
+                            1607,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "accept",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Request handle to be closed. `callback` will be called asynchronously after this\n call. This MUST be called on each handle before memory is released.\n\n Handles that wrap file descriptors are closed immediately but `callback` will\n still be deferred to the next iteration of the event loop. It gives you a chance\n to free up any resources associated with the handle.\n\n In-progress requests, like `uv_connect_t` or `uv_write_t`, are cancelled and\n have their callbacks called asynchronously with `ECANCELED`.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun()?"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            599,
+                            26
+                        ],
+                        "start": [
+                            599,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "close",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets the platform dependent file descriptor equivalent.\n\n The following handles are supported: TCP, pipes, TTY, UDP and poll. Passing any\n other handle type will fail with `EINVAL`.\n\n If a handle doesn't have an attached file descriptor yet or the handle itself\n has been closed, this function will return `EBADF`.\n **Warning**:\n Be very careful when using this function. libuv assumes it's in\n control of the file descriptor so any change to it may lead to malfunction.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "fileno"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            727,
+                            27
+                        ],
+                        "start": [
+                            727,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "fileno",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns the name of the struct for a given handle (e.g. `\"pipe\"` for `uv_pipe_t`)\n and the libuv enum integer for the handle's type (`uv_handle_type`).",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "type"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "enum"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            740,
+                            29
+                        ],
+                        "start": [
+                            740,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "get_type",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns the stream's write queue size.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1829,
+                            41
+                        ],
+                        "start": [
+                            1829,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "get_write_queue_size",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns `true` if the handle referenced, `false` if not.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "has_ref"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            630,
+                            28
+                        ],
+                        "start": [
+                            630,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "has_ref",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns `true` if the handle is active, `false` if it's inactive. What \"active”\n means depends on the type of handle:\n\n   - A [`uv_async_t`][] handle is always active and cannot be deactivated, except\n   by closing it with `uv.close()`.\n\n   - A [`uv_pipe_t`][], [`uv_tcp_t`][], [`uv_udp_t`][], etc. handle - basically\n   any handle that deals with I/O - is active when it is doing something that\n   involves I/O, like reading, writing, connecting, accepting new connections,\n   etc.\n\n   - A [`uv_check_t`][], [`uv_idle_t`][], [`uv_timer_t`][], etc. handle is active\n   when it has been started with a call to `uv.check_start()`, `uv.idle_start()`,\n   `uv.timer_start()` etc. until it has been stopped with a call to its\n   respective stop function.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "active"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            555,
+                            30
+                        ],
+                        "start": [
+                            555,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_active",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns `true` if the handle is closing or closed, `false` otherwise.\n **Note**:\n This function should only be used between the initialization of the\n handle and the arrival of the close callback.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "closing"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            574,
+                            31
+                        ],
+                        "start": [
+                            574,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_closing",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns `true` if the stream is readable, `false` otherwise.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1774,
+                            32
+                        ],
+                        "start": [
+                            1774,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_readable",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns `true` if the stream is writable, `false` otherwise.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1783,
+                            32
+                        ],
+                        "start": [
+                            1783,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_writable",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Start listening for incoming connections. `backlog` indicates the number of\n connections the kernel might queue, same as `listen(2)`. When a new incoming\n connection is received the callback is called.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "backlog"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "err"
+                                                }
+                                            ],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun(err?: string)"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1564,
+                            27
+                        ],
+                        "start": [
+                            1564,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "listen",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Read data from an incoming stream. The callback will be made several times until\n there is no more data to read or `uv.read_stop()` is called. When we've reached\n EOF, `data` will be `nil`.\n Example\n ```lua\n stream:read_start(function (err, chunk)\n   if err then\n     -- handle read error\n   elseif chunk then\n     -- handle data\n   else\n     -- handle disconnect\n   end\n end)\n ```\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "err"
+                                                },
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "data"
+                                                }
+                                            ],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun(err?: string, data?: string)"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1650,
+                            31
+                        ],
+                        "start": [
+                            1650,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "read_start",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Stop reading data from the stream. The read callback will no longer be called.\n\n This function is idempotent and may be safely called on a stopped stream.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1667,
+                            30
+                        ],
+                        "start": [
+                            1667,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "read_stop",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets or sets the size of the receive buffer that the operating system uses for\n the socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "size"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            696,
+                            37
+                        ],
+                        "start": [
+                            696,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "recv_buffer_size",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Reference the given handle. References are idempotent, that is, if a handle is\n already referenced calling this function again will have no effect.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            608,
+                            24
+                        ],
+                        "start": [
+                            608,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "ref",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Gets or sets the size of the send buffer that the operating system uses for the\n socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "size"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            663,
+                            37
+                        ],
+                        "start": [
+                            663,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "send_buffer_size",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Enable or disable blocking mode for a stream.\n\n When blocking mode is enabled all writes complete synchronously. The interface\n remains unchanged otherwise, e.g. completion or failure of the operation will\n still be reported through a callback which is made asynchronously.\n **Warning**:\n Relying too much on this API is not recommended. It is likely to\n change significantly in the future. Currently this only works on Windows and\n only for `uv_pipe_t` handles. Also libuv currently makes no ordering guarantee\n when the blocking mode is changed after write requests have already been\n submitted. Therefore it is recommended to set the blocking mode immediately\n after opening or creating the stream.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": "blocking"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "numericliteral",
+                                            "value": "0"
+                                        },
+                                        "view": "0?"
+                                    },
+                                    "name": "success"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1820,
+                            33
+                        ],
+                        "start": [
+                            1820,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "set_blocking",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Shutdown the outgoing (write) side of a duplex stream. It waits for pending\n write requests to complete. The callback is called after shutdown is complete.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "err"
+                                                }
+                                            ],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun(err?: string)?"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_shutdown_t"
+                                        },
+                                        "view": "(uv.uv_shutdown_t)?"
+                                    },
+                                    "name": "shutdown"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1543,
+                            29
+                        ],
+                        "start": [
+                            1543,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "shutdown",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Same as `uv.write()`, but won't queue a write request if it can't be completed\n immediately.\n\n Will return number of bytes written (can be less than the supplied buffer size).\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.buffer"
+                                        },
+                                        "view": "uv.buffer"
+                                    },
+                                    "name": "data"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "bytes_written"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1744,
+                            30
+                        ],
+                        "start": [
+                            1744,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "try_write",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Like `uv.write2()`, but with the properties of `uv.try_write()`. Not supported on Windows, where it returns `UV_EAGAIN`.\n\n Will return number of bytes written (can be less than the supplied buffer size).\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.buffer"
+                                        },
+                                        "view": "uv.buffer"
+                                    },
+                                    "name": "data"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "send_handle"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "bytes_written"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1765,
+                            31
+                        ],
+                        "start": [
+                            1765,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "try_write2",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Un-reference the given handle. References are idempotent, that is, if a handle\n is not referenced calling this function again will have no effect.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_handle_t"
+                                        },
+                                        "view": "uv.uv_handle_t"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            617,
+                            26
+                        ],
+                        "start": [
+                            617,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "unref",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Write data to stream.\n\n `data` can either be a Lua string or a table of strings. If a table is passed\n in, the C backend will use writev to send all strings in a single system call.\n\n The optional `callback` is for knowing when the write is complete.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.buffer"
+                                        },
+                                        "view": "uv.buffer"
+                                    },
+                                    "name": "data"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "err"
+                                                }
+                                            ],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun(err?: string)?"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_write_t"
+                                        },
+                                        "view": "(uv.uv_write_t)?"
+                                    },
+                                    "name": "write"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1694,
+                            26
+                        ],
+                        "start": [
+                            1694,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "write",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Extended write function for sending handles over a pipe. The pipe must be\n initialized with `ipc` option `true`.\n **Note**:\n `send_handle` must be a TCP socket or pipe, which is a server or a\n connection (listening or connected state). Bound sockets or pipes will be\n assumed to be servers.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.buffer"
+                                        },
+                                        "view": "uv.buffer"
+                                    },
+                                    "name": "data"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        },
+                                        "view": "uv.uv_stream_t"
+                                    },
+                                    "name": "send_handle"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "string"
+                                                        },
+                                                        "view": "string?"
+                                                    },
+                                                    "name": "err"
+                                                }
+                                            ],
+                                            "generics": [],
+                                            "kind": "function",
+                                            "returns": []
+                                        },
+                                        "view": "fun(err?: string)?"
+                                    },
+                                    "name": "callback"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_write_t"
+                                        },
+                                        "view": "(uv.uv_write_t)?"
+                                    },
+                                    "name": "write"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "uv.error_name"
+                                        },
+                                        "view": "(uv.error_name)?"
+                                    },
+                                    "name": "err_name"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1723,
+                            27
+                        ],
+                        "start": [
+                            1723,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "write2",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "uv.uv_stream_t"
+    },
+    "location": {
+        "file": "lua/uv/_meta.lua",
+        "finish": [
+            1525,
+            42
+        ],
+        "start": [
+            1525,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "uv.uv_stream_t",
+    "type": "doc.class"
+}

@@ -1,0 +1,116 @@
+{
+    "category": "type",
+    "documentation": "Information for Query, see |vim.treesitter.query.parse()|",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nList of (unique) capture names defined in query.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/treesitter/query.lua",
+                        "finish": [
+                            104,
+                            27
+                        ],
+                        "start": [
+                            104,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "captures",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nContains information about predicates and directives.\nKey is pattern id, and value is list of predicates or directives defined in the pattern.\nA predicate or directive is a list of (integer|string); integer represents `capture_id`, and\nstring represents (literal) arguments to predicate/directive. See |treesitter-predicates|\nand |treesitter-directives| for more details.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "items": {
+                                        "items": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                }
+                                            ]
+                                        },
+                                        "kind": "array"
+                                    },
+                                    "kind": "array"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, (string|integer)[][]>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/treesitter/query.lua",
+                        "finish": [
+                            111,
+                            55
+                        ],
+                        "start": [
+                            111,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "patterns",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.treesitter.QueryInfo"
+    },
+    "location": {
+        "file": "lua/vim/treesitter/query.lua",
+        "finish": [
+            101,
+            34
+        ],
+        "start": [
+            101,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.treesitter.QueryInfo",
+    "type": "doc.class"
+}

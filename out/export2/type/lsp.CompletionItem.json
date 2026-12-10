@@ -1,0 +1,588 @@
+{
+    "category": "type",
+    "documentation": "A completion item represents a text snippet that is\nproposed to complete text that is being typed.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nAn optional array of additional {@link TextEdit text edits} that are applied when\nselecting this completion. Edits must not overlap (including the same insert position)\nwith the main {@link CompletionItem.textEdit edit} nor with themselves.\n\nAdditional text edits should be used to change text unrelated to the current cursor position\n(for example adding an import statement at the top of the file if the completion item will\ninsert an unqualified type).",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.TextEdit"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.TextEdit[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1119,
+                            45
+                        ],
+                        "start": [
+                            1119,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "additionalTextEdits",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn optional {@link Command command} that is executed *after* inserting this completion. *Note* that\nadditional modifications to the current document should be described with the\n{@link CompletionItem.additionalTextEdits additionalTextEdits}-property.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Command"
+                        },
+                        "view": "(lsp.Command)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1129,
+                            30
+                        ],
+                        "start": [
+                            1129,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "command",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn optional set of characters that when pressed while this completion is active will accept it first and\nthen type that character. *Note* that all commit characters should have `length=1` and that superfluous\ncharacters will be ignored.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1124,
+                            36
+                        ],
+                        "start": [
+                            1124,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "commitCharacters",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA data entry field that is preserved on a completion item between a\n{@link CompletionRequest} and a {@link CompletionResolveRequest}.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1133,
+                            26
+                        ],
+                        "start": [
+                            1133,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nIndicates if this item is deprecated.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1031,
+                            29
+                        ],
+                        "start": [
+                            1031,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "deprecated",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA human-readable string with additional information\nabout this item, like type or symbol information.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1024,
+                            24
+                        ],
+                        "start": [
+                            1024,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "detail",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA human-readable string that represents a doc-comment.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MarkupContent"
+                                }
+                            ]
+                        },
+                        "view": "(string|lsp.MarkupContent)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1027,
+                            49
+                        ],
+                        "start": [
+                            1027,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentation",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA string that should be used when filtering a set of\ncompletion items. When `falsy` the {@link CompletionItem.label label}\nis used.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1048,
+                            28
+                        ],
+                        "start": [
+                            1048,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "filterText",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA string that should be inserted into a document when selecting\nthis completion. When `falsy` the {@link CompletionItem.label label}\nis used.\n\nThe `insertText` is subject to interpretation by the client side.\nSome tools might not take the string literally. For example\nVS Code when code complete is requested in this example\n`con<cursor position>` and a completion item with an `insertText` of\n`console` is provided it will only insert `sole`. Therefore it is\nrecommended to use `textEdit` instead since it avoids additional client\nside interpretation.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1061,
+                            28
+                        ],
+                        "start": [
+                            1061,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "insertText",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe format of the insert text. The format applies to both the\n`insertText` property and the `newText` property of a provided\n`textEdit`. If omitted defaults to `InsertTextFormat.PlainText`.\n\nPlease note that the insertTextFormat doesn't apply to\n`additionalTextEdits`.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.InsertTextFormat"
+                        },
+                        "view": "(lsp.InsertTextFormat)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1069,
+                            48
+                        ],
+                        "start": [
+                            1069,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "insertTextFormat",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nHow whitespace and indentation is handled during completion\nitem insertion. If not provided the clients default value depends on\nthe `textDocument.completion.insertTextMode` client capability.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.InsertTextMode"
+                        },
+                        "view": "(lsp.InsertTextMode)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1076,
+                            44
+                        ],
+                        "start": [
+                            1076,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "insertTextMode",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe kind of this completion item. Based of the kind\nan icon is chosen by the editor.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CompletionItemKind"
+                        },
+                        "view": "(lsp.CompletionItemKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1015,
+                            38
+                        ],
+                        "start": [
+                            1015,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe label of this completion item.\n\nThe label property is also by default the text that\nis inserted when selecting this completion.\n\nIf label details are provided the label itself should\nbe an unqualified name of the completion item.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1006,
+                            22
+                        ],
+                        "start": [
+                            1006,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "label",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAdditional details for the label\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CompletionItemLabelDetails"
+                        },
+                        "view": "(lsp.CompletionItemLabelDetails)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1011,
+                            54
+                        ],
+                        "start": [
+                            1011,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "labelDetails",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nSelect this item when showing.\n\n*Note* that only one completion item can be selected and that the\ntool / client decides which item that is. The rule is that the *first*\nitem of those that match best is selected.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1038,
+                            28
+                        ],
+                        "start": [
+                            1038,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "preselect",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA string that should be used when comparing this item\nwith other items. When `falsy` the {@link CompletionItem.label label}\nis used.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1043,
+                            26
+                        ],
+                        "start": [
+                            1043,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "sortText",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nTags for this completion item.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.CompletionItemTag"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.CompletionItemTag[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1020,
+                            39
+                        ],
+                        "start": [
+                            1020,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "tags",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn {@link TextEdit edit} which is applied to a document when selecting\nthis completion. When an edit is provided the value of\n{@link CompletionItem.insertText insertText} is ignored.\n\nMost editors support two different operations when accepting a completion\nitem. One is to insert a completion text and the other is to replace an\nexisting text with a completion text. Since this can usually not be\npredetermined by a server it can report both ranges. Clients need to\nsignal support for `InsertReplaceEdits` via the\n`textDocument.completion.insertReplaceSupport` client capability\nproperty.\n\n*Note 1:* The text edit's range as well as both ranges from an insert\nreplace edit must be a [single line] and they must contain the position\nat which completion has been requested.\n*Note 2:* If an `InsertReplaceEdit` is returned the edit's insert range\nmust be a prefix of the edit's replace range, that means it must be\ncontained and starting at the same position.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.InsertReplaceEdit"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TextEdit"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.InsertReplaceEdit|lsp.TextEdit)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1098,
+                            54
+                        ],
+                        "start": [
+                            1098,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "textEdit",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe edit text used if the completion item is part of a CompletionList and\nCompletionList defines an item default for the text edit range.\n\nClients will only honor this property if they opt into completion list\nitem defaults using the capability `completionList.itemDefaults`.\n\nIf not provided and a list's default range is provided the label\nproperty is used as a text.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1110,
+                            30
+                        ],
+                        "start": [
+                            1110,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "textEditText",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CompletionItem"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            997,
+            28
+        ],
+        "start": [
+            997,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CompletionItem",
+    "type": "doc.class"
+}

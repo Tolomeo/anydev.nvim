@@ -1,0 +1,98 @@
+{
+    "category": "type",
+    "documentation": " LSP has 3 different sync modes:\n   - None (Servers will read the files themselves when needed)\n   - Full (Client sends the full buffer content on updates)\n   - Incremental (Client sends only the changed parts)\n\n Changes are tracked per buffer.\n A buffer can have multiple clients attached and each client needs to send the changes\n To minimize the amount of changesets to compute, computation is grouped:\n\n   None: One group for all clients\n   Full: One group for all clients\n   Incremental: One group per `position_encoding`\n\n Sending changes can be debounced per buffer. To simplify the implementation the\n smallest debounce interval is used and we don't group clients by different intervals.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "\"utf-16\""
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "\"utf-32\""
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "\"utf-8\""
+                                }
+                            ]
+                        },
+                        "view": "\"utf-16\"|\"utf-32\"|\"utf-8\""
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_changetracking.lua",
+                        "finish": [
+                            27,
+                            54
+                        ],
+                        "start": [
+                            27,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "position_encoding",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "TextDocumentSyncKind, considers config.flags.allow_incremental_sync",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_changetracking.lua",
+                        "finish": [
+                            26,
+                            28
+                        ],
+                        "start": [
+                            26,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "sync_kind",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.CTGroup"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_changetracking.lua",
+        "finish": [
+            25,
+            26
+        ],
+        "start": [
+            25,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.CTGroup",
+    "type": "doc.class"
+}

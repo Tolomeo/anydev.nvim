@@ -1,0 +1,229 @@
+{
+    "category": "type",
+    "documentation": " @nodoc",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " Matches line at `line_idx` (zero-based) in buffer `buf`. Match is restricted to byte index\n range `start` and `end_` if given, otherwise see |regex:match_str()|. Returned byte indices are\n relative to `start` if given.\n\n@*return* — match start (byte index) relative to `start`, or `nil` if no match\n\n@*return* — match end (byte index) relative to `start`, or `nil` if no match",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.regex"
+                                        },
+                                        "view": "vim.regex"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "buf"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "line_idx"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "start"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": "end_"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "match start (byte index) relative to `start`, or `nil` if no match",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": ""
+                                },
+                                {
+                                    "documentation": "match end (byte index) relative to `start`, or `nil` if no match",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_meta/regex.lua",
+                        "finish": [
+                            39,
+                            25
+                        ],
+                        "start": [
+                            39,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "match_line",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Matches string `str` against this regex. To match the string precisely, surround the regex with\n \"^\" and \"$\". Returns the byte indices for the start and end of the match, or `nil` if there is\n no match. Because any integer is \"truthy\", `regex:match_str()` can be directly used as\n a condition in an if-statement.\n\n@*return* — match start (byte index), or `nil` if no match\n\n@*return* — match end (byte index), or `nil` if no match",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.regex"
+                                        },
+                                        "view": "vim.regex"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "str"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "match start (byte index), or `nil` if no match",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": ""
+                                },
+                                {
+                                    "documentation": "match end (byte index), or `nil` if no match",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_meta/regex.lua",
+                        "finish": [
+                            28,
+                            24
+                        ],
+                        "start": [
+                            28,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "match_str",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.regex"
+    },
+    "location": {
+        "file": "lua/vim/_meta/regex.lua",
+        "finish": [
+            18,
+            20
+        ],
+        "start": [
+            18,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.regex",
+    "type": "doc.class"
+}

@@ -1,0 +1,99 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " Whether to use the |location-list| or the |quickfix| list in the default handler.\n ```lua\n vim.lsp.buf.definition({ loclist = true })\n vim.lsp.buf.references(nil, { loclist = false })\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            320,
+                            27
+                        ],
+                        "start": [
+                            320,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "loclist",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n list-handler replacing the default handler.\n Called for any non-empty result.\n This table can be used with |setqflist()| or |setloclist()|. E.g.:\n ```lua\n local function on_list(options)\n   vim.fn.setqflist({}, ' ', options)\n   vim.cmd.cfirst()\n end\n\n vim.lsp.buf.definition({ on_list = on_list })\n vim.lsp.buf.references(nil, { on_list = on_list })\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.LocationOpts.OnList"
+                                        },
+                                        "view": "vim.lsp.LocationOpts.OnList"
+                                    },
+                                    "name": "t"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(t: vim.lsp.LocationOpts.OnList)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            314,
+                            2
+                        ],
+                        "start": [
+                            313,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_list",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.ListOpts"
+    },
+    "location": {
+        "file": "lua/vim/lsp/buf.lua",
+        "finish": [
+            299,
+            27
+        ],
+        "start": [
+            299,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.ListOpts",
+    "type": "doc.class"
+}

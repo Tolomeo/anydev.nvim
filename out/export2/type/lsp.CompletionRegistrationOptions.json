@@ -1,0 +1,212 @@
+{
+    "category": "type",
+    "documentation": "Registration options for a {@link CompletionRequest}.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe list of all possible characters that commit a completion. This field can be used\nif clients don't support individual commit characters per completion item. See\n`ClientCapabilities.textDocument.completion.completionItem.commitCharactersSupport`\n\nIf a server provides both `allCommitCharacters` and commit characters on an individual\ncompletion item the ones on the completion item win.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2898,
+                            39
+                        ],
+                        "start": [
+                            2898,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "allCommitCharacters",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server supports the following `CompletionItem` specific\ncapabilities.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.ServerCompletionItemOptions"
+                        },
+                        "view": "(lsp.ServerCompletionItemOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2908,
+                            57
+                        ],
+                        "start": [
+                            2908,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "completionItem",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA document selector to identify the scope of the registration. If set to null\nthe document selector provided on the client side will be used.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentSelector"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.null"
+                                }
+                            ]
+                        },
+                        "view": "lsp.DocumentSelector|lsp.null"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            110,
+                            56
+                        ],
+                        "start": [
+                            110,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentSelector",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe server provides support to resolve additional\ninformation for a completion item.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2902,
+                            34
+                        ],
+                        "start": [
+                            2902,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "resolveProvider",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nMost tools trigger completion request automatically without explicitly requesting\nit using a keyboard shortcut (e.g. Ctrl+Space). Typically they do so when the user\nstarts to type an identifier. For example if the user types `c` in a JavaScript file\ncode complete will automatically pop up present `console` besides others as a\ncompletion item. Characters that make up identifiers don't need to be listed here.\n\nIf code complete should automatically be trigger on characters not being valid inside\nan identifier (for example `.` in JavaScript) list them in `triggerCharacters`.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2888,
+                            37
+                        ],
+                        "start": [
+                            2888,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "triggerCharacters",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            103,
+                            35
+                        ],
+                        "start": [
+                            103,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "workDoneProgress",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CompletionRegistrationOptions"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            1185,
+            103
+        ],
+        "start": [
+            1185,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CompletionRegistrationOptions",
+    "type": "doc.class"
+}

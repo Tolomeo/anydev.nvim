@@ -1,0 +1,459 @@
+{
+    "category": "type",
+    "documentation": " Optional parameters:",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Diff algorithm to use. Values:\n   - `myers`: the default algorithm\n   - `minimal`: spend extra time to generate the smallest possible diff\n   - `patience`: patience diff algorithm\n   - `histogram`: histogram diff algorithm\n (default: `'myers'`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'histogram'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'minimal'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'myers'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'patience'"
+                                }
+                            ]
+                        },
+                        "view": "('histogram'|'minimal'|'myers'|'patience')?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            35,
+                            62
+                        ],
+                        "start": [
+                            35,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "algorithm",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Context length",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            36,
+                            26
+                        ],
+                        "start": [
+                            36,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ctxlen",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Ignore blank lines",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            42,
+                            38
+                        ],
+                        "start": [
+                            42,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ignore_blank_lines",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Ignore carriage return at end-of-line",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            41,
+                            36
+                        ],
+                        "start": [
+                            41,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ignore_cr_at_eol",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Ignore whitespace",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            38,
+                            37
+                        ],
+                        "start": [
+                            38,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ignore_whitespace",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Ignore whitespace change",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            39,
+                            44
+                        ],
+                        "start": [
+                            39,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ignore_whitespace_change",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Ignore whitespace change at end-of-line.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            40,
+                            51
+                        ],
+                        "start": [
+                            40,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "ignore_whitespace_change_at_eol",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Use the indent heuristic for the internal diff library.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            43,
+                            36
+                        ],
+                        "start": [
+                            43,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "indent_heuristic",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Inter hunk context length",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            37,
+                            35
+                        ],
+                        "start": [
+                            37,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "interhunkctxlen",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Run linematch on the resulting hunks from xdiff. When integer, only hunks\n upto this size in lines are run through linematch.\n Requires `result_type = indices`, ignored otherwise.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|integer)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            27,
+                            37
+                        ],
+                        "start": [
+                            27,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "linematch",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @inlinedoc\n\n Invoked for each hunk in the diff. Return a negative number\n to cancel the callback for any remaining hunks.\n Arguments:\n   - `start_a` (`integer`): Start line of hunk in {a}.\n   - `count_a` (`integer`): Hunk size in {a}.\n   - `start_b` (`integer`): Start line of hunk in {b}.\n   - `count_b` (`integer`): Hunk size in {b}.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "start_a"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "count_a"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "start_b"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "count_b"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer?"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun(start_a: integer, count_a: integer, start_b: integer, count_b: integer):integer??"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            15,
+                            105
+                        ],
+                        "start": [
+                            15,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_hunk",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Form of the returned diff:\n   - `unified`: String in unified format.\n   - `indices`: Array of hunk locations.\n Note: This option is ignored if `on_hunk` is used.\n (default: `'unified'`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'indices'"
+                                },
+                                {
+                                    "kind": "stringliteral",
+                                    "value": "'unified'"
+                                }
+                            ]
+                        },
+                        "view": "('indices'|'unified')?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/text.lua",
+                        "finish": [
+                            22,
+                            43
+                        ],
+                        "start": [
+                            22,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "result_type",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.text.diff.Opts"
+    },
+    "location": {
+        "file": "lua/vim/text.lua",
+        "finish": [
+            5,
+            29
+        ],
+        "start": [
+            5,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.text.diff.Opts",
+    "type": "doc.class"
+}

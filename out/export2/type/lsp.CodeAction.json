@@ -1,0 +1,287 @@
+{
+    "category": "type",
+    "documentation": "A code action represents a change that can be performed in code, e.g. to fix a problem or\nto refactor code.\n\nA CodeAction must set either `edit` and/or a `command`. If both are supplied, the `edit` is applied first, then the `command` is executed.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nA command this code action executes. If a code action\nprovides an edit and a command, first the edit is\nexecuted and then the command.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Command"
+                        },
+                        "view": "(lsp.Command)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1433,
+                            30
+                        ],
+                        "start": [
+                            1433,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "command",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA data entry field that is preserved on a code action between\na `textDocument/codeAction` and a `codeAction/resolve` request.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1439,
+                            26
+                        ],
+                        "start": [
+                            1439,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe diagnostics that this code action resolves.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.Diagnostic"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.Diagnostic[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1399,
+                            39
+                        ],
+                        "start": [
+                            1399,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "diagnostics",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nMarks that the code action cannot currently be applied.\n\nClients should follow the following guidelines regarding disabled code actions:\n\n  - Disabled code actions are not shown in automatic [lightbulbs](https://code.visualstudio.com/docs/editor/editingevolved#_code-action)\n    code action menus.\n\n  - Disabled actions are shown as faded out in the code action menu when the user requests a more specific type\n    of code action, such as refactorings.\n\n  - If the user has a [keybinding](https://code.visualstudio.com/docs/editor/refactoring#_keybindings-for-code-actions)\n    that auto applies a code action and only disabled code actions are returned, the client should show the user an\n    error message with `reason` in the editor.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeActionDisabled"
+                        },
+                        "view": "(lsp.CodeActionDisabled)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1425,
+                            42
+                        ],
+                        "start": [
+                            1425,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "disabled",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe workspace edit this code action performs.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.WorkspaceEdit"
+                        },
+                        "view": "(lsp.WorkspaceEdit)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1428,
+                            33
+                        ],
+                        "start": [
+                            1428,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "edit",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nMarks this as a preferred action. Preferred actions are used by the `auto fix` command and can be targeted\nby keybindings.\n\nA quick fix should be marked preferred if it properly addresses the underlying error.\nA refactoring should be marked preferred if it is the most reasonable choice of actions to take.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1408,
+                            30
+                        ],
+                        "start": [
+                            1408,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "isPreferred",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe kind of the code action.\n\nUsed to filter code actions.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeActionKind"
+                        },
+                        "view": "(lsp.CodeActionKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1396,
+                            34
+                        ],
+                        "start": [
+                            1396,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nTags for this code action.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.CodeActionTag"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.CodeActionTag[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1444,
+                            35
+                        ],
+                        "start": [
+                            1444,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "tags",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA short, human-readable, title for this code action.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1391,
+                            22
+                        ],
+                        "start": [
+                            1391,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "title",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CodeAction"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            1388,
+            24
+        ],
+        "start": [
+            1388,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CodeAction",
+    "type": "doc.class"
+}

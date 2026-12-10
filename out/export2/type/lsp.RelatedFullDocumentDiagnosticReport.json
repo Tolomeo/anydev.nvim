@@ -1,0 +1,166 @@
+{
+    "category": "type",
+    "documentation": "A full diagnostic report with a set of related documents.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe actual items.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.Diagnostic"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.Diagnostic[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2233,
+                            32
+                        ],
+                        "start": [
+                            2233,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "items",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA full document diagnostic report.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "stringliteral",
+                            "value": "\"full\""
+                        },
+                        "view": "\"full\""
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2225,
+                            21
+                        ],
+                        "start": [
+                            2225,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nDiagnostics of related documents. This information is useful\nin programming languages where code in a file A can generate\ndiagnostics in a file B which A depends on. An example of\nsuch a language is C/C++ where marco definitions in a file\na.cpp and result in errors in a header file b.hpp.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentUri"
+                                },
+                                {
+                                    "kind": "union",
+                                    "types": [
+                                        {
+                                            "kind": "typereference",
+                                            "value": "lsp.FullDocumentDiagnosticReport"
+                                        },
+                                        {
+                                            "kind": "typereference",
+                                            "value": "lsp.UnchangedDocumentDiagnosticReport"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<lsp.DocumentUri, lsp.FullDocumentDiagnosticReport|lsp.UnchangedDocumentDiagnosticReport>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2203,
+                            122
+                        ],
+                        "start": [
+                            2203,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "relatedDocuments",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAn optional result id. If provided it will\nbe sent on the next diagnostic request for the\nsame document.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2230,
+                            26
+                        ],
+                        "start": [
+                            2230,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "resultId",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.RelatedFullDocumentDiagnosticReport"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2194,
+            83
+        ],
+        "start": [
+            2194,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.RelatedFullDocumentDiagnosticReport",
+    "type": "doc.class"
+}

@@ -1,0 +1,1245 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.lsp.folding_range.State"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, (vim.lsp.folding_range.State)?>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            17,
+                            61
+                        ],
+                        "start": [
+                            17,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "active",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.lsp.capability.Name"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.lsp.Capability"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<vim.lsp.capability.Name, vim.lsp.Capability>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_capability.lua",
+                        "finish": [
+                            213,
+                            5
+                        ],
+                        "start": [
+                            213,
+                            0
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "all",
+                    "type": "setfield"
+                },
+                {
+                    "documentation": "\n The augroup owned by this instance, which will be cleared upon destruction.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_capability.lua",
+                        "finish": [
+                            36,
+                            25
+                        ],
+                        "start": [
+                            36,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "augroup",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Buffer number it associated with.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_capability.lua",
+                        "finish": [
+                            33,
+                            23
+                        ],
+                        "start": [
+                            33,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "bufnr",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Never use this directly, `evaluate()` the cached foldinfo\n then use on demand via `row_*` fields.\n\n Index In the form of client_id -> ranges",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "items": {
+                                        "kind": "typereference",
+                                        "value": "lsp.FoldingRange"
+                                    },
+                                    "kind": "array"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, lsp.FoldingRange[]?>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            26,
+                            58
+                        ],
+                        "start": [
+                            26,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "client_state",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            256,
+                            22
+                        ],
+                        "start": [
+                            256,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "destroy",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.capability.Name"
+                                        },
+                                        "view": "vim.lsp.capability.Name"
+                                    },
+                                    "name": "name"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": "enable"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.capability.enable.Filter"
+                                        },
+                                        "view": "(vim.lsp.capability.enable.Filter)?"
+                                    },
+                                    "name": "filter"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_capability.lua",
+                        "finish": [
+                            117,
+                            17
+                        ],
+                        "start": [
+                            117,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "enable",
+                    "type": "setfield"
+                },
+                {
+                    "documentation": " Re-evaluate the cached foldinfo in the buffer.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            46,
+                            23
+                        ],
+                        "start": [
+                            46,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "evaluate",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "```lua\n-- A set of predefined range kinds.\nkind:\n    | \"comment\" -- Comment\n    | \"imports\" -- Imports\n    | \"region\" -- Region\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "lsp.FoldingRangeKind"
+                                        },
+                                        "view": "lsp.FoldingRangeKind"
+                                    },
+                                    "name": "kind"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "winid"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            276,
+                            24
+                        ],
+                        "start": [
+                            276,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "foldclose",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "@*param* `ctx` — , config?: table",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "lsp.ResponseError"
+                                        },
+                                        "view": "(lsp.ResponseError)?"
+                                    },
+                                    "name": "err"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "items": {
+                                                "kind": "typereference",
+                                                "value": "lsp.FoldingRange"
+                                            },
+                                            "kind": "array"
+                                        },
+                                        "view": "lsp.FoldingRange[]?"
+                                    },
+                                    "name": "result"
+                                },
+                                {
+                                    "documentation": ", config?: table",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "lsp.HandlerContext"
+                                        },
+                                        "view": "lsp.HandlerContext"
+                                    },
+                                    "name": "ctx"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            154,
+                            22
+                        ],
+                        "start": [
+                            154,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "handler",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.capability.Name"
+                                        },
+                                        "view": "vim.lsp.capability.Name"
+                                    },
+                                    "name": "name"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.capability.enable.Filter"
+                                        },
+                                        "view": "(vim.lsp.capability.enable.Filter)?"
+                                    },
+                                    "name": "filter"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "false"
+                                        },
+                                        "view": "false"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_capability.lua",
+                        "finish": [
+                            195,
+                            21
+                        ],
+                        "start": [
+                            195,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "is_enabled",
+                    "type": "setfield"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            38,
+                            8
+                        ],
+                        "start": [
+                            38,
+                            2
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "method",
+                    "type": "tablefield"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": true,
+                                                                "type": {
+                                                                    "kind": "typereference",
+                                                                    "value": "lsp.ResponseError"
+                                                                },
+                                                                "view": "(lsp.ResponseError)?"
+                                                            },
+                                                            "kind": "property",
+                                                            "name": "err"
+                                                        },
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": true,
+                                                                "type": {
+                                                                    "items": {
+                                                                        "kind": "typereference",
+                                                                        "value": "lsp.FoldingRange"
+                                                                    },
+                                                                    "kind": "array"
+                                                                },
+                                                                "view": "lsp.FoldingRange[]?"
+                                                            },
+                                                            "kind": "property",
+                                                            "name": "result"
+                                                        }
+                                                    ],
+                                                    "kind": "table"
+                                                }
+                                            ],
+                                            "base": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            "kind": "typegenericreference"
+                                        },
+                                        "view": "table<integer, { err: (lsp.ResponseError)?, result: lsp.FoldingRange[]? }>"
+                                    },
+                                    "name": "results"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "lsp.HandlerContext"
+                                        },
+                                        "view": "lsp.HandlerContext"
+                                    },
+                                    "name": "ctx"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            127,
+                            28
+                        ],
+                        "start": [
+                            127,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "multi_handler",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            37,
+                            6
+                        ],
+                        "start": [
+                            37,
+                            2
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "name",
+                    "type": "tablefield"
+                },
+                {
+                    "documentation": " Initialize `state` and event hooks, then request folding ranges.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "bufnr"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            192,
+                            18
+                        ],
+                        "start": [
+                            192,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "new",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "client_id"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            262,
+                            24
+                        ],
+                        "start": [
+                            262,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "on_attach",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "client_id"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            268,
+                            24
+                        ],
+                        "start": [
+                            268,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "on_detach",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Request `textDocument/foldingRange` from the server.\n `foldupdate()` is scheduled once after the request is completed.\n\n@*param* `client` — The client whose server supports `foldingRange`.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "The client whose server supports `foldingRange`.",
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.Client"
+                                        },
+                                        "view": "(vim.lsp.Client)?"
+                                    },
+                                    "name": "client"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            161,
+                            22
+                        ],
+                        "start": [
+                            161,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "refresh",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.folding_range.State"
+                                        },
+                                        "view": "vim.lsp.folding_range.State"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            183,
+                            20
+                        ],
+                        "start": [
+                            183,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "reset",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": ">",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "kind": "typereference",
+                                            "value": "lsp.FoldingRangeKind"
+                                        },
+                                        {
+                                            "kind": "booleanliteral",
+                                            "value": "true"
+                                        }
+                                    ],
+                                    "base": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    },
+                                    "kind": "typegenericreference"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, table<lsp.FoldingRangeKind, true?>?>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            32,
+                            71
+                        ],
+                        "start": [
+                            32,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "row_kinds",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Index in the form of row -> [foldlevel, mark]",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "fields": [
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "kind": "index",
+                                            "name": "1"
+                                        },
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "union",
+                                                    "types": [
+                                                        {
+                                                            "kind": "stringliteral",
+                                                            "value": "\"<\""
+                                                        },
+                                                        {
+                                                            "kind": "stringliteral",
+                                                            "value": "\">\""
+                                                        }
+                                                    ]
+                                                },
+                                                "view": "(\"<\"|\">\")?"
+                                            },
+                                            "kind": "index",
+                                            "name": "2"
+                                        }
+                                    ],
+                                    "kind": "table"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, [integer, (\"<\"|\">\")?]?>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            29,
+                            58
+                        ],
+                        "start": [
+                            29,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "row_level",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Index in the form of start_row -> collapsed_text",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, string?>"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            35,
+                            42
+                        ],
+                        "start": [
+                            35,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "row_text",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n `TextDocument` version this `state` corresponds to.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_folding_range.lua",
+                        "finish": [
+                            20,
+                            26
+                        ],
+                        "start": [
+                            20,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "version",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.folding_range.State"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_folding_range.lua",
+        "finish": [
+            15,
+            68
+        ],
+        "start": [
+            15,
+            20
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.folding_range.State",
+    "type": "doc.class"
+}

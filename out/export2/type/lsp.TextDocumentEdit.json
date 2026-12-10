@@ -1,0 +1,101 @@
+{
+    "category": "type",
+    "documentation": "Describes textual changes on a text document. A TextDocumentEdit describes all changes\non a document version Si and after they are applied move the document to version Si+1.\nSo the creator of a TextDocumentEdit doesn't need to sort the array of edits or do any\nkind of ordering. However the edits must be non overlapping.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe edits to be applied.\n\nclient capability.\n\nclient capability.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.AnnotatedTextEdit"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.SnippetTextEdit"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.TextEdit"
+                                    }
+                                ]
+                            },
+                            "kind": "array"
+                        },
+                        "view": "(lsp.AnnotatedTextEdit|lsp.SnippetTextEdit|lsp.TextEdit)[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1966,
+                            74
+                        ],
+                        "start": [
+                            1966,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "edits",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe text document to change.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.OptionalVersionedTextDocumentIdentifier"
+                        },
+                        "view": "lsp.OptionalVersionedTextDocumentIdentifier"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            1957,
+                            66
+                        ],
+                        "start": [
+                            1957,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "textDocument",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.TextDocumentEdit"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            1954,
+            30
+        ],
+        "start": [
+            1954,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.TextDocumentEdit",
+    "type": "doc.class"
+}

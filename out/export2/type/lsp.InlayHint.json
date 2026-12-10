@@ -1,0 +1,277 @@
+{
+    "category": "type",
+    "documentation": "Inlay hint information.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nA data entry field that is preserved on an inlay hint between\na `textDocument/inlayHint` and a `inlayHint/resolve` request.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.LSPAny"
+                        },
+                        "view": "(lsp.LSPAny)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            605,
+                            26
+                        ],
+                        "start": [
+                            605,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "data",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe kind of this hint. Can be omitted in which case the client\nshould fall back to a reasonable default.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.InlayHintKind"
+                        },
+                        "view": "(lsp.InlayHintKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            577,
+                            33
+                        ],
+                        "start": [
+                            577,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe label of this hint. A human readable string or an array of\nInlayHintLabelPart label parts.\n\n*Note* that neither the string nor the label part can be empty.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "items": {
+                                        "kind": "typereference",
+                                        "value": "lsp.InlayHintLabelPart"
+                                    },
+                                    "kind": "array"
+                                }
+                            ]
+                        },
+                        "view": "string|lsp.InlayHintLabelPart[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            573,
+                            47
+                        ],
+                        "start": [
+                            573,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "label",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nRender padding before the hint.\n\nNote: Padding should use the editor's background color, not the\nbackground color of the hint itself. That means padding can be used\nto visually align/separate an inlay hint.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            594,
+                            30
+                        ],
+                        "start": [
+                            594,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "paddingLeft",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nRender padding after the hint.\n\nNote: Padding should use the editor's background color, not the\nbackground color of the hint itself. That means padding can be used\nto visually align/separate an inlay hint.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            601,
+                            31
+                        ],
+                        "start": [
+                            601,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "paddingRight",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe position of this hint.\n\nIf multiple hints have the same position, they will be shown in the order\nthey appear in the response.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.Position"
+                        },
+                        "view": "lsp.Position"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            567,
+                            31
+                        ],
+                        "start": [
+                            567,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "position",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nOptional text edits that are performed when accepting this inlay hint.\n\n*Note* that edits are expected to change the document so that the inlay\nhint (or its nearest variant) is now part of the document and the inlay\nhint itself is now obsolete.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.TextEdit"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.TextEdit[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            584,
+                            35
+                        ],
+                        "start": [
+                            584,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "textEdits",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe tooltip text when you hover over this item.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MarkupContent"
+                                }
+                            ]
+                        },
+                        "view": "(string|lsp.MarkupContent)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            587,
+                            43
+                        ],
+                        "start": [
+                            587,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "tooltip",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.InlayHint"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            561,
+            23
+        ],
+        "start": [
+            561,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.InlayHint",
+    "type": "doc.class"
+}

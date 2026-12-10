@@ -1,0 +1,96 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Function that accepts a mapping of |diagnostic-severity| to the number of diagnostics of the\n corresponding severity (only those having at least 1 diagnostic) and returns a 'statusline'\n component. Highlights must be applied by the `format` function.\n Example:\n ```lua\n local signs = {\n   [vim.diagnostic.severity.ERROR] = \"A\",\n   -- ...\n }\n local hl_map = {\n   [vim.diagnostic.severity.ERROR] = 'DiagnosticSignError',\n   -- ...\n }\n vim.diagnostic.config({\n   status = {\n     format = function(severity_counts)\n       local items = {}\n       for severity in ipairs(vim.diagnostic.severity) do\n         local count = severity_counts[severity] or 0\n         table.insert(items, (\"%%#%s#%s %s\"):format(hl_map[severity], signs[severity], count))\n       end\n       return table.concat(items, \" \")\n     end\n   }\n })\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "arguments": [
+                                                {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Severity"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                }
+                                            ],
+                                            "base": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            "kind": "typegenericreference"
+                                        },
+                                        "view": "table<vim.diagnostic.Severity, integer>"
+                                    },
+                                    "name": "counts"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "(fun(counts: table<vim.diagnostic.Severity, integer>):string)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            218,
+                            79
+                        ],
+                        "start": [
+                            218,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "format",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.diagnostic.Opts.Status"
+    },
+    "location": {
+        "file": "lua/vim/diagnostic.lua",
+        "finish": [
+            190,
+            37
+        ],
+        "start": [
+            190,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.diagnostic.Opts.Status",
+    "type": "doc.class"
+}

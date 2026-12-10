@@ -1,0 +1,275 @@
+{
+    "category": "type",
+    "documentation": " @nodoc",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": " Append a value to string-style options. See |:set+=|\n\n These are equivalent:\n\n ```lua\n vim.opt.formatoptions:append('j')\n vim.opt.formatoptions = vim.opt.formatoptions + 'j'\n ```\n\n@*param* `value` — Value to append\n\n luacheck: no unused",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.Option"
+                                        },
+                                        "view": "vim.Option"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "Value to append",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "value"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/options.lua",
+                        "finish": [
+                            895,
+                            22
+                        ],
+                        "start": [
+                            895,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "append",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Returns a Lua-representation of the option. Boolean, number and string\n values will be returned in exactly the same fashion.\n\n For values that are comma-separated lists, an array will be returned with\n the values as entries in the array:\n\n ```lua\n vim.cmd [[set wildignore=*.pyc,*.o]]\n\n vim.print(vim.opt.wildignore:get())\n -- { \"*.pyc\", \"*.o\", }\n\n for _, ignore_pattern in ipairs(vim.opt.wildignore:get()) do\n     print(\"Will ignore:\", ignore_pattern)\n end\n -- Will ignore: *.pyc\n -- Will ignore: *.o\n ```\n\n For values that are comma-separated maps, a table will be returned with\n the names as keys and the values as entries:\n\n ```lua\n vim.cmd [[set listchars=space:_,tab:>~]]\n\n vim.print(vim.opt.listchars:get())\n --  { space = \"_\", tab = \">~\", }\n\n for char, representation in pairs(vim.opt.listchars:get()) do\n     print(char, \"=>\", representation)\n end\n ```\n\n For values that are lists of flags, a set will be returned with the flags\n as keys and `true` as entries.\n\n ```lua\n vim.cmd [[set formatoptions=njtcroql]]\n\n vim.print(vim.opt.formatoptions:get())\n -- { n = true, j = true, c = true, ... }\n\n local format_opts = vim.opt.formatoptions:get()\n if format_opts.j then\n     print(\"J is enabled!\")\n end\n ```\n\n@*return* `value` — of option",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.Option"
+                                        },
+                                        "view": "vim.Option"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "of option",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "nil"
+                                                }
+                                            ]
+                                        },
+                                        "view": "boolean|string|integer|nil"
+                                    },
+                                    "name": "value"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/options.lua",
+                        "finish": [
+                            883,
+                            19
+                        ],
+                        "start": [
+                            883,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "get",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Prepend a value to string-style options. See |:set^=|\n\n These are equivalent:\n\n ```lua\n vim.opt.wildignore:prepend('*.o')\n vim.opt.wildignore = vim.opt.wildignore ^ '*.o'\n ```\n\n@*param* `value` — Value to prepend\n\n luacheck: no unused",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.Option"
+                                        },
+                                        "view": "vim.Option"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "Value to prepend",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "value"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/options.lua",
+                        "finish": [
+                            907,
+                            23
+                        ],
+                        "start": [
+                            907,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "prepend",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " Remove a value from string-style options. See |:set-=|\n\n These are equivalent:\n\n ```lua\n vim.opt.wildignore:remove('*.pyc')\n vim.opt.wildignore = vim.opt.wildignore - '*.pyc'\n ```\n\n@*param* `value` — Value to remove\n\n luacheck: no unused",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.Option"
+                                        },
+                                        "view": "vim.Option"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "Value to remove",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "value"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/_core/options.lua",
+                        "finish": [
+                            919,
+                            22
+                        ],
+                        "start": [
+                            919,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "remove",
+                    "type": "setmethod"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.Option"
+    },
+    "location": {
+        "file": "lua/vim/_core/options.lua",
+        "finish": [
+            832,
+            21
+        ],
+        "start": [
+            832,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.Option",
+    "type": "doc.class"
+}

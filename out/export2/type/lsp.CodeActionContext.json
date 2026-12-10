@@ -1,0 +1,119 @@
+{
+    "category": "type",
+    "documentation": "Contains additional diagnostic information about the context in which\na {@link CodeActionProvider.provideCodeActions code action} is run.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nAn array of diagnostics known on the client side overlapping the range provided to the\n`textDocument/codeAction` request. They are provided so that the server knows which\nerrors are currently presented to the user for the given range. There is no guarantee\nthat these accurately reflect the error state of the resource. The primary parameter\nto compute code actions is the provided range.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.Diagnostic"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.Diagnostic[]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3035,
+                            38
+                        ],
+                        "start": [
+                            3035,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "diagnostics",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nRequested kind of actions to return.\n\nActions not of this kind are filtered out by the client before being shown. So servers\ncan omit computing them.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.CodeActionKind"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.CodeActionKind[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3041,
+                            36
+                        ],
+                        "start": [
+                            3041,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "only",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe reason why code actions were requested.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeActionTriggerKind"
+                        },
+                        "view": "(lsp.CodeActionTriggerKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3046,
+                            48
+                        ],
+                        "start": [
+                            3046,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "triggerKind",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.CodeActionContext"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            3028,
+            31
+        ],
+        "start": [
+            3028,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.CodeActionContext",
+    "type": "doc.class"
+}

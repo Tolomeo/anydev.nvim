@@ -1,0 +1,566 @@
+{
+    "category": "type",
+    "documentation": " Many of the configuration options below accept one of the following:\n - `false`: Disable this feature\n - `true`: Enable this feature, use default settings.\n - `table`: Enable this feature with overrides. Use an empty table to use default values.\n - `function`: Function with signature (namespace, bufnr) that returns any of the above.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Options for floating windows. See |vim.diagnostic.Opts.Float|.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "union",
+                                                    "types": [
+                                                        {
+                                                            "kind": "builtin",
+                                                            "value": "integer"
+                                                        },
+                                                        {
+                                                            "items": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "kind": "array"
+                                                        }
+                                                    ]
+                                                },
+                                                "view": "(integer|integer[])?"
+                                            },
+                                            "name": "namespace"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Opts.Float"
+                                                },
+                                                "view": "vim.diagnostic.Opts.Float"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.diagnostic.Opts.Float"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(namespace?: integer|integer[], bufnr: integer):vim.diagnostic.Opts.Float|vim.diagnostic.Opts.Float)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            95,
+                            128
+                        ],
+                        "start": [
+                            95,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "float",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Default values for |vim.diagnostic.jump()|. See |vim.diagnostic.Opts.Jump|.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.diagnostic.Opts.Jump"
+                        },
+                        "view": "(vim.diagnostic.Opts.Jump)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            114,
+                            41
+                        ],
+                        "start": [
+                            114,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "jump",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Sort diagnostics by severity. This affects the order in which signs,\n virtual text, and highlights are displayed. When true, higher severities are\n displayed before lower severities (e.g. ERROR is displayed before WARN).\n Options:\n   - {reverse}? (boolean) Reverse sort order\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "fields": [
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": true,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                },
+                                                "view": "boolean?"
+                                            },
+                                            "kind": "property",
+                                            "name": "reverse"
+                                        }
+                                    ],
+                                    "kind": "table"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|{ reverse: boolean })?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            111,
+                            52
+                        ],
+                        "start": [
+                            111,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "severity_sort",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Use signs for diagnostics |diagnostic-signs|.\n (default: `true`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "namespace"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Opts.Signs"
+                                                },
+                                                "view": "vim.diagnostic.Opts.Signs"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.diagnostic.Opts.Signs"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.Signs|vim.diagnostic.Opts.Signs)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            92,
+                            117
+                        ],
+                        "start": [
+                            92,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "signs",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Options for the statusline component.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.diagnostic.Opts.Status"
+                        },
+                        "view": "(vim.diagnostic.Opts.Status)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            98,
+                            45
+                        ],
+                        "start": [
+                            98,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "status",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Used to call attention to a diagnostic (\"underline\" is a misnomer).\n Controls the |hl-DiagnosticUnnecessary| and |hl-DiagnosticDeprecated| highlights.\n (default: `true`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "namespace"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Opts.Underline"
+                                                },
+                                                "view": "vim.diagnostic.Opts.Underline"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.diagnostic.Opts.Underline"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.Underline|vim.diagnostic.Opts.Underline)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            78,
+                            129
+                        ],
+                        "start": [
+                            78,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "underline",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Update diagnostics in Insert mode\n (if `false`, diagnostics are updated on |InsertLeave|)\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            103,
+                            36
+                        ],
+                        "start": [
+                            103,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "update_in_insert",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Use virtual lines for diagnostics.\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "namespace"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Opts.VirtualLines"
+                                                },
+                                                "view": "vim.diagnostic.Opts.VirtualLines"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.diagnostic.Opts.VirtualLines"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.VirtualLines|vim.diagnostic.Opts.VirtualLines)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            88,
+                            139
+                        ],
+                        "start": [
+                            88,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "virtual_lines",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Use virtual text for diagnostics. If multiple diagnostics are set for a\n namespace, one prefix per diagnostic + the last diagnostic message are\n shown.\n (default: `false`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "boolean"
+                                },
+                                {
+                                    "arguments": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "namespace"
+                                        },
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "integer"
+                                                },
+                                                "view": "integer"
+                                            },
+                                            "name": "bufnr"
+                                        }
+                                    ],
+                                    "generics": [],
+                                    "kind": "function",
+                                    "returns": [
+                                        {
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "vim.diagnostic.Opts.VirtualText"
+                                                },
+                                                "view": "vim.diagnostic.Opts.VirtualText"
+                                            },
+                                            "name": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "vim.diagnostic.Opts.VirtualText"
+                                }
+                            ]
+                        },
+                        "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.VirtualText|vim.diagnostic.Opts.VirtualText)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/diagnostic.lua",
+                        "finish": [
+                            84,
+                            136
+                        ],
+                        "start": [
+                            84,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "virtual_text",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.diagnostic.Opts"
+    },
+    "location": {
+        "file": "lua/vim/diagnostic.lua",
+        "finish": [
+            73,
+            30
+        ],
+        "start": [
+            73,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.diagnostic.Opts",
+    "type": "doc.class"
+}

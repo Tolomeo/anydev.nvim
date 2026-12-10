@@ -1,0 +1,162 @@
+{
+    "category": "type",
+    "documentation": "Represents the signature of something callable. A signature\ncan have a label, like a function-name, a doc-comment, and\na set of parameters.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe index of the active parameter.\n\nIf `null`, no parameter of the signature is active (for example a named\nargument that does not match any declared parameters). This is only valid\nif the client specifies the client capability\n`textDocument.signatureHelp.noActiveParameterSupport === true`\n\nIf provided (or `null`), this is used in place of\n`SignatureHelp.activeParameter`.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.null"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "uinteger"
+                                }
+                            ]
+                        },
+                        "view": "(lsp.null|uinteger)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2965,
+                            44
+                        ],
+                        "start": [
+                            2965,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "activeParameter",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe human-readable doc-comment of this signature. Will be shown\nin the UI but can be omitted.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MarkupContent"
+                                }
+                            ]
+                        },
+                        "view": "(string|lsp.MarkupContent)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2949,
+                            49
+                        ],
+                        "start": [
+                            2949,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentation",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe label of this signature. Will be shown in\nthe UI.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2945,
+                            22
+                        ],
+                        "start": [
+                            2945,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "label",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe parameters of this signature.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "typereference",
+                                "value": "lsp.ParameterInformation"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "lsp.ParameterInformation[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2952,
+                            48
+                        ],
+                        "start": [
+                            2952,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "parameters",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.SignatureInformation"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2941,
+            34
+        ],
+        "start": [
+            2941,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.SignatureInformation",
+    "type": "doc.class"
+}

@@ -1,0 +1,130 @@
+{
+    "category": "type",
+    "documentation": "Represents a parameter of a callable-signature. A parameter can\nhave a label and a doc-comment.",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe human-readable doc-comment of this parameter. Will be shown\nin the UI but can be omitted.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.MarkupContent"
+                                }
+                            ]
+                        },
+                        "view": "(string|lsp.MarkupContent)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3574,
+                            49
+                        ],
+                        "start": [
+                            3574,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentation",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nThe label of this parameter information.\n\nEither a string or an inclusive start and exclusive end offsets within its containing\nsignature label. (see SignatureInformation.label). The offsets are based on a UTF-16\nstring representation as `Position` and `Range` does.\n\nTo avoid ambiguities a server should use the [start, end] offset value instead of using\na substring. Whether a client support this is controlled via `labelOffsetSupport` client\ncapability.\n\n*Note*: a label of type string should be a substring of its containing signature label.\nIts intended use case is to highlight the parameter label part in the `SignatureInformation.label`.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                {
+                                    "fields": [
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "uinteger"
+                                                },
+                                                "view": "uinteger"
+                                            },
+                                            "kind": "index",
+                                            "name": "1"
+                                        },
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "kind": "typereference",
+                                                    "value": "uinteger"
+                                                },
+                                                "view": "uinteger"
+                                            },
+                                            "kind": "index",
+                                            "name": "2"
+                                        }
+                                    ],
+                                    "kind": "table"
+                                }
+                            ]
+                        },
+                        "view": "string|[uinteger, uinteger]"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3570,
+                            43
+                        ],
+                        "start": [
+                            3570,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "label",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.ParameterInformation"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            3556,
+            34
+        ],
+        "start": [
+            3556,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.ParameterInformation",
+    "type": "doc.class"
+}

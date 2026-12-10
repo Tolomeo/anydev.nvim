@@ -1,0 +1,508 @@
+{
+    "category": "type",
+    "documentation": " Handles the LSP \"completionItem/resolve\"\n\n @nodoc",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "Buffer number for which the resolution is triggered",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            638,
+                            25
+                        ],
+                        "start": [
+                            638,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "bufnr",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @nodoc\n\n Cancels any pending requests.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "CompletionResolver"
+                                        },
+                                        "view": "CompletionResolver"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            665,
+                            51
+                        ],
+                        "start": [
+                            665,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "cancel_pending_requests",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": " @nodoc\n\n Cleans up the timer and cancels any ongoing requests.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "CompletionResolver"
+                                        },
+                                        "view": "CompletionResolver"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            677,
+                            35
+                        ],
+                        "start": [
+                            677,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "cleanup",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "Last request timestamp",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "sample"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun(sample: integer):integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            642,
+                            64
+                        ],
+                        "start": [
+                            642,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "doc_compute_new_average",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Last request timestamp",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            641,
+                            29
+                        ],
+                        "start": [
+                            641,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "doc_rtt_ms",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @nodoc\n\n Checks if the completionItem/resolve request is valid by ensuring the buffer\n and word are valid.\n\n@*return* `Validity` — of the request and the completion info",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "CompletionResolver"
+                                        },
+                                        "view": "CompletionResolver"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "of the request and the completion info",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                },
+                                {
+                                    "documentation": "of the request and the completion info",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "table"
+                                        },
+                                        "view": "table"
+                                    },
+                                    "name": "Validity"
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            692,
+                            36
+                        ],
+                        "start": [
+                            692,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "is_valid",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "Last request timestamp",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            640,
+                            37
+                        ],
+                        "start": [
+                            640,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "last_request_time",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @nodoc\n\n Creates a new instance of `resolve_completion_item`.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "CompletionResolver"
+                                        },
+                                        "view": "CompletionResolver"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            651,
+                            31
+                        ],
+                        "start": [
+                            651,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "new",
+                    "type": "setfield"
+                },
+                {
+                    "documentation": " @nodoc\n\n Invokes and handles \"completionItem/resolve\".\n\n@*param* `bufnr` — The buffer number where the request is triggered\n\n@*param* `param` — The parameters for the LSP request\n\n@*param* `selected_word` — The word being completed",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "CompletionResolver"
+                                        },
+                                        "view": "CompletionResolver"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "documentation": "The buffer number where the request is triggered",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "bufnr"
+                                },
+                                {
+                                    "documentation": "The parameters for the LSP request",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "table"
+                                        },
+                                        "view": "table"
+                                    },
+                                    "name": "param"
+                                },
+                                {
+                                    "documentation": "The word being completed",
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "selected_word"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "overloads": [],
+                            "returns": []
+                        },
+                        "view": "function"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            709,
+                            35
+                        ],
+                        "start": [
+                            709,
+                            9
+                        ]
+                    },
+                    "meta": [
+                        "method",
+                        "public"
+                    ],
+                    "name": "request",
+                    "type": "setmethod"
+                },
+                {
+                    "documentation": "Timer used for debouncing",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "uv.uv_timer_t"
+                        },
+                        "view": "(uv.uv_timer_t)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            637,
+                            31
+                        ],
+                        "start": [
+                            637,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "timer",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "Word being completed",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/completion.lua",
+                        "finish": [
+                            639,
+                            23
+                        ],
+                        "start": [
+                            639,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "word",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "CompletionResolver"
+    },
+    "location": {
+        "file": "lua/vim/lsp/completion.lua",
+        "finish": [
+            636,
+            29
+        ],
+        "start": [
+            636,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "CompletionResolver",
+    "type": "doc.class"
+}

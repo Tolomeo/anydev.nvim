@@ -1,0 +1,309 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Command line arguments as a list of strings. The first\n string should *not* be the path to the program, since that is already\n provided via `path`. On Windows, this uses CreateProcess which concatenates\n the arguments into a string. This can cause some strange errors\n (see `options.verbatim` below for Windows).",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1364,
+                            25
+                        ],
+                        "start": [
+                            1364,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "args",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set the current working directory for the sub-process.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1387,
+                            22
+                        ],
+                        "start": [
+                            1387,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "cwd",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n If true, spawn the child process in a detached state -\n this will make it a process group leader, and will effectively enable the\n child to keep running after the parent exits. Note that the child process\n will still keep the parent's event loop alive unless the parent process calls\n `uv.unref()` on the child's process handle.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1406,
+                            28
+                        ],
+                        "start": [
+                            1406,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "detached",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set environment variables for the new process.\n Each entry should be a string in the form of `NAME=VALUE`.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            "kind": "array"
+                        },
+                        "view": "string[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1384,
+                            24
+                        ],
+                        "start": [
+                            1384,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "env",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set the child process' group id.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1393,
+                            22
+                        ],
+                        "start": [
+                            1393,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "gid",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n If true, hide the subprocess console window that would\n normally be created. This option is only meaningful on Windows systems. On\n Unix it is silently ignored.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1411,
+                            24
+                        ],
+                        "start": [
+                            1411,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "hide",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set the file descriptors that will be made available to\n the child process. The convention is that the first entries are stdin, stdout,\n and stderr.\n\n The entries can take many shapes.\n - If `integer`, then the child process inherits that same zero-indexed\n   fd from the parent process.\n - If `uv_stream_t` handles are passed in, those are used as a read-write pipe\n   or inherited stream depending if the stream has a valid fd.\n - If `nil`, means to ignore that fd in the child process.\n\n **Note**: On Windows, file descriptors after the third are\n available to the child process only if the child processes uses the MSVCRT\n runtime.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                {
+                                    "kind": "union",
+                                    "types": [
+                                        {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        {
+                                            "kind": "typereference",
+                                            "value": "uv.uv_stream_t"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<integer, (integer|uv.uv_stream_t)?>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1380,
+                            57
+                        ],
+                        "start": [
+                            1380,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "stdio",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Set the child process' user id.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1390,
+                            22
+                        ],
+                        "start": [
+                            1390,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "uid",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n If true, do not wrap any arguments in quotes, or\n perform any other escaping, when converting the argument list into a command\n line string. This option is only meaningful on Windows systems. On Unix it is\n silently ignored.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/uv/_meta.lua",
+                        "finish": [
+                            1399,
+                            28
+                        ],
+                        "start": [
+                            1399,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "verbatim",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "uv.spawn.options"
+    },
+    "location": {
+        "file": "lua/uv/_meta.lua",
+        "finish": [
+            1357,
+            27
+        ],
+        "start": [
+            1357,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "uv.spawn.options",
+    "type": "doc.class"
+}

@@ -1,0 +1,453 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n If true the method won't block.\n Editing the buffer while formatting asynchronous can lead to unexpected\n changes.\n (Default: false)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            588,
+                            25
+                        ],
+                        "start": [
+                            588,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "async",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Restrict formatting to the clients attached to the given buffer.\n (default: current buffer)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            572,
+                            25
+                        ],
+                        "start": [
+                            572,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "bufnr",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Predicate used to filter clients. Receives a client as argument and must\n return a boolean. Clients matching the predicate are included. Example:\n ```lua\n -- Never request typescript-language-server for formatting\n vim.lsp.buf.format {\n   filter = function(client) return client.name ~= \"ts_ls\" end\n }\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.Client"
+                                        },
+                                        "view": "vim.lsp.Client"
+                                    },
+                                    "name": "client"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": true,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean?"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun(client: vim.lsp.Client):boolean??"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            582,
+                            56
+                        ],
+                        "start": [
+                            582,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "filter",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " @inlinedoc\n\n Can be used to specify FormattingOptions. Some unspecified options will be\n automatically derived from the current Nvim options.\n See https://microsoft.github.io/language-server-protocol/specification/#formattingOptions",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.FormattingOptions"
+                        },
+                        "view": "(lsp.FormattingOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            564,
+                            52
+                        ],
+                        "start": [
+                            564,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "formatting_options",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Restrict formatting to the client with ID (client.id) matching this field.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            591,
+                            22
+                        ],
+                        "start": [
+                            591,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "id",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Restrict formatting to the client with name (client.name) matching this field.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            594,
+                            23
+                        ],
+                        "start": [
+                            594,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "name",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Range to format.\n Table must contain `start` and `end` keys with {row,col} tuples using\n (1,0) indexing.\n Can also be a list of tables that contain `start` and `end` keys as described above,\n in which case `textDocument/rangesFormatting` support is required.\n (Default: current selection in visual mode, `nil` in other modes,\n formatting the full buffer)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "fields": [
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": false,
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                },
+                                                                "view": "integer"
+                                                            },
+                                                            "kind": "index",
+                                                            "name": "1"
+                                                        },
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": false,
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                },
+                                                                "view": "integer"
+                                                            },
+                                                            "kind": "index",
+                                                            "name": "2"
+                                                        }
+                                                    ],
+                                                    "kind": "table"
+                                                },
+                                                "view": "[integer, integer]"
+                                            },
+                                            "kind": "property",
+                                            "name": "start"
+                                        },
+                                        {
+                                            "documentation": "",
+                                            "infer": {
+                                                "optional": false,
+                                                "type": {
+                                                    "fields": [
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": false,
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                },
+                                                                "view": "integer"
+                                                            },
+                                                            "kind": "index",
+                                                            "name": "1"
+                                                        },
+                                                        {
+                                                            "documentation": "",
+                                                            "infer": {
+                                                                "optional": false,
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                },
+                                                                "view": "integer"
+                                                            },
+                                                            "kind": "index",
+                                                            "name": "2"
+                                                        }
+                                                    ],
+                                                    "kind": "table"
+                                                },
+                                                "view": "[integer, integer]"
+                                            },
+                                            "kind": "property",
+                                            "name": "end"
+                                        }
+                                    ],
+                                    "kind": "table"
+                                },
+                                {
+                                    "items": {
+                                        "fields": [
+                                            {
+                                                "documentation": "",
+                                                "infer": {
+                                                    "optional": false,
+                                                    "type": {
+                                                        "fields": [
+                                                            {
+                                                                "documentation": "",
+                                                                "infer": {
+                                                                    "optional": false,
+                                                                    "type": {
+                                                                        "kind": "builtin",
+                                                                        "value": "integer"
+                                                                    },
+                                                                    "view": "integer"
+                                                                },
+                                                                "kind": "index",
+                                                                "name": "1"
+                                                            },
+                                                            {
+                                                                "documentation": "",
+                                                                "infer": {
+                                                                    "optional": false,
+                                                                    "type": {
+                                                                        "kind": "builtin",
+                                                                        "value": "integer"
+                                                                    },
+                                                                    "view": "integer"
+                                                                },
+                                                                "kind": "index",
+                                                                "name": "2"
+                                                            }
+                                                        ],
+                                                        "kind": "table"
+                                                    },
+                                                    "view": "[integer, integer]"
+                                                },
+                                                "kind": "property",
+                                                "name": "start"
+                                            },
+                                            {
+                                                "documentation": "",
+                                                "infer": {
+                                                    "optional": false,
+                                                    "type": {
+                                                        "fields": [
+                                                            {
+                                                                "documentation": "",
+                                                                "infer": {
+                                                                    "optional": false,
+                                                                    "type": {
+                                                                        "kind": "builtin",
+                                                                        "value": "integer"
+                                                                    },
+                                                                    "view": "integer"
+                                                                },
+                                                                "kind": "index",
+                                                                "name": "1"
+                                                            },
+                                                            {
+                                                                "documentation": "",
+                                                                "infer": {
+                                                                    "optional": false,
+                                                                    "type": {
+                                                                        "kind": "builtin",
+                                                                        "value": "integer"
+                                                                    },
+                                                                    "view": "integer"
+                                                                },
+                                                                "kind": "index",
+                                                                "name": "2"
+                                                            }
+                                                        ],
+                                                        "kind": "table"
+                                                    },
+                                                    "view": "[integer, integer]"
+                                                },
+                                                "kind": "property",
+                                                "name": "end"
+                                            }
+                                        ],
+                                        "kind": "table"
+                                    },
+                                    "kind": "array"
+                                }
+                            ]
+                        },
+                        "view": "({ start: [integer, integer], end: [integer, integer] }|{ start: [integer, integer], end: [integer, integer] }[])?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            603,
+                            116
+                        ],
+                        "start": [
+                            603,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "range",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Time in milliseconds to block for formatting requests. No effect if async=true.\n (default: `1000`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "view": "integer?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/buf.lua",
+                        "finish": [
+                            568,
+                            30
+                        ],
+                        "start": [
+                            568,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "timeout_ms",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.buf.format.Opts"
+    },
+    "location": {
+        "file": "lua/vim/lsp/buf.lua",
+        "finish": [
+            558,
+            34
+        ],
+        "start": [
+            558,
+            11
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.buf.format.Opts",
+    "type": "doc.class"
+}

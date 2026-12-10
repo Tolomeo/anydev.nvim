@@ -1,0 +1,135 @@
+{
+    "category": "type",
+    "documentation": "An unchanged diagnostic report with a set of related documents.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nA document diagnostic report indicating\nno changes to the last result. A server can\nonly return `unchanged` if result ids are\nprovided.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "stringliteral",
+                            "value": "\"unchanged\""
+                        },
+                        "view": "\"unchanged\""
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2245,
+                            26
+                        ],
+                        "start": [
+                            2245,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nDiagnostics of related documents. This information is useful\nin programming languages where code in a file A can generate\ndiagnostics in a file B which A depends on. An example of\nsuch a language is C/C++ where marco definitions in a file\na.cpp and result in errors in a header file b.hpp.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentUri"
+                                },
+                                {
+                                    "kind": "union",
+                                    "types": [
+                                        {
+                                            "kind": "typereference",
+                                            "value": "lsp.FullDocumentDiagnosticReport"
+                                        },
+                                        {
+                                            "kind": "typereference",
+                                            "value": "lsp.UnchangedDocumentDiagnosticReport"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<lsp.DocumentUri, lsp.FullDocumentDiagnosticReport|lsp.UnchangedDocumentDiagnosticReport>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2217,
+                            122
+                        ],
+                        "start": [
+                            2217,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "relatedDocuments",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nA result id which will be sent on the next\ndiagnostic request for the same document.",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            2249,
+                            25
+                        ],
+                        "start": [
+                            2249,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "resultId",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.RelatedUnchangedDocumentDiagnosticReport"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            2208,
+            93
+        ],
+        "start": [
+            2208,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.RelatedUnchangedDocumentDiagnosticReport",
+    "type": "doc.class"
+}

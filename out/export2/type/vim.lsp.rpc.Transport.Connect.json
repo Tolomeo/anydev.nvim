@@ -1,0 +1,394 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            92,
+                            26
+                        ],
+                        "start": [
+                            92,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "closing",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " Connect returns a PublicClient synchronously so the caller\n can immediately send messages before the connection is established\n -> Need to buffer them until that happens",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "boolean"
+                        },
+                        "view": "boolean"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            91,
+                            28
+                        ],
+                        "start": [
+                            91,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "connected",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": " # `uv_pipe_t` - Pipe handle\n\n > [`uv_handle_t`][] and [`uv_stream_t`][] functions also apply.\n\n Pipe handles provide an abstraction over local domain sockets on Unix and named pipes on Windows.\n\n ```lua\n local pipe = uv.new_pipe(false)\n\n pipe:bind('/tmp/sock.test')\n\n pipe:listen(128, function()\n   local client = uv.new_pipe(false)\n   pipe:accept(client)\n   client:write(\"hello!\\n\")\n   client:close()\n end)\n ```",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "uv.uv_pipe_t"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "uv.uv_tcp_t"
+                                }
+                            ]
+                        },
+                        "view": "(uv.uv_pipe_t|uv.uv_tcp_t)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            87,
+                            43
+                        ],
+                        "start": [
+                            87,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "handle",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.rpc.Transport"
+                                        },
+                                        "view": "vim.lsp.rpc.Transport"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "boolean"
+                                        },
+                                        "view": "boolean"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun(self: vim.lsp.rpc.Transport):boolean"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            15,
+                            63
+                        ],
+                        "start": [
+                            15,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "is_closing",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "vim.Ringbuf"
+                        },
+                        "view": "vim.Ringbuf"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            93,
+                            29
+                        ],
+                        "start": [
+                            93,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "msgbuf",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.rpc.Transport.Connect"
+                                        },
+                                        "view": "vim.lsp.rpc.Transport.Connect"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun():vim.lsp.rpc.Transport.Connect"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            86,
+                            51
+                        ],
+                        "start": [
+                            86,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "new",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "code"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "signal"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(code: integer, signal: integer)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            94,
+                            55
+                        ],
+                        "start": [
+                            94,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "on_exit",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.rpc.Transport"
+                                        },
+                                        "view": "vim.lsp.rpc.Transport"
+                                    },
+                                    "name": "self"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(self: vim.lsp.rpc.Transport)"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            16,
+                            53
+                        ],
+                        "start": [
+                            16,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "terminate",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.rpc.Transport"
+                                        },
+                                        "view": "vim.lsp.rpc.Transport"
+                                    },
+                                    "name": "self"
+                                },
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": "msg"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": []
+                        },
+                        "view": "fun(self: vim.lsp.rpc.Transport, msg: string)"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_transport.lua",
+                        "finish": [
+                            14,
+                            62
+                        ],
+                        "start": [
+                            14,
+                            11
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "write",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.lsp.rpc.Transport.Connect"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_transport.lua",
+        "finish": [
+            85,
+            80
+        ],
+        "start": [
+            85,
+            27
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.lsp.rpc.Transport.Connect",
+    "type": "doc.class"
+}

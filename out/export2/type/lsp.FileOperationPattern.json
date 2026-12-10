@@ -1,0 +1,113 @@
+{
+    "category": "type",
+    "documentation": "A pattern to describe in which file operation requests or notifications\nthe server is interested in receiving.\n",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nThe glob pattern to match. Glob patterns can have the following syntax:\n- `*` to match one or more characters in a path segment\n- `?` to match on one character in a path segment\n- `**` to match any number of path segments, including none\n- `{}` to group sub patterns into an OR expression. (e.g. `**/*.{ts,js}` matches all TypeScript and JavaScript files)\n- `[]` to declare a range of characters to match in a path segment (e.g., `example.[0-9]` to match on `example.0`, `example.1`, …)\n- `[!...]` to negate a range of characters to match in a path segment (e.g., `example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)",
+                    "infer": {
+                        "optional": false,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3299,
+                            21
+                        ],
+                        "start": [
+                            3299,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "glob",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nWhether to match files or folders with this pattern.\n\nMatches both if undefined.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.FileOperationPatternKind"
+                        },
+                        "view": "(lsp.FileOperationPatternKind)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3304,
+                            47
+                        ],
+                        "start": [
+                            3304,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "matches",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nAdditional options used during matching.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "typereference",
+                            "value": "lsp.FileOperationPatternOptions"
+                        },
+                        "view": "(lsp.FileOperationPatternOptions)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            3307,
+                            50
+                        ],
+                        "start": [
+                            3307,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "options",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.FileOperationPattern"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            3290,
+            34
+        ],
+        "start": [
+            3290,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.FileOperationPattern",
+    "type": "doc.class"
+}

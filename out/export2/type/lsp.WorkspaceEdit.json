@@ -1,0 +1,162 @@
+{
+    "category": "type",
+    "documentation": "A workspace edit represents changes to many resources managed in the workspace. The edit\nshould either provide `changes` or `documentChanges`. If documentChanges are present\nthey are preferred over `changes` if the client can handle versioned document edits.\n\nSince version 3.13.0 a workspace edit can contain resource operations as well. If resource\noperations are present clients need to execute the operations in the order in which they\nare provided. So a workspace edit for example can consist of the following two changes:\n(1) a create file a.txt and (2) a text document edit which insert text into file a.txt.\n\nAn invalid sequence (e.g. (1) delete file a.txt and (2) insert text into file a.txt) will\ncause failure of the operation. How the client recovers from the failure is described by\nthe client capability: `workspace.workspaceEdit.failureHandling`",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\nA map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and\ndelete file / folder operations.\n\nWhether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.\n",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.ChangeAnnotationIdentifier"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.ChangeAnnotation"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<lsp.ChangeAnnotationIdentifier, lsp.ChangeAnnotation>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            419,
+                            88
+                        ],
+                        "start": [
+                            419,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "changeAnnotations",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nHolds changes to existing resources.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DocumentUri"
+                                },
+                                {
+                                    "items": {
+                                        "kind": "typereference",
+                                        "value": "lsp.TextEdit"
+                                    },
+                                    "kind": "array"
+                                }
+                            ],
+                            "base": {
+                                "kind": "builtin",
+                                "value": "table"
+                            },
+                            "kind": "typegenericreference"
+                        },
+                        "view": "table<lsp.DocumentUri, lsp.TextEdit[]>?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            399,
+                            57
+                        ],
+                        "start": [
+                            399,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "changes",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\nDepending on the client capability `workspace.workspaceEdit.resourceOperations` document changes\nare either an array of `TextDocumentEdit`s to express changes to n different text documents\nwhere each text document edit addresses a specific version of a text document. Or it can contain\nabove `TextDocumentEdit`s mixed with create, rename and delete file / folder operations.\n\nWhether a client supports versioned document edits is expressed via\n`workspace.workspaceEdit.documentChanges` client capability.\n\nIf a client neither supports `documentChanges` nor `workspace.workspaceEdit.resourceOperations` then\nonly plain `TextEdit`s using the `changes` property are supported.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "items": {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.CreateFile"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.DeleteFile"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.RenameFile"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "lsp.TextDocumentEdit"
+                                    }
+                                ]
+                            },
+                            "kind": "array"
+                        },
+                        "view": "(lsp.CreateFile|lsp.DeleteFile|lsp.RenameFile|lsp.TextDocumentEdit)[]?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/lsp/_meta/protocol.lua",
+                        "finish": [
+                            411,
+                            96
+                        ],
+                        "start": [
+                            411,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "documentChanges",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "lsp.WorkspaceEdit"
+    },
+    "location": {
+        "file": "lua/vim/lsp/_meta/protocol.lua",
+        "finish": [
+            396,
+            27
+        ],
+        "start": [
+            396,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "lsp.WorkspaceEdit",
+    "type": "doc.class"
+}

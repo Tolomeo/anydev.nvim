@@ -1,0 +1,287 @@
+{
+    "category": "type",
+    "documentation": "",
+    "infer": {
+        "optional": false,
+        "type": {
+            "fields": [
+                {
+                    "documentation": "\n Decides how to format items when displayed in the picker.\n (default: `tostring`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "any"
+                                        },
+                                        "view": "any"
+                                    },
+                                    "name": "item"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "(fun(item: any):string)?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/ui.lua",
+                        "finish": [
+                            11,
+                            44
+                        ],
+                        "start": [
+                            11,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "format_item",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Arbitrary hint string indicating the item shape. The picker may wish to use this to infer the\n structure or semantics of `items`, or the context in which select() was called.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/ui.lua",
+                        "finish": [
+                            23,
+                            22
+                        ],
+                        "start": [
+                            23,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "kind",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Decides how to preview an item by preparing a scratch buffer with the item details (including text, highlighting, etc.).\n When the picker decides to \"preview\" an item, it should call this function.\n Must return a table with these keys:\n     - {buf}? (`integer`) Buffer containing the previewed item details, or nil if no preview should be shown.\n     - {pos}? (`[integer, integer]`) Specifies the (1,0)-indexed cursor position in the preview buffer. If nil, should be treated as `{ 1, 0 }`.\n     - {pos_end}? (`[integer, integer]`) Specifies the (1,0)-indexed (end-exclusive) end position of the preview range. If nil, no range is intended for a preview.",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "arguments": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "any"
+                                        },
+                                        "view": "any"
+                                    },
+                                    "name": "item"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
+                                {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "fields": [
+                                                {
+                                                    "documentation": "",
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "integer"
+                                                        },
+                                                        "view": "integer?"
+                                                    },
+                                                    "kind": "property",
+                                                    "name": "buf"
+                                                },
+                                                {
+                                                    "documentation": "",
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "fields": [
+                                                                {
+                                                                    "documentation": "",
+                                                                    "infer": {
+                                                                        "optional": false,
+                                                                        "type": {
+                                                                            "kind": "builtin",
+                                                                            "value": "integer"
+                                                                        },
+                                                                        "view": "integer"
+                                                                    },
+                                                                    "kind": "index",
+                                                                    "name": "1"
+                                                                },
+                                                                {
+                                                                    "documentation": "",
+                                                                    "infer": {
+                                                                        "optional": false,
+                                                                        "type": {
+                                                                            "kind": "builtin",
+                                                                            "value": "integer"
+                                                                        },
+                                                                        "view": "integer"
+                                                                    },
+                                                                    "kind": "index",
+                                                                    "name": "2"
+                                                                }
+                                                            ],
+                                                            "kind": "table"
+                                                        },
+                                                        "view": "[integer, integer]?"
+                                                    },
+                                                    "kind": "property",
+                                                    "name": "pos"
+                                                },
+                                                {
+                                                    "documentation": "",
+                                                    "infer": {
+                                                        "optional": true,
+                                                        "type": {
+                                                            "fields": [
+                                                                {
+                                                                    "documentation": "",
+                                                                    "infer": {
+                                                                        "optional": false,
+                                                                        "type": {
+                                                                            "kind": "builtin",
+                                                                            "value": "integer"
+                                                                        },
+                                                                        "view": "integer"
+                                                                    },
+                                                                    "kind": "index",
+                                                                    "name": "1"
+                                                                },
+                                                                {
+                                                                    "documentation": "",
+                                                                    "infer": {
+                                                                        "optional": false,
+                                                                        "type": {
+                                                                            "kind": "builtin",
+                                                                            "value": "integer"
+                                                                        },
+                                                                        "view": "integer"
+                                                                    },
+                                                                    "kind": "index",
+                                                                    "name": "2"
+                                                                }
+                                                            ],
+                                                            "kind": "table"
+                                                        },
+                                                        "view": "[integer, integer]?"
+                                                    },
+                                                    "kind": "property",
+                                                    "name": "pos_end"
+                                                }
+                                            ],
+                                            "kind": "table"
+                                        },
+                                        "view": "{ buf: integer, pos: [integer, integer], pos_end: [integer, integer] }"
+                                    },
+                                    "name": ""
+                                }
+                            ]
+                        },
+                        "view": "fun(item: any):{ buf: integer, pos: [integer, integer], pos_end: [integer, integer] }?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/ui.lua",
+                        "finish": [
+                            19,
+                            105
+                        ],
+                        "start": [
+                            19,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "preview_item",
+                    "type": "doc.field"
+                },
+                {
+                    "documentation": "\n Prompt text.\n (default: `\"Select one of:\"`)",
+                    "infer": {
+                        "optional": true,
+                        "type": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "view": "string?"
+                    },
+                    "kind": "property",
+                    "location": {
+                        "file": "lua/vim/ui.lua",
+                        "finish": [
+                            7,
+                            24
+                        ],
+                        "start": [
+                            7,
+                            10
+                        ]
+                    },
+                    "meta": [
+                        "public"
+                    ],
+                    "name": "prompt",
+                    "type": "doc.field"
+                }
+            ],
+            "kind": "table"
+        },
+        "view": "vim.ui.select.Opts"
+    },
+    "location": {
+        "file": "lua/vim/ui.lua",
+        "finish": [
+            2,
+            28
+        ],
+        "start": [
+            2,
+            10
+        ]
+    },
+    "meta": [
+        "public"
+    ],
+    "name": "vim.ui.select.Opts",
+    "type": "doc.class"
+}
