@@ -39,7 +39,7 @@ run:build clean
 
 .PHONY=clean
 clean:
-	rm -rf $(OUT_DIR)/*
+	find $(OUT_DIR) -type f -delete
 
 .PHONY=inspect
 inspect:build

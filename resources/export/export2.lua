@@ -117,17 +117,6 @@ end ]]
 	obj.file = export.getLocalPath(guide.getUri(source))
 end ]]
 
---[[ export.makeDocObject["doc.class"] = function(source, obj, has_seen)
-	local extends = source.extends or source.value --doc.class or other
-	local field = source.field or source.method
-	obj.name = type(field) == "table" and field[1] or nil
-	obj.file = export.getLocalPath(guide.getUri(source))
-	obj.extends = extends and export.documentObject(extends, has_seen)
-	obj.async = vm.isAsync(source, true) and true or false
-	obj.deprecated = vm.getDeprecated(source) and true or false
-	obj.visible = vm.getVisibleType(source)
-end ]]
-
 --[[ export.makeDocObject["doc.field.name"] = function(source, obj, has_seen)
 	obj["[1]"] = export.documentObject(source[1], has_seen)
 	obj.view = source[1]
@@ -955,7 +944,6 @@ export.makeDocObject["INIT"] = function(source)
 end
 
 export.makeDocObject["variable"] = function(source, init)
-	-- local definitions = source:getSets(ws.rootUri)
 	local definitions = vm.getDefs(source)
 
 	assert(
@@ -966,10 +954,37 @@ export.makeDocObject["variable"] = function(source, init)
 	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
 end
 
+export.makeDocObject["type"] = function(source, init)
+	local definitions = vm.getDefs(source)
+
+	assert(
+		#definitions == 1,
+		string.format("Global '%s' with an unexpected number of definitions received", source.name)
+	)
+
+	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
+end
+
+export.makeDocObject["doc.class"] = function(source, init)
+	local doc = init
+	local class = source.class
+
+	doc.name = class[1]
+	doc.meta = export.documentObjectMeta(source)
+
+	return doc
+	--[[ local extends = source.extends or source.value --doc.class or other
+	local field = source.field or source.method
+	obj.name = type(field) == "table" and field[1] or nil
+	obj.file = export.getLocalPath(guide.getUri(source))
+	obj.extends = extends and export.documentObject(extends, has_seen)
+	obj.async = vm.isAsync(source, true) and true or false
+	obj.deprecated = vm.getDeprecated(source) and true or false
+	obj.visible = vm.getVisibleType(source) ]]
+end
+
 -- TODO: global types
 export.makeDocObject["global"] = function(source, init)
-	assert(source.cate == "variable", "ERROR: global types yet to be implemented")
-
 	return export.makeDocObject[source.cate](source, init)
 
 	--[[ for _, set in ipairs(definitions) do
@@ -1163,17 +1178,14 @@ function export.gatherGlobals()
 	-- Adding a new line after "Loading documents ..." in cli output
 	print("")
 
-	local globals = util.valuesOf(vm.getExportableGlobals())
-	local exportedGlobals = {}
+	local globals = { vm.getGlobal("variable", "vim") }
 
-	for _, source in ipairs(globals) do
-		-- TODO: env var
-		if source.name == "vim" then
-			table.insert(exportedGlobals, source)
-		end
-	end
+	table.insert(globals, vm.getGlobals("type")[1])
+	--[[ for _, typeGlobal in ipairs(vm.getGlobals('type')) do
+		table.insert(globals, typeGlobal)
+	end ]]
 
-	return exportedGlobals
+	return globals
 end
 
 ---builds a lua table of based on `globals` and their elements
@@ -1210,28 +1222,6 @@ export.serializeAndExport = function(docs, outputDir)
 
 	if not ok then
 		return false, { jsonPath }, { err }
-	end
-
-	--export type docs to json
-
-	local typeDocs = {}
-
-	for i = 1, #docs do
-		local doc = docs[i]
-		if doc.category == "type" then
-			table.insert(typeDocs, doc)
-		end
-	end
-
-	for i = 1, #typeDocs do
-		local typeDoc = typeDocs[i]
-		local typePath = typesPath .. "/" .. typeDoc.name .. ".json"
-
-		local typeOk, typeErr = util.saveFile(typePath, jsonb.beautify(typeDoc))
-
-		if not typeOk then
-			return false, { typePath }, { typeErr }
-		end
 	end
 
 	--export variable docs to json
@@ -1284,6 +1274,29 @@ export.serializeAndExport = function(docs, outputDir)
 
 		if not variableOk then
 			return false, { variableJsonPath }, { variableJsonErr }
+		end
+	end
+
+	--export type docs to json
+
+	--TODO: CREATE TYPE DIR IF NOT EXISTS
+	local typeDocs = {}
+
+	for i = 1, #docs do
+		local doc = docs[i]
+		if doc.category == "type" then
+			table.insert(typeDocs, doc)
+		end
+	end
+
+	for i = 1, #typeDocs do
+		local typeDoc = typeDocs[i]
+		local typePath = typesPath .. "/" .. typeDoc.name .. ".json"
+
+		local typeOk, typeErr = util.saveFile(typePath, jsonb.beautify(typeDoc))
+
+		if not typeOk then
+			return false, { typePath }, { typeErr }
 		end
 	end
 
