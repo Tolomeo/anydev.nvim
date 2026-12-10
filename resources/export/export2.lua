@@ -965,12 +965,21 @@ export.makeDocObject["type"] = function(source, init)
 	return util.tableMerge({ category = init.category }, export.documentObject(definitions[1]))
 end
 
+--TODO: extends (parents)
 export.makeDocObject["doc.class"] = function(source, init)
 	local doc = init
 	local class = source.class
 
 	doc.name = class[1]
 	doc.meta = export.documentObjectMeta(source)
+	doc.infer = {
+		optional = false,
+		view = class[1],
+		type = {
+			kind = "table",
+			fields = export.fieldsObject(source)
+		},
+	}
 
 	return doc
 	--[[ local extends = source.extends or source.value --doc.class or other
