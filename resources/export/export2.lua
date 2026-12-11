@@ -1240,15 +1240,8 @@ export.makeDocObject["doc.enum"] = function(source, init)
 	local enum = source.enum
 	local bindSource = source.bindSource
 
-	-- print(enum[1])
 	local fields = {}
 	for _, field in ipairs(bindSource or {}) do
-		-- local infer = export.inferObject(field.value)
-
-		-- print(index, export.inspect(field))
-		--
-		-- print(index, field.value)
-
 		local fieldType = export.makeInferObject[field.value.type](field.value)
 		local fieldValue = type(field.value) == "string" and field.value or string.format("%s", field.value[1])
 
