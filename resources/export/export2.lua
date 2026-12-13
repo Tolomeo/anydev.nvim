@@ -1240,6 +1240,38 @@ export.makeDocObject["doc.enum"] = function(source, init)
 	local enum = source.enum
 	local bindSource = source.bindSource
 
+	--Luals doesn't allow for any type of additional annotations to occour between @enum and the table it refers to
+	--If such case happens, luals is not able to retrieve the enums source and bindSource won't be found
+	--That currently happens only with an unused enum vim.lsp.protocol.Methods
+	if not bindSource then
+		print(
+			string.format(
+				"MakeDocObject['doc.enum'] warning: received a enum named '%s' with no enum sources detected.",
+				enum[1]
+			)
+		)
+		print(
+			string.format(
+				"The enum annotation was found at %s:%d:%d",
+				init.location.file,
+				init.location.start[1],
+				init.location.start[2]
+			)
+		)
+
+		doc.kind = "alias"
+		doc.name = enum[1]
+		doc.meta = export.metaObject(source)
+		doc.infer = {
+			view = "any",
+			type = util.deepCopy(builtins["any"]),
+			optional = false,
+		}
+		doc.generics = {}
+
+		return doc
+	end
+
 	local fields = {}
 	for _, field in ipairs(bindSource or {}) do
 		local fieldType = export.makeInferObject[field.value.type](field.value)
