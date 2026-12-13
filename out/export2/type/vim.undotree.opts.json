@@ -1,171 +1,164 @@
 {
     "category": "type",
     "documentation": "",
-    "infer": {
-        "optional": false,
-        "type": {
-            "fields": [
-                {
-                    "documentation": " @inlinedoc\n\n Buffer to draw the tree into. If omitted, a new buffer is created.",
-                    "infer": {
-                        "optional": true,
-                        "type": {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        "view": "integer?"
-                    },
-                    "kind": "property",
-                    "location": {
-                        "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
-                        "finish": [
-                            282,
-                            25
-                        ],
-                        "start": [
-                            282,
-                            11
-                        ]
-                    },
-                    "meta": [
-                        "public"
-                    ],
-                    "name": "bufnr",
-                    "type": "doc.field"
+    "fields": [
+        {
+            "documentation": " @inlinedoc\n\n Buffer to draw the tree into. If omitted, a new buffer is created.",
+            "infer": {
+                "optional": true,
+                "type": {
+                    "kind": "builtin",
+                    "value": "integer"
                 },
-                {
-                    "documentation": "\n Vimscript command to create the window. Default value is \"30vnew\".\n Only used when {winid} is nil.",
-                    "infer": {
-                        "optional": true,
-                        "type": {
+                "view": "integer?"
+            },
+            "kind": "property",
+            "location": {
+                "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
+                "finish": [
+                    282,
+                    25
+                ],
+                "start": [
+                    282,
+                    11
+                ]
+            },
+            "meta": [
+                "public"
+            ],
+            "name": "bufnr",
+            "type": "doc.field"
+        },
+        {
+            "documentation": "\n Vimscript command to create the window. Default value is \"30vnew\".\n Only used when {winid} is nil.",
+            "infer": {
+                "optional": true,
+                "type": {
+                    "kind": "builtin",
+                    "value": "string"
+                },
+                "view": "string?"
+            },
+            "kind": "property",
+            "location": {
+                "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
+                "finish": [
+                    290,
+                    26
+                ],
+                "start": [
+                    290,
+                    11
+                ]
+            },
+            "meta": [
+                "public"
+            ],
+            "name": "command",
+            "type": "doc.field"
+        },
+        {
+            "documentation": "\n Title of the window. If a function, it accepts the buffer number of the\n source buffer as its only argument and should return a string.",
+            "infer": {
+                "optional": true,
+                "type": {
+                    "kind": "union",
+                    "types": [
+                        {
                             "kind": "builtin",
                             "value": "string"
                         },
-                        "view": "string?"
-                    },
-                    "kind": "property",
-                    "location": {
-                        "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
-                        "finish": [
-                            290,
-                            26
-                        ],
-                        "start": [
-                            290,
-                            11
-                        ]
-                    },
-                    "meta": [
-                        "public"
-                    ],
-                    "name": "command",
-                    "type": "doc.field"
-                },
-                {
-                    "documentation": "\n Title of the window. If a function, it accepts the buffer number of the\n source buffer as its only argument and should return a string.",
-                    "infer": {
-                        "optional": true,
-                        "type": {
-                            "kind": "union",
-                            "types": [
+                        {
+                            "arguments": [
                                 {
-                                    "kind": "builtin",
-                                    "value": "string"
-                                },
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "integer"
+                                        },
+                                        "view": "integer"
+                                    },
+                                    "name": "bufnr"
+                                }
+                            ],
+                            "generics": [],
+                            "kind": "function",
+                            "returns": [
                                 {
-                                    "arguments": [
-                                        {
-                                            "infer": {
-                                                "optional": false,
-                                                "type": {
+                                    "infer": {
+                                        "optional": false,
+                                        "type": {
+                                            "kind": "union",
+                                            "types": [
+                                                {
                                                     "kind": "builtin",
-                                                    "value": "integer"
+                                                    "value": "string"
                                                 },
-                                                "view": "integer"
-                                            },
-                                            "name": "bufnr"
-                                        }
-                                    ],
-                                    "generics": [],
-                                    "kind": "function",
-                                    "returns": [
-                                        {
-                                            "infer": {
-                                                "optional": false,
-                                                "type": {
-                                                    "kind": "union",
-                                                    "types": [
-                                                        {
-                                                            "kind": "builtin",
-                                                            "value": "string"
-                                                        },
-                                                        {
-                                                            "kind": "builtin",
-                                                            "value": "nil"
-                                                        }
-                                                    ]
-                                                },
-                                                "view": "string|nil"
-                                            },
-                                            "name": ""
-                                        }
-                                    ]
+                                                {
+                                                    "kind": "builtin",
+                                                    "value": "nil"
+                                                }
+                                            ]
+                                        },
+                                        "view": "string|nil"
+                                    },
+                                    "name": ""
                                 }
                             ]
-                        },
-                        "view": "(string|fun(bufnr: integer):string|nil)?"
-                    },
-                    "kind": "property",
-                    "location": {
-                        "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
-                        "finish": [
-                            294,
-                            56
-                        ],
-                        "start": [
-                            294,
-                            11
-                        ]
-                    },
-                    "meta": [
-                        "public"
-                    ],
-                    "name": "title",
-                    "type": "doc.field"
+                        }
+                    ]
                 },
-                {
-                    "documentation": "\n Window id to display the tree buffer in. If omitted, a new window is\n created with {command}.",
-                    "infer": {
-                        "optional": true,
-                        "type": {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        "view": "integer?"
-                    },
-                    "kind": "property",
-                    "location": {
-                        "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
-                        "finish": [
-                            286,
-                            25
-                        ],
-                        "start": [
-                            286,
-                            11
-                        ]
-                    },
-                    "meta": [
-                        "public"
-                    ],
-                    "name": "winid",
-                    "type": "doc.field"
-                }
+                "view": "(string|fun(bufnr: integer):string|nil)?"
+            },
+            "kind": "property",
+            "location": {
+                "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
+                "finish": [
+                    294,
+                    56
+                ],
+                "start": [
+                    294,
+                    11
+                ]
+            },
+            "meta": [
+                "public"
             ],
-            "kind": "table"
+            "name": "title",
+            "type": "doc.field"
         },
-        "view": "vim.undotree.opts"
-    },
+        {
+            "documentation": "\n Window id to display the tree buffer in. If omitted, a new window is\n created with {command}.",
+            "infer": {
+                "optional": true,
+                "type": {
+                    "kind": "builtin",
+                    "value": "integer"
+                },
+                "view": "integer?"
+            },
+            "kind": "property",
+            "location": {
+                "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",
+                "finish": [
+                    286,
+                    25
+                ],
+                "start": [
+                    286,
+                    11
+                ]
+            },
+            "meta": [
+                "public"
+            ],
+            "name": "winid",
+            "type": "doc.field"
+        }
+    ],
     "kind": "class",
     "location": {
         "file": "pack/dist/opt/nvim.undotree/lua/undotree.lua",

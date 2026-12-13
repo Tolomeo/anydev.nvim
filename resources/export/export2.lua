@@ -1165,23 +1165,7 @@ export.makeDocObject["doc.class"] = function(source, init)
 	doc.kind = "class"
 	doc.name = class[1]
 	doc.meta = export.metaObject(source)
-	doc.infer = {
-		optional = false,
-		view = class[1],
-		type = {
-			kind = "table",
-			fields = export.fieldsObject(source),
-		},
-	}
-
-	--[[ local extends = source.extends or source.value --doc.class or other
-	local field = source.field or source.method
-	obj.name = type(field) == "table" and field[1] or nil
-	obj.file = export.getLocalPath(guide.getUri(source))
-	obj.extends = extends and export.documentObject(extends, has_seen)
-	obj.async = vm.isAsync(source, true) and true or false
-	obj.deprecated = vm.getDeprecated(source) and true or false
-	obj.visible = vm.getVisibleType(source) ]]
+	doc.fields = export.fieldsObject(source)
 
 	return doc
 end
@@ -1204,12 +1188,6 @@ export.makeDocObject["doc.field"] = function(source, init)
 	end
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
-
-	--[[ doc.file = export.getLocalPath(guide.getUri(source))
-	doc.extends = source.extends and export.documentObject(source.extends, has_seen) --check if bug?
-	doc.async = vm.isAsync(source, true) and true or false --if vm.isAsync(set, true) then result.defines[#result.defines].extends['async'] = true end
-	doc.deprecated = vm.getDeprecated(source) and true or false --  if (depr and not depr.versions) the result.defines[#result.defines].extends['deprecated'] = true end
-	doc.visible = vm.getVisibleType(source) ]]
 
 	return doc
 end
