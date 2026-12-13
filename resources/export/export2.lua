@@ -962,6 +962,12 @@ export.makeDocObject["variable"] = function(source, init)
 	return util.tableMerge({ category = init.category }, export.documentObject(definition))
 end
 
+local types = {
+	["doc.class"] = true,
+	["doc.alias"] = true,
+	["doc.enum"] = true,
+}
+
 export.makeDocObject["type"] = function(source, init)
 	if isBuiltin(source) then
 		return nil
@@ -1003,47 +1009,32 @@ export.makeDocObject["type"] = function(source, init)
 
 	local definition = definitions[1]
 
-	if definition.type == "doc.class" then
-		-- print("doc.class", definition.class[1])
+	if types[definition.type] then
 		local doc = export.documentObject(definition)
-
-		if doc then
-			return util.tableMerge({ category = init.category }, doc)
-		end
-	elseif definition.type == "doc.alias" then
-		local doc = export.documentObject(definition)
-
-		if doc then
-			return util.tableMerge({ category = init.category }, doc)
-		end
-	elseif definition.type == "doc.enum" then
-		local doc = export.documentObject(definition)
-
-		if doc then
-			return util.tableMerge({ category = init.category }, doc)
-		end
-	elseif definition.type == "tablefield" then
-		--TODO: FILTER OUT IN gatherGlobals
-	else
-		print("unexpecteeeed", definition.type)
+		return doc and util.tableMerge({ category = init.category }, doc) or nil
 	end
+
+	print(
+		string.format("MakeDocObject['type] warning: received an unsupported definition of type '%s'", definition.type)
+	)
+	print(
+		string.format(
+			"The definition was found at %s:%d:%d",
+			init.location.file,
+			init.location.start and init.location.start[1] or -1,
+			init.location.start and init.location.start[2] or -1
+		)
+	)
+	print("The symbol will be skipped.")
 
 	return nil
 end
 
--- TODO: global types
 export.makeDocObject["global"] = function(source, init)
 	return export.makeDocObject[source.cate](source, init)
 end
 
 export.makeDocObject["setfield"] = function(source, init)
-	assert(source.field ~= nil, "Setfield source without field property")
-	assert(source.value ~= nil, "Setfield source without value property")
-
-	-- local extends = source.extends or source.value --doc.class or other
-	-- init.file = export.getLocalPath(guide.getUri(source))
-	-- init.extends = extends and export.documentObject(extends)
-
 	local doc = init
 
 	local field = source.field
@@ -1061,24 +1052,15 @@ export.makeDocObject["setfield"] = function(source, init)
 		return nil
 	end
 
-	-- debug = field[1] == "F"
-
-	if debug then
-		-- print(export.inspect(source))
-	end
-
 	doc.kind = "property"
 	doc.name = field[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ field, value })
 
-	-- debug = false
-
 	return doc
 end
 
 export.makeDocObject["getfield"] = function(source, init)
-	-- print(export.inspect(source))
 	print(
 		string.format(
 			"MakeDocObject['getfield'] warning: skipping '%s', found at %s:%d:%d",
@@ -1091,8 +1073,6 @@ export.makeDocObject["getfield"] = function(source, init)
 end
 
 export.makeDocObject["setmethod"] = function(source, init)
-	assert(source.method ~= nil, "ERROR: Setmethod source without method property")
-
 	local doc = init
 	local method = source.method
 
@@ -1171,9 +1151,6 @@ export.makeDocObject["doc.class"] = function(source, init)
 end
 
 export.makeDocObject["doc.field"] = function(source, init)
-	assert(source.field ~= nil, "ERROR: doc.field source missing field")
-	assert(source.extends ~= nil, "ERROR: doc.field source missing extends")
-
 	local doc = init
 
 	local field = source.field
@@ -1299,10 +1276,6 @@ function export.gatherGlobals()
 	local globals = { vm.getGlobal("variable", "vim") }
 	local typeGlobals = vm.getGlobals("type")
 
-	-- table.insert(globals, vm.getGlobals("type")[1])
-	--[[ for i = 1, 3, 1 do
-		table.insert(globals, typeGlobals[i])
-	end ]]
 	for _, typeGlobal in ipairs(typeGlobals) do
 		table.insert(globals, typeGlobal)
 	end
