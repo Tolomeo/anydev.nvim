@@ -107,11 +107,11 @@ function export.sortDoc(a, b)
 		return a.name < b.name
 	end
 
-	if a.location.file ~= b.location.file then
-		return a.location.file < b.location.file
+	if a.origin.location.file ~= b.origin.location.file then
+		return a.origin.location.file < b.origin.location.file
 	end
 
-	return export.positionOf(a.location.start) < export.positionOf(b.location.start)
+	return export.positionOf(a.origin.location.start) < export.positionOf(b.origin.location.start)
 end
 
 export.makeTypeObject = setmetatable({}, {
@@ -723,9 +723,9 @@ export.fieldsObject = function(source)
 				index,
 				string.format(
 					"%s:%d:%d",
-					duplicate.location.file,
-					duplicate.location.start[1],
-					duplicate.location.start[2]
+					duplicate.origin.location.file,
+					duplicate.origin.location.start[1],
+					duplicate.origin.location.start[2]
 				)
 			)
 		end
@@ -741,8 +741,8 @@ export.fieldsObject = function(source)
 end
 
 function export.documentObject(source)
-	local init = export.makeDocObject["INIT"](source)
-	return export.makeDocObject[init.type](source, init)
+	local origin = export.originOf(source)
+	return export.makeDocObject[origin.type](source, origin)
 end
 
 export.makeDocObject = setmetatable({}, {
@@ -753,7 +753,7 @@ export.makeDocObject = setmetatable({}, {
 	end,
 })
 
-export.makeDocObject["INIT"] = function(source)
+function export.originOf(source)
 	return {
 		category = source.cate,
 		type = source.type,
@@ -765,7 +765,7 @@ export.makeDocObject["INIT"] = function(source)
 	}
 end
 
-export.makeDocObject["variable"] = function(source, init)
+export.makeDocObject["variable"] = function(source, origin)
 	local definitions = vm.getDefs(source)
 
 	assert(
@@ -775,7 +775,7 @@ export.makeDocObject["variable"] = function(source, init)
 
 	local definition = definitions[1]
 
-	return util.tableMerge({ category = init.category }, export.documentObject(definition))
+	return util.tableMerge({ category = origin.category }, export.documentObject(definition))
 end
 
 local types = {
@@ -784,7 +784,7 @@ local types = {
 	["doc.enum"] = true,
 }
 
-export.makeDocObject["type"] = function(source, init)
+export.makeDocObject["type"] = function(source, origin)
 	if isBuiltin(source) then
 		return nil
 	end
@@ -799,9 +799,9 @@ export.makeDocObject["type"] = function(source, init)
 		print(
 			string.format(
 				"%s:%d:%d",
-				init.location.file,
-				init.location.start and init.location.start[1] or -1,
-				init.location.start and init.location.start[2] or -1
+				origin.location.file,
+				origin.location.start and origin.location.start[1] or -1,
+				origin.location.start and origin.location.start[2] or -1
 			)
 		)
 		print("The symbol will be skipped.")
@@ -809,7 +809,7 @@ export.makeDocObject["type"] = function(source, init)
 	elseif #definitions > 1 then
 		print(string.format("MakeDocObject['type'] warning: received source with %s definitions.", #definitions))
 		for index, definition in ipairs(definitions) do
-			local duplicate = export.makeDocObject["INIT"](definition)
+			local duplicate = export.originOf(definition)
 			print(
 				index,
 				string.format(
@@ -827,7 +827,7 @@ export.makeDocObject["type"] = function(source, init)
 
 	if types[definition.type] then
 		local doc = export.documentObject(definition)
-		return doc and util.tableMerge({ category = init.category }, doc) or nil
+		return doc and util.tableMerge({ category = origin.category }, doc) or nil
 	end
 
 	print(
@@ -836,9 +836,9 @@ export.makeDocObject["type"] = function(source, init)
 	print(
 		string.format(
 			"The definition was found at %s:%d:%d",
-			init.location.file,
-			init.location.start and init.location.start[1] or -1,
-			init.location.start and init.location.start[2] or -1
+			origin.location.file,
+			origin.location.start and origin.location.start[1] or -1,
+			origin.location.start and origin.location.start[2] or -1
 		)
 	)
 	print("The symbol will be skipped.")
@@ -846,12 +846,14 @@ export.makeDocObject["type"] = function(source, init)
 	return nil
 end
 
-export.makeDocObject["global"] = function(source, init)
-	return export.makeDocObject[source.cate](source, init)
+export.makeDocObject["global"] = function(source, origin)
+	return export.makeDocObject[source.cate](source, origin)
 end
 
-export.makeDocObject["setfield"] = function(source, init)
-	local doc = init
+export.makeDocObject["setfield"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
 
 	local field = source.field
 	local value = source.value
@@ -860,9 +862,9 @@ export.makeDocObject["setfield"] = function(source, init)
 		print(
 			string.format(
 				"MakeDocObject['setfield'] warning: skipping '__index' metamethod, found at '%s:%d:%d'",
-				init.location.file,
-				init.location.start[1],
-				init.location.start[2]
+				origin.location.file,
+				origin.location.start[1],
+				origin.location.start[2]
 			)
 		)
 		return nil
@@ -877,20 +879,23 @@ export.makeDocObject["setfield"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["getfield"] = function(source, init)
+export.makeDocObject["getfield"] = function(source, origin)
 	print(
 		string.format(
 			"MakeDocObject['getfield'] warning: skipping '%s', found at %s:%d:%d",
 			source._variableNode.id,
-			init.location.file,
-			init.location.start[1],
-			init.location.start[2]
+			origin.location.file,
+			origin.location.start[1],
+			origin.location.start[2]
 		)
 	)
 end
 
-export.makeDocObject["setmethod"] = function(source, init)
-	local doc = init
+export.makeDocObject["setmethod"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local method = source.method
 
 	doc.kind = "property"
@@ -902,8 +907,11 @@ export.makeDocObject["setmethod"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["setindex"] = function(source, init)
-	local doc = init
+export.makeDocObject["setindex"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local index = source.index
 	local value = source.value
 
@@ -921,8 +929,10 @@ export.makeDocObject["setindex"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["tablefield"] = function(source, init)
-	local doc = init
+export.makeDocObject["tablefield"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
 
 	local field = source.field
 	local value = source.value
@@ -936,8 +946,11 @@ export.makeDocObject["tablefield"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["tableindex"] = function(source, init)
-	local doc = init
+export.makeDocObject["tableindex"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local index = source.index
 	local value = source.value
 
@@ -956,8 +969,11 @@ export.makeDocObject["tableindex"] = function(source, init)
 end
 
 --TODO: extends (parents)
-export.makeDocObject["doc.class"] = function(source, init)
-	local doc = init
+export.makeDocObject["doc.class"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local class = source.class
 
 	doc.kind = "class"
@@ -969,8 +985,10 @@ export.makeDocObject["doc.class"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["doc.field"] = function(source, init)
-	local doc = init
+export.makeDocObject["doc.field"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
 
 	local field = source.field
 	local extends = source.extends
@@ -990,8 +1008,11 @@ export.makeDocObject["doc.field"] = function(source, init)
 end
 
 --TODO: GENERIC constraints
-export.makeDocObject["doc.alias"] = function(source, init)
-	local doc = init
+export.makeDocObject["doc.alias"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local alias = source.alias
 	local extends = source.extends
 	local signs = source.signs or {}
@@ -1011,8 +1032,11 @@ export.makeDocObject["doc.alias"] = function(source, init)
 	return doc
 end
 
-export.makeDocObject["doc.enum"] = function(source, init)
-	local doc = init
+export.makeDocObject["doc.enum"] = function(source, origin)
+	local doc = {
+		origin = origin,
+	}
+
 	local enum = source.enum
 	local bindSource = source.bindSource
 
@@ -1029,9 +1053,9 @@ export.makeDocObject["doc.enum"] = function(source, init)
 		print(
 			string.format(
 				"The enum annotation was found at %s:%d:%d",
-				init.location.file,
-				init.location.start[1],
-				init.location.start[2]
+				origin.location.file,
+				origin.location.start[1],
+				origin.location.start[2]
 			)
 		)
 

@@ -56,22 +56,24 @@
                         "view": "function"
                     },
                     "kind": "property",
-                    "location": {
-                        "file": "lua/vim/_meta/json.lua",
-                        "finish": [
-                            59,
-                            24
-                        ],
-                        "start": [
-                            59,
-                            9
-                        ]
-                    },
                     "meta": [
                         "public"
                     ],
                     "name": "decode",
-                    "type": "setfield"
+                    "origin": {
+                        "location": {
+                            "file": "lua/vim/_meta/json.lua",
+                            "finish": [
+                                59,
+                                24
+                            ],
+                            "start": [
+                                59,
+                                9
+                            ]
+                        },
+                        "type": "setfield"
+                    }
                 },
                 {
                     "documentation": " Encodes (or \"packs\") a Lua object to stringified JSON.\n\n Example: Implement a basic 'formatexpr' for JSON, so |gq| with a motion formats JSON in\n a buffer. (The motion must operate on a valid JSON object.)\n\n ```lua\n function _G.fmt_json()\n   local indent = vim.bo.expandtab and (' '):rep(vim.o.shiftwidth) or '\\t'\n   local lines = vim.api.nvim_buf_get_lines(0, vim.v.lnum - 1, vim.v.lnum + vim.v.count - 1, true)\n   local o = vim.json.decode(table.concat(lines, '\\n'))\n   local stringified = vim.json.encode(o, { indent = indent, sort_keys = true })\n   lines = vim.split(stringified, '\\n')\n   vim.api.nvim_buf_set_lines(0, vim.v.lnum - 1, vim.v.count, true, lines)\n end\n vim.o.formatexpr = 'v:lua.fmt_json()'\n ```",
@@ -125,22 +127,24 @@
                         "view": "function"
                     },
                     "kind": "property",
-                    "location": {
-                        "file": "lua/vim/_meta/json.lua",
-                        "finish": [
-                            81,
-                            24
-                        ],
-                        "start": [
-                            81,
-                            9
-                        ]
-                    },
                     "meta": [
                         "public"
                     ],
                     "name": "encode",
-                    "type": "setfield"
+                    "origin": {
+                        "location": {
+                            "file": "lua/vim/_meta/json.lua",
+                            "finish": [
+                                81,
+                                24
+                            ],
+                            "start": [
+                                81,
+                                9
+                            ]
+                        },
+                        "type": "setfield"
+                    }
                 }
             ],
             "kind": "table"
@@ -148,20 +152,22 @@
         "view": "table"
     },
     "kind": "property",
-    "location": {
-        "file": "lua/vim/_meta/json.lua",
-        "finish": [
-            5,
-            8
-        ],
-        "start": [
-            5,
-            0
-        ]
-    },
     "meta": [
         "public"
     ],
     "name": "json",
-    "type": "setfield"
+    "origin": {
+        "location": {
+            "file": "lua/vim/_meta/json.lua",
+            "finish": [
+                5,
+                8
+            ],
+            "start": [
+                5,
+                0
+            ]
+        },
+        "type": "setfield"
+    }
 }

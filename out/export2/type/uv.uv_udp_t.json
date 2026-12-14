@@ -102,23 +102,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2691,
-                    22
-                ],
-                "start": [
-                    2691,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "bind",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2691,
+                        22
+                    ],
+                    "start": [
+                        2691,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Request handle to be closed. `callback` will be called asynchronously after this\n call. This MUST be called on each handle before memory is released.\n\n Handles that wrap file descriptors are closed immediately but `callback` will\n still be deferred to the next iteration of the event loop. It gives you a chance\n to free up any resources associated with the handle.\n\n In-progress requests, like `uv_connect_t` or `uv_write_t`, are cancelled and\n have their callbacks called asynchronously with `ECANCELED`.",
@@ -161,23 +163,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    599,
-                    26
-                ],
-                "start": [
-                    599,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "close",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        599,
+                        26
+                    ],
+                    "start": [
+                        599,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Associate the UDP handle to a remote address and port, so every message sent by\n this handle is automatically sent to that destination. Calling this function\n with a NULL addr disconnects the handle. Trying to call `uv.udp_connect()` on an\n already connected handle will result in an `EISCONN` error. Trying to disconnect\n a handle that is not connected will return an `ENOTCONN` error.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -267,23 +271,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    3042,
-                    25
-                ],
-                "start": [
-                    3042,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "connect",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        3042,
+                        25
+                    ],
+                    "start": [
+                        3042,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Gets the platform dependent file descriptor equivalent.\n\n The following handles are supported: TCP, pipes, TTY, UDP and poll. Passing any\n other handle type will fail with `EINVAL`.\n\n If a handle doesn't have an attached file descriptor yet or the handle itself\n has been closed, this function will return `EBADF`.\n **Warning**:\n Be very careful when using this function. libuv assumes it's in\n control of the file descriptor so any change to it may lead to malfunction.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -349,23 +355,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    727,
-                    27
-                ],
-                "start": [
-                    727,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "fileno",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        727,
+                        27
+                    ],
+                    "start": [
+                        727,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns the handle's send queue count.",
@@ -407,23 +415,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2569,
-                    38
-                ],
-                "start": [
-                    2569,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "get_send_queue_count",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2569,
+                        38
+                    ],
+                    "start": [
+                        2569,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns the handle's send queue size.",
@@ -465,23 +475,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2560,
-                    37
-                ],
-                "start": [
-                    2560,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "get_send_queue_size",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2560,
+                        37
+                    ],
+                    "start": [
+                        2560,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns the name of the struct for a given handle (e.g. `\"pipe\"` for `uv_pipe_t`)\n and the libuv enum integer for the handle's type (`uv_handle_type`).",
@@ -535,23 +547,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    740,
-                    29
-                ],
-                "start": [
-                    740,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "get_type",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        740,
+                        29
+                    ],
+                    "start": [
+                        740,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Get the remote IP and port of the UDP handle on connected UDP handles.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -617,23 +631,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2717,
-                    29
-                ],
-                "start": [
-                    2717,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "getpeername",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2717,
+                        29
+                    ],
+                    "start": [
+                        2717,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Get the local IP and port of the UDP handle.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -699,23 +715,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2704,
-                    29
-                ],
-                "start": [
-                    2704,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "getsockname",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2704,
+                        29
+                    ],
+                    "start": [
+                        2704,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns `true` if the handle referenced, `false` if not.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -781,23 +799,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    630,
-                    28
-                ],
-                "start": [
-                    630,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "has_ref",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        630,
+                        28
+                    ],
+                    "start": [
+                        630,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns `true` if the handle is active, `false` if it's inactive. What \"active”\n means depends on the type of handle:\n\n   - A [`uv_async_t`][] handle is always active and cannot be deactivated, except\n   by closing it with `uv.close()`.\n\n   - A [`uv_pipe_t`][], [`uv_tcp_t`][], [`uv_udp_t`][], etc. handle - basically\n   any handle that deals with I/O - is active when it is doing something that\n   involves I/O, like reading, writing, connecting, accepting new connections,\n   etc.\n\n   - A [`uv_check_t`][], [`uv_idle_t`][], [`uv_timer_t`][], etc. handle is active\n   when it has been started with a call to `uv.check_start()`, `uv.idle_start()`,\n   `uv.timer_start()` etc. until it has been stopped with a call to its\n   respective stop function.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -863,23 +883,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    555,
-                    30
-                ],
-                "start": [
-                    555,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "is_active",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        555,
+                        30
+                    ],
+                    "start": [
+                        555,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Returns `true` if the handle is closing or closed, `false` otherwise.\n **Note**:\n This function should only be used between the initialization of the\n handle and the arrival of the close callback.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -945,23 +967,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    574,
-                    31
-                ],
-                "start": [
-                    574,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "is_closing",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        574,
+                        31
+                    ],
+                    "start": [
+                        574,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Opens an existing file descriptor or Windows SOCKET as a UDP handle.\n\n Unix only: The only requirement of the sock argument is that it follows the\n datagram contract (works in unconnected mode, supports sendmsg()/recvmsg(),\n etc). In other words, other datagram-type sockets like raw sockets or netlink\n sockets can also be passed to this function.\n\n The file descriptor is set to non-blocking mode.\n\n Note: The passed file descriptor or SOCKET is not checked for its type, but\n it's required that it represents a valid datagram socket.\n **Note**:\n `flags` is only supported with Libuv >= 1.52.0.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1087,23 +1111,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2610,
-                    22
-                ],
-                "start": [
-                    2610,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "open",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2610,
+                        22
+                    ],
+                    "start": [
+                        2610,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Gets or sets the size of the receive buffer that the operating system uses for\n the socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1181,23 +1207,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    696,
-                    37
-                ],
-                "start": [
-                    696,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "recv_buffer_size",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        696,
+                        37
+                    ],
+                    "start": [
+                        696,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Prepare for receiving data. If the socket has not previously been bound with\n `uv.udp_bind()` it is bound to `0.0.0.0` (the \"all interfaces\" IPv4 address)\n and a random port number.\n\n See [Constants][] for supported address `family` output values.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1275,23 +1303,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    3004,
-                    28
-                ],
-                "start": [
-                    3004,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "recv_start",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        3004,
+                        28
+                    ],
+                    "start": [
+                        3004,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Stop listening for incoming datagrams.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1357,23 +1387,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    3017,
-                    27
-                ],
-                "start": [
-                    3017,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "recv_stop",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        3017,
+                        27
+                    ],
+                    "start": [
+                        3017,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Reference the given handle. References are idempotent, that is, if a handle is\n already referenced calling this function again will have no effect.",
@@ -1402,23 +1434,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    608,
-                    24
-                ],
-                "start": [
-                    608,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "ref",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        608,
+                        24
+                    ],
+                    "start": [
+                        608,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Send data over the UDP socket. If the socket has not previously been bound\n with `uv.udp_bind()` it will be bound to `0.0.0.0` (the \"all interfaces\" IPv4\n address) and a random port number.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1546,23 +1580,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2875,
-                    22
-                ],
-                "start": [
-                    2875,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "send",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2875,
+                        22
+                    ],
+                    "start": [
+                        2875,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Gets or sets the size of the send buffer that the operating system uses for the\n socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1640,23 +1676,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    663,
-                    37
-                ],
-                "start": [
-                    663,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "send_buffer_size",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        663,
+                        37
+                    ],
+                    "start": [
+                        663,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set broadcast on or off.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1734,23 +1772,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2831,
-                    31
-                ],
-                "start": [
-                    2831,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_broadcast",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2831,
+                        31
+                    ],
+                    "start": [
+                        2831,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set membership for a multicast address. `multicast_addr` is multicast address to\n set membership for. `interface_addr` is interface address. `membership` can be\n the string `\"leave\"` or `\"join\"`.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1852,23 +1892,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2740,
-                    32
-                ],
-                "start": [
-                    2740,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_membership",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2740,
+                        32
+                    ],
+                    "start": [
+                        2740,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set the multicast interface to send or receive data on.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -1946,23 +1988,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2816,
-                    41
-                ],
-                "start": [
-                    2816,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_multicast_interface",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2816,
+                        41
+                    ],
+                    "start": [
+                        2816,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set IP multicast loop flag. Makes multicast packets loop back to local\n sockets.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2040,23 +2084,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2782,
-                    36
-                ],
-                "start": [
-                    2782,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_multicast_loop",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2782,
+                        36
+                    ],
+                    "start": [
+                        2782,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set the multicast ttl.\n\n `ttl` is an integer 1 through 255.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2134,23 +2180,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2801,
-                    35
-                ],
-                "start": [
-                    2801,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_multicast_ttl",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2801,
+                        35
+                    ],
+                    "start": [
+                        2801,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set membership for a source-specific multicast group. `multicast_addr` is multicast\n address to set membership for. `interface_addr` is interface address. `source_addr`\n is source address. `membership` can be the string `\"leave\"` or `\"join\"`.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2264,23 +2312,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2765,
-                    39
-                ],
-                "start": [
-                    2765,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_source_membership",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2765,
+                        39
+                    ],
+                    "start": [
+                        2765,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Set the time to live.\n\n `ttl` is an integer 1 through 255.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2358,23 +2408,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2850,
-                    25
-                ],
-                "start": [
-                    2850,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "set_ttl",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2850,
+                        25
+                    ],
+                    "start": [
+                        2850,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Same as `uv.udp_send()`, but won't queue a send request if it can't be\n completed immediately.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2476,23 +2528,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2896,
-                    26
-                ],
-                "start": [
-                    2896,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "try_send",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2896,
+                        26
+                    ],
+                    "start": [
+                        2896,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Like `uv.udp_try_send()`, but can send multiple datagrams.\n Lightweight abstraction around `sendmmsg(2)`, with a `sendmsg(2)` fallback loop\n for platforms that do not support the former. The `udp` handle must be fully\n initialized, either from a `uv.udp_bind` call, another call that will bind\n automatically (`udp_send`, `udp_try_send`, etc), or from `uv.udp_connect`.\n\n `messages` should be an array-like table, where `addr` must be specified\n if the `udp` has not been connected via `udp_connect`. Otherwise, `addr`\n must be `nil`.\n\n `flags` is reserved for future extension and must currently be `nil` or `0` or\n `{}`.\n\n Returns the number of messages sent successfully. An error will only be returned\n if the first datagram failed to be sent.\n Example\n ```lua\n -- If client:connect(...) was not called\n local addr = { ip = \"127.0.0.1\", port = 1234 }\n client:try_send2({\n   { data = \"Message 1\", addr = addr },\n   { data = \"Message 2\", addr = addr },\n })\n\n -- If client:connect(...) was called\n client:try_send2({\n   { data = \"Message 1\" },\n   { data = \"Message 2\" },\n })\n ```\n\n```lua\nflags:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
@@ -2670,23 +2724,25 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    2973,
-                    27
-                ],
-                "start": [
-                    2973,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "try_send2",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        2973,
+                        27
+                    ],
+                    "start": [
+                        2973,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         },
         {
             "documentation": " Un-reference the given handle. References are idempotent, that is, if a handle\n is not referenced calling this function again will have no effect.",
@@ -2715,40 +2771,44 @@
                 "view": "function"
             },
             "kind": "property",
-            "location": {
-                "file": "lua/uv/_meta.lua",
-                "finish": [
-                    617,
-                    26
-                ],
-                "start": [
-                    617,
-                    9
-                ]
-            },
             "meta": [
                 "method",
                 "public"
             ],
             "name": "unref",
-            "type": "setmethod"
+            "origin": {
+                "location": {
+                    "file": "lua/uv/_meta.lua",
+                    "finish": [
+                        617,
+                        26
+                    ],
+                    "start": [
+                        617,
+                        9
+                    ]
+                },
+                "type": "setmethod"
+            }
         }
     ],
     "kind": "class",
-    "location": {
-        "file": "lua/uv/_meta.lua",
-        "finish": [
-            2530,
-            39
-        ],
-        "start": [
-            2530,
-            11
-        ]
-    },
     "meta": [
         "public"
     ],
     "name": "uv.uv_udp_t",
-    "type": "doc.class"
+    "origin": {
+        "location": {
+            "file": "lua/uv/_meta.lua",
+            "finish": [
+                2530,
+                39
+            ],
+            "start": [
+                2530,
+                11
+            ]
+        },
+        "type": "doc.class"
+    }
 }
