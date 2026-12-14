@@ -97,6 +97,11 @@ function export.positionOf(rowcol)
 	return type(rowcol) == "table" and guide.positionOf(rowcol[1], rowcol[2]) or -1
 end
 
+function export.documentationOf(source)
+	local ok, desc = pcall(getDesc, source)
+	return ok and desc or ""
+end
+
 function export.sortDoc(a, b)
 	if a.name ~= b.name then
 		return a.name < b.name
@@ -740,8 +745,6 @@ function export.documentObject(source)
 	return export.makeDocObject[init.type](source, init)
 end
 
--- export.objTypes = {}
-
 export.makeDocObject = setmetatable({}, {
 	__index = function(t, k)
 		return function()
@@ -751,12 +754,9 @@ export.makeDocObject = setmetatable({}, {
 })
 
 export.makeDocObject["INIT"] = function(source)
-	local ok, desc = pcall(getDesc, source)
-
 	return {
 		category = source.cate,
 		type = source.type,
-		documentation = ok and desc or "",
 		location = {
 			file = export.getLocalPath(guide.getUri(source)),
 			start = source.start and { guide.rowColOf(source.start) },
@@ -869,6 +869,7 @@ export.makeDocObject["setfield"] = function(source, init)
 	end
 
 	doc.kind = "property"
+	doc.documentation = export.documentationOf(source)
 	doc.name = field[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ field, value })
@@ -893,6 +894,7 @@ export.makeDocObject["setmethod"] = function(source, init)
 	local method = source.method
 
 	doc.kind = "property"
+	doc.documentation = export.documentationOf(source)
 	doc.name = method[1]
 	doc.meta = export.metaObject(source, { "method" })
 	doc.infer = export.inferObject({ method })
@@ -911,6 +913,7 @@ export.makeDocObject["setindex"] = function(source, init)
 	else
 		doc.kind = "index"
 	end
+	doc.documentation = export.documentationOf(source)
 	doc.name = index[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ value })
@@ -921,13 +924,11 @@ end
 export.makeDocObject["tablefield"] = function(source, init)
 	local doc = init
 
-	assert(source.field ~= nil, "Tablefield source without field property")
-	assert(source.value ~= nil, "Tablefield source without value property")
-
 	local field = source.field
 	local value = source.value
 
 	doc.kind = "property"
+	doc.documentation = export.documentationOf(source)
 	doc.name = field[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ field, value })
@@ -946,6 +947,7 @@ export.makeDocObject["tableindex"] = function(source, init)
 	else
 		doc.kind = "index"
 	end
+	doc.documentation = export.documentationOf(source)
 	doc.name = index[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ index, value })
@@ -959,6 +961,7 @@ export.makeDocObject["doc.class"] = function(source, init)
 	local class = source.class
 
 	doc.kind = "class"
+	doc.documentation = export.documentationOf(source)
 	doc.name = class[1]
 	doc.meta = export.metaObject(source)
 	doc.fields = export.fieldsObject(source)
@@ -979,6 +982,7 @@ export.makeDocObject["doc.field"] = function(source, init)
 		doc.kind = "index"
 		doc.name = ("%s"):format(vm.getInfer(field):view(ws.rootUri))
 	end
+	doc.documentation = export.documentationOf(source)
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
 
@@ -998,6 +1002,7 @@ export.makeDocObject["doc.alias"] = function(source, init)
 	end
 
 	doc.kind = "alias"
+	doc.documentation = export.documentationOf(source)
 	doc.name = alias[1]
 	doc.meta = export.metaObject(source)
 	doc.infer = export.inferObject({ extends })
@@ -1031,6 +1036,7 @@ export.makeDocObject["doc.enum"] = function(source, init)
 		)
 
 		doc.kind = "alias"
+		doc.documentation = export.documentationOf(source)
 		doc.name = enum[1]
 		doc.meta = export.metaObject(source)
 		doc.infer = {
@@ -1075,6 +1081,7 @@ export.makeDocObject["doc.enum"] = function(source, init)
 	end
 
 	doc.kind = "enum"
+	doc.documentation = export.documentationOf(source)
 	doc.name = enum[1]
 	doc.meta = export.metaObject(source)
 	doc.fields = fields
