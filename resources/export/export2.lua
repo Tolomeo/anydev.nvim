@@ -345,8 +345,10 @@ export.makeInferObject["function"] = function(source, uri)
 	if docs then
 		for _, doc in ipairs(docs) do
 			if doc.type == "doc.overload" then
-				local overload = export.makeInferObject[doc.overload.type](doc.overload, uri)
-				table.insert(overloads, overload)
+				local documentation = doc.comment and getDesc(doc.comment) or ""
+				local overloadType = export.makeInferObject[doc.overload.type](doc.overload, uri)
+
+				table.insert(overloads, { documentation = documentation, type = overloadType })
 			end
 		end
 	end
@@ -621,10 +623,6 @@ function export.inferObject(sources, resolveType)
 		end
 
 		if #types == 1 then
-			if types[1].type then
-				-- print(export.inspect(types[1]))
-				print(export.inspect(types[1]))
-			end
 			return { view = view, type = types[1], optional = optional }, infer, source
 		elseif #types > 1 then
 			return { view = view, type = { kind = "union", types = types }, optional = optional }, infer, source
