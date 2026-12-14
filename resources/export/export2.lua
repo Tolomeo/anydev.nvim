@@ -1145,18 +1145,17 @@ export.serializeAndExport = function(docs, outputDir)
 	local old_jsonb_supportSparseArray = jsonb.supportSparseArray
 	jsonb.supportSparseArray = true
 
-	local exportPath = outputDir
 	local variablesPath = outputDir
 	local typesPath = outputDir .. "/type"
 
 	--export all docs  to json
 
-	local jsonPath = exportPath .. "/doc.json"
+	--[[ local jsonPath = outputDir .. "/doc.json"
 	local ok, err = util.saveFile(jsonPath, jsonb.beautify(docs))
 
 	if not ok then
 		return false, { jsonPath }, { err }
-	end
+	end ]]
 
 	--export variable docs to json
 
