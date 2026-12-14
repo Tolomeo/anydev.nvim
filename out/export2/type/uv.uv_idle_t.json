@@ -1,5 +1,4 @@
 {
-    "category": "type",
     "documentation": " # `uv_idle_t` - Idle handle\n\n > [`uv_handle_t`][] functions also apply.\n\n Idle handles will run the given callback once per loop iteration, right before\n the [`uv_prepare_t`][] handles.\n\n **Note**: The notable difference with prepare handles is that when there are\n active idle handles, the loop will perform a zero timeout poll instead of\n blocking for I/O.\n\n **Warning**: Despite the name, idle handles will get their callbacks called on\n every loop iteration, not when the loop is actually \"idle\".\n\n ```lua\n local idle = uv.new_idle()\n idle:start(function()\n   print(\"Before I/O polling, no blocking\")\n end)\n ```",
     "fields": [
         {

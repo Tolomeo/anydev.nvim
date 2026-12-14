@@ -1,5 +1,4 @@
 {
-    "category": "type",
     "documentation": " # `uv_pipe_t` - Pipe handle\n\n > [`uv_handle_t`][] and [`uv_stream_t`][] functions also apply.\n\n Pipe handles provide an abstraction over local domain sockets on Unix and named pipes on Windows.\n\n ```lua\n local pipe = uv.new_pipe(false)\n\n pipe:bind('/tmp/sock.test')\n\n pipe:listen(128, function()\n   local client = uv.new_pipe(false)\n   pipe:accept(client)\n   client:write(\"hello!\\n\")\n   client:close()\n end)\n ```",
     "fields": [
         {

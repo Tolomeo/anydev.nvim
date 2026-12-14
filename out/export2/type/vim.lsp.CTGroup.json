@@ -1,5 +1,4 @@
 {
-    "category": "type",
     "documentation": " LSP has 3 different sync modes:\n   - None (Servers will read the files themselves when needed)\n   - Full (Client sends the full buffer content on updates)\n   - Incremental (Client sends only the changed parts)\n\n Changes are tracked per buffer.\n A buffer can have multiple clients attached and each client needs to send the changes\n To minimize the amount of changesets to compute, computation is grouped:\n\n   None: One group for all clients\n   Full: One group for all clients\n   Incremental: One group per `position_encoding`\n\n Sending changes can be debounced per buffer. To simplify the implementation the\n smallest debounce interval is used and we don't group clients by different intervals.\n",
     "fields": [
         {

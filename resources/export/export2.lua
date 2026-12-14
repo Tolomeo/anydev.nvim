@@ -775,7 +775,8 @@ export.makeDocObject["variable"] = function(source, origin)
 
 	local definition = definitions[1]
 
-	return util.tableMerge({ category = origin.category }, export.documentObject(definition))
+	local doc = export.documentObject(definition)
+	return util.tableMerge(doc, { kind = origin.category })
 end
 
 local types = {
@@ -826,8 +827,7 @@ export.makeDocObject["type"] = function(source, origin)
 	local definition = definitions[1]
 
 	if types[definition.type] then
-		local doc = export.documentObject(definition)
-		return doc and util.tableMerge({ category = origin.category }, doc) or nil
+		return export.documentObject(definition)
 	end
 
 	print(
@@ -1192,7 +1192,7 @@ export.serializeAndExport = function(docs, outputDir)
 	local variableJsons = {}
 	for i = 1, #docs do
 		local doc = docs[i]
-		if doc.category == "variable" then
+		if doc.kind == "variable" then
 			for _, jsonDoc in ipairs(getJsonDocs(doc)) do
 				table.insert(variableJsons, jsonDoc)
 			end
@@ -1215,7 +1215,7 @@ export.serializeAndExport = function(docs, outputDir)
 
 	for i = 1, #docs do
 		local doc = docs[i]
-		if doc.category == "type" then
+		if doc.kind == "class" or doc.kind == "alias" or doc.kind == "enum" then
 			table.insert(typeDocs, doc)
 		end
 	end

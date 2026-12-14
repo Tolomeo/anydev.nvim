@@ -1,5 +1,4 @@
 {
-    "category": "type",
     "documentation": " Represents a range. Call `vim.range()` to create a new range.\n\n A range contains a start and end position (see |vim.Pos|). The end position is exclusive.\n Positions must have the same optional fields.\n\n May include optional fields that enable additional capabilities, such as format conversions.\n\n Example:\n ```lua\n local pos1 = vim.pos(0, 3, 5)\n local pos2 = vim.pos(0, 4, 0)\n\n -- Create a range from two positions.\n local range1 = vim.range(pos1, pos2)\n -- Or create a range from four integers representing start and end positions.\n local range2 = vim.range(0, 3, 5, 4, 0)\n\n -- Because `vim.Range` is end exclusive, `range1` and `range2` both represent\n -- a range starting at the row 3, column 5 and ending at where the row 3 ends\n -- (including the newline at the end of line 3).\n\n -- Operators are overloaded for comparing two `vim.Pos` objects.\n if range1 == range2 then\n   print(\"range1 and range2 are the same range\")\n end\n ```\n",
     "fields": [
         {

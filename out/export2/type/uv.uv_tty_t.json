@@ -1,5 +1,4 @@
 {
-    "category": "type",
     "documentation": " # `uv_tty_t` - TTY handle\n\n > [`uv_handle_t`][] and [`uv_stream_t`][] functions also apply.\n\n TTY handles represent a stream for the console.\n\n ```lua\n -- Simple echo program\n local stdin = uv.new_tty(0, true)\n local stdout = uv.new_tty(1, false)\n\n stdin:read_start(function (err, data)\n   assert(not err, err)\n   if data then\n     stdout:write(data)\n   else\n     stdin:close()\n     stdout:close()\n   end\n end)\n ```",
     "fields": [
         {
