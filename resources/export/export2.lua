@@ -109,7 +109,7 @@ function export.sortDoc(a, b)
 	return export.positionOf(a.location.start) < export.positionOf(b.location.start)
 end
 
-export.makeInferObject = setmetatable({}, {
+export.makeTypeObject = setmetatable({}, {
 	__index = function(_, k)
 		return function()
 			print('MakeInferObject error: no type "' .. k .. '"')
@@ -174,31 +174,31 @@ local builtins = {
 	["function"] = { kind = "builtin", value = "function" },
 }
 
-export.makeInferObject["nil"] = function(source)
+export.makeTypeObject["nil"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["any"] = function(source)
+export.makeTypeObject["any"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["boolean"] = function(source)
+export.makeTypeObject["boolean"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["string"] = function(source)
+export.makeTypeObject["string"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["number"] = function(source)
+export.makeTypeObject["number"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["integer"] = function(source)
+export.makeTypeObject["integer"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
 
-export.makeInferObject["global"] = function(source)
+export.makeTypeObject["global"] = function(source)
 	if source.cate ~= "type" then
 		error("ERROR: trying to extract the type from a value is not supported")
 	end
@@ -213,7 +213,7 @@ export.makeInferObject["global"] = function(source)
 	end
 end
 
-export.makeInferObject["table"] = function(source, uri)
+export.makeTypeObject["table"] = function(source, uri)
 	local docs = source.bindDocs
 
 	if docs then
@@ -275,7 +275,7 @@ export.makeInferObject["table"] = function(source, uri)
 	return util.deepCopy(builtins["table"])
 end
 
-export.makeInferObject["function"] = function(source, uri)
+export.makeTypeObject["function"] = function(source, uri)
 	-- TODO: what is this?
 	--[[ local parent = source.parent
 		if guide.isAssign(parent) then
@@ -346,7 +346,7 @@ export.makeInferObject["function"] = function(source, uri)
 		for _, doc in ipairs(docs) do
 			if doc.type == "doc.overload" then
 				local documentation = doc.comment and getDesc(doc.comment) or ""
-				local overloadType = export.makeInferObject[doc.overload.type](doc.overload, uri)
+				local overloadType = export.makeTypeObject[doc.overload.type](doc.overload, uri)
 
 				table.insert(overloads, { documentation = documentation, type = overloadType })
 			end
@@ -362,10 +362,10 @@ export.makeInferObject["function"] = function(source, uri)
 	}
 end
 
-export.makeInferObject["doc.type"] = function(source, uri)
+export.makeTypeObject["doc.type"] = function(source, uri)
 	local types = {}
 	for _, type_ in ipairs(source.types) do
-		types[#types + 1] = export.makeInferObject[type_.type](type_, uri)
+		types[#types + 1] = export.makeTypeObject[type_.type](type_, uri)
 	end
 
 	if #types == 1 then
@@ -378,7 +378,7 @@ export.makeInferObject["doc.type"] = function(source, uri)
 	end
 end
 
-export.makeInferObject["doc.type.name"] = function(source, uri)
+export.makeTypeObject["doc.type.name"] = function(source, uri)
 	--[[ local generics = {}
 
 	for i, sign in ipairs(source.signs or {}) do
@@ -397,19 +397,19 @@ export.makeInferObject["doc.type.name"] = function(source, uri)
 	end
 end
 
-export.makeInferObject["generic"] = function(source, uri)
+export.makeTypeObject["generic"] = function(source, uri)
 	local inferObject = export.inferObject({ source.proto })
 	return inferObject.type
 end
 
-export.makeInferObject["doc.generic.name"] = function(source, uri)
+export.makeTypeObject["doc.generic.name"] = function(source, uri)
 	return {
 		kind = "genericreference",
 		value = source[1],
 	}
 end
 
-export.makeInferObject["doc.type.array"] = function(source, uri)
+export.makeTypeObject["doc.type.array"] = function(source, uri)
 	local items = export.inferObject({ source.node })
 	return {
 		kind = "array",
@@ -417,12 +417,12 @@ export.makeInferObject["doc.type.array"] = function(source, uri)
 	}
 end
 
-export.makeInferObject["doc.type.sign"] = function(source, uri)
-	local base = export.makeInferObject[source.node.type](source.node)
+export.makeTypeObject["doc.type.sign"] = function(source, uri)
+	local base = export.makeTypeObject[source.node.type](source.node)
 
 	local arguments = {}
 	for i, sign in ipairs(source.signs or {}) do
-		arguments[i] = export.makeInferObject[sign.type](sign, uri)
+		arguments[i] = export.makeTypeObject[sign.type](sign, uri)
 	end
 
 	return {
@@ -432,7 +432,7 @@ export.makeInferObject["doc.type.sign"] = function(source, uri)
 	}
 end
 
-export.makeInferObject["doc.type.table"] = function(source, uri)
+export.makeTypeObject["doc.type.table"] = function(source, uri)
 	local fields = {}
 	for i, field in ipairs(source.fields) do
 		local name
@@ -467,33 +467,33 @@ export.makeInferObject["doc.type.table"] = function(source, uri)
 	}
 end
 
-export.makeInferObject["doc.type.string"] = function(source, uri)
+export.makeTypeObject["doc.type.string"] = function(source, uri)
 	return {
 		kind = "stringliteral",
 		value = util.viewString(source[1], source[2]),
 	}
 end
 
-export.makeInferObject["doc.type.boolean"] = function(source, uri)
+export.makeTypeObject["doc.type.boolean"] = function(source, uri)
 	return {
 		kind = "booleanliteral",
 		value = ("%q"):format(source[1]),
 	}
 end
 
-export.makeInferObject["doc.type.integer"] = function(source, uri)
+export.makeTypeObject["doc.type.integer"] = function(source, uri)
 	return {
 		kind = "numericliteral",
 		value = ("%q"):format(source[1]),
 	}
 end
 
-export.makeInferObject["doc.type.code"] = function(source, uri)
+export.makeTypeObject["doc.type.code"] = function(source, uri)
 	print("MakeInferObject['doc.type.code'] error: unsupported")
 	return nil
 end
 
-export.makeInferObject["doc.type.function"] = function(source, uri)
+export.makeTypeObject["doc.type.function"] = function(source, uri)
 	local generics = {}
 
 	--Forcing sign calculation
@@ -552,7 +552,7 @@ export.makeInferObject["doc.type.function"] = function(source, uri)
 	}
 end
 
-export.makeInferObject["doc.field.name"] = function(source, uri)
+export.makeTypeObject["doc.field.name"] = function(source, uri)
 	return vm.viewKey(source, uri)
 end
 
@@ -610,7 +610,7 @@ function export.inferObject(sources, resolveType)
 				table.insert(types, { kind = "table", fields = fields })
 			else
 				local typeNode = typeNodes[subView]
-				local nodeType = typeNode and export.makeInferObject[typeNode.type](typeNode, wsRootUri) or nil
+				local nodeType = typeNode and export.makeTypeObject[typeNode.type](typeNode, wsRootUri) or nil
 
 				if not nodeType then
 					goto continue
@@ -1045,7 +1045,7 @@ export.makeDocObject["doc.enum"] = function(source, init)
 
 	local fields = {}
 	for _, field in ipairs(bindSource or {}) do
-		local fieldType = export.makeInferObject[field.value.type](field.value)
+		local fieldType = export.makeTypeObject[field.value.type](field.value)
 		local fieldValue = type(field.value) == "string" and field.value or string.format("%s", field.value[1])
 
 		if field.type == "tablefield" then
