@@ -1235,6 +1235,4 @@ export.serializeAndExport = function(docs, outputDir)
 	return true, { jsonPath }
 end
 
--- fitbit air screensless personalized obsidian 84
-
 return export
