@@ -1142,6 +1142,8 @@ function export.getLualsConfig()
 end
 
 export.serializeAndExport = function(docs, outputDir)
+	print("")
+
 	local old_jsonb_supportSparseArray = jsonb.supportSparseArray
 	jsonb.supportSparseArray = true
 
@@ -1188,6 +1190,8 @@ export.serializeAndExport = function(docs, outputDir)
 		return jsons
 	end
 
+	local paths = {}
+
 	local variableJsons = {}
 	for i = 1, #docs do
 		local doc = docs[i]
@@ -1200,39 +1204,40 @@ export.serializeAndExport = function(docs, outputDir)
 
 	for _, variableJson in ipairs(variableJsons) do
 		local variableJsonPath = variablesPath .. "/" .. variableJson.name .. ".json"
-
 		local variableOk, variableJsonErr = util.saveFile(variableJsonPath, jsonb.beautify(variableJson.doc))
 
 		if not variableOk then
 			return false, { variableJsonPath }, { variableJsonErr }
 		end
+
+		table.insert(paths, variableJsonPath)
 	end
 
 	--export type docs to json
 
-	local typeDocs = {}
-
+	local typeJsons = {}
 	for i = 1, #docs do
 		local doc = docs[i]
 		if doc.kind == "class" or doc.kind == "alias" or doc.kind == "enum" then
-			table.insert(typeDocs, doc)
+			table.insert(typeJsons, doc)
 		end
 	end
 
-	for i = 1, #typeDocs do
-		local typeDoc = typeDocs[i]
-		local typePath = typesPath .. "/" .. typeDoc.name .. ".json"
+	for i = 1, #typeJsons do
+		local typeJson = typeJsons[i]
+		local typeJsonPath = typesPath .. "/" .. typeJson.name .. ".json"
 
-		local typeOk, typeErr = util.saveFile(typePath, jsonb.beautify(typeDoc))
+		local typeOk, typeErr = util.saveFile(typeJsonPath, jsonb.beautify(typeJson))
 
 		if not typeOk then
-			return false, { typePath }, { typeErr }
+			return false, { typeJsonPath }, { typeErr }
 		end
+
+		table.insert(paths, typeJsonPath)
 	end
 
 	jsonb.supportSparseArray = old_jsonb_supportSparseArray
-
-	return true, { jsonPath }
+	return true, paths
 end
 
 return export
