@@ -151,16 +151,54 @@ local function isFunctionScoped(source)
 	return parent ~= nil and parent.type == "function"
 end
 
-export.metaObject = function(source, meta)
+export.variableMetaObject = function(source, meta)
 	meta = meta or {}
 
-	table.insert(meta, vm.getVisibleType(source))
+	local visibility = vm.getVisibleType(source)
+
+	--[[ if source.type == "doc.class" then
+		for _, attr in ipairs({ "private", "protected", "package", "public" }) do
+			if vm.docHasAttr(source, attr) then
+				visibility = attr
+				break
+			end
+		end
+	elseif source.type == "doc.field" then
+		visibility = source.visible or visibility
+	end ]]
+
+	table.insert(meta, visibility)
 
 	if vm.isAsync(source, true) then
 		table.insert(meta, "async")
 	end
 
 	if vm.getDeprecated(source) then
+		table.insert(meta, "deprecated")
+	end
+
+	return meta
+end
+
+export.typeMetaObject = function(source, meta)
+	meta = meta or {}
+
+	local visibility = vm.getVisibleType(source)
+
+	for _, attr in ipairs({ "private", "protected", "package", "public" }) do
+		if vm.docHasAttr(source, attr) then
+			visibility = attr
+			break
+		end
+	end
+
+	table.insert(meta, visibility)
+
+	if vm.docHasAttr(source, "async") then
+		table.insert(meta, "async")
+	end
+
+	if vm.docHasAttr(source, "deprecated") then
 		table.insert(meta, "deprecated")
 	end
 
@@ -775,8 +813,10 @@ export.makeDocObject["variable"] = function(source, origin)
 
 	local definition = definitions[1]
 
+	local kind = origin.category
 	local doc = export.documentObject(definition)
-	return util.tableMerge(doc, { kind = origin.category })
+
+	return util.tableMerge(doc, { kind = kind })
 end
 
 local types = {
@@ -873,7 +913,7 @@ export.makeDocObject["setfield"] = function(source, origin)
 	doc.kind = "property"
 	doc.documentation = export.documentationOf(source)
 	doc.name = field[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.variableMetaObject(source)
 	doc.infer = export.inferObject({ field, value })
 
 	return doc
@@ -901,7 +941,7 @@ export.makeDocObject["setmethod"] = function(source, origin)
 	doc.kind = "property"
 	doc.documentation = export.documentationOf(source)
 	doc.name = method[1]
-	doc.meta = export.metaObject(source, { "method" })
+	doc.meta = export.variableMetaObject(source, { "method" })
 	doc.infer = export.inferObject({ method })
 
 	return doc
@@ -923,7 +963,7 @@ export.makeDocObject["setindex"] = function(source, origin)
 	end
 	doc.documentation = export.documentationOf(source)
 	doc.name = index[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.variableMetaObject(source)
 	doc.infer = export.inferObject({ value })
 
 	return doc
@@ -940,7 +980,7 @@ export.makeDocObject["tablefield"] = function(source, origin)
 	doc.kind = "property"
 	doc.documentation = export.documentationOf(source)
 	doc.name = field[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.variableMetaObject(source)
 	doc.infer = export.inferObject({ field, value })
 
 	return doc
@@ -962,7 +1002,7 @@ export.makeDocObject["tableindex"] = function(source, origin)
 	end
 	doc.documentation = export.documentationOf(source)
 	doc.name = index[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.variableMetaObject(source)
 	doc.infer = export.inferObject({ index, value })
 
 	return doc
@@ -979,7 +1019,7 @@ export.makeDocObject["doc.class"] = function(source, origin)
 	doc.kind = "class"
 	doc.documentation = export.documentationOf(source)
 	doc.name = class[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.typeMetaObject(source)
 	doc.fields = export.fieldsObject(source)
 
 	return doc
@@ -1001,7 +1041,7 @@ export.makeDocObject["doc.field"] = function(source, origin)
 		doc.name = ("%s"):format(vm.getInfer(field):view(ws.rootUri))
 	end
 	doc.documentation = export.documentationOf(source)
-	doc.meta = export.metaObject(source)
+	doc.meta = export.typeMetaObject(source)
 	doc.infer = export.inferObject({ extends })
 
 	return doc
@@ -1025,7 +1065,7 @@ export.makeDocObject["doc.alias"] = function(source, origin)
 	doc.kind = "alias"
 	doc.documentation = export.documentationOf(source)
 	doc.name = alias[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.typeMetaObject(source)
 	doc.infer = export.inferObject({ extends })
 	doc.generics = generics
 
@@ -1043,6 +1083,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 	--Luals doesn't allow for any type of additional annotations to occour between @enum and the table it refers to
 	--If such case happens, luals is not able to retrieve the enums source and bindSource won't be found
 	--That currently happens only with an unused enum vim.lsp.protocol.Methods
+	--TODO: REMOVE? it doesn't look like this should be a responsibility of the exporter to patch user errors or luals inconsistencies
 	if not bindSource then
 		print(
 			string.format(
@@ -1062,7 +1103,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 		doc.kind = "alias"
 		doc.documentation = export.documentationOf(source)
 		doc.name = enum[1]
-		doc.meta = export.metaObject(source)
+		doc.meta = export.typeMetaObject(source)
 		doc.infer = {
 			view = "any",
 			type = util.deepCopy(builtins["any"]),
@@ -1107,7 +1148,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 	doc.kind = "enum"
 	doc.documentation = export.documentationOf(source)
 	doc.name = enum[1]
-	doc.meta = export.metaObject(source)
+	doc.meta = export.variableMetaObject(source)
 	doc.fields = fields
 
 	return doc
