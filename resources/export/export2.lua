@@ -3,8 +3,6 @@
 local fs = require("bee.filesystem")
 local furi = require("file-uri")
 
-local debug = false
-
 function export.inspect(value, options)
 	options = options or {}
 
@@ -144,9 +142,6 @@ local function isMeta(source)
 end
 
 local function isFunctionScoped(source)
-	if debug then
-		print(export.inspect(source))
-	end
 	local parent = guide.getParentFunction(source)
 	return parent ~= nil and parent.type == "function"
 end
@@ -155,17 +150,6 @@ export.variableMetaObject = function(source, meta)
 	meta = meta or {}
 
 	local visibility = vm.getVisibleType(source)
-
-	--[[ if source.type == "doc.class" then
-		for _, attr in ipairs({ "private", "protected", "package", "public" }) do
-			if vm.docHasAttr(source, attr) then
-				visibility = attr
-				break
-			end
-		end
-	elseif source.type == "doc.field" then
-		visibility = source.visible or visibility
-	end ]]
 
 	table.insert(meta, visibility)
 
@@ -1154,14 +1138,14 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 	return doc
 end
 
+--TODO: "vim" from input to the exporter, so it is possible to export something else
 function export.gatherGlobals()
 	-- Adding a new line after "Loading documents ..." in cli output
 	print("")
 
 	local globals = { vm.getGlobal("variable", "vim") }
-	local typeGlobals = vm.getGlobals("type")
 
-	for _, typeGlobal in ipairs(typeGlobals) do
+	for _, typeGlobal in ipairs(vm.getGlobals("type")) do
 		table.insert(globals, typeGlobal)
 	end
 
