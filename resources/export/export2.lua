@@ -189,7 +189,7 @@ export.typeMetaObject = function(source, meta)
 	return meta
 end
 
-local builtins = {
+local builtin = {
 	["nil"] = { kind = "builtin", value = "nil" },
 	unknown = { kind = "builtin", value = "unknown" },
 	any = { kind = "builtin", value = "any" },
@@ -216,27 +216,27 @@ local function union(types)
 end
 
 export.makeTypeObject["nil"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["any"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["boolean"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["string"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["number"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["integer"] = function(source)
-	return util.deepCopy(builtins[source.type])
+	return util.deepCopy(builtin[source.type])
 end
 
 export.makeTypeObject["global"] = function(source)
@@ -244,8 +244,8 @@ export.makeTypeObject["global"] = function(source)
 		error("ERROR: trying to extract the type from a value is not supported")
 	end
 
-	if builtins[source.name] then
-		return util.deepCopy(builtins[source.name])
+	if builtin[source.name] then
+		return util.deepCopy(builtin[source.name])
 	else
 		return {
 			kind = "typereference",
@@ -312,7 +312,7 @@ export.makeTypeObject["table"] = function(source, uri)
 		return ("%s[]"):format(node)
 	end ]]
 
-	return util.deepCopy(builtins["table"])
+	return util.deepCopy(builtin["table"])
 end
 
 export.makeTypeObject["function"] = function(source, uri)
@@ -356,7 +356,7 @@ export.makeTypeObject["function"] = function(source, uri)
 			or ""
 
 		local argType = export.inferObject({ arg }, function(_, _, view)
-			return view == "table" and util.deepCopy(builtins["table"]) or nil
+			return view == "table" and util.deepCopy(builtin["table"]) or nil
 		end)
 
 		table.insert(arguments, { name = name, documentation = documentation, infer = argType })
@@ -373,7 +373,7 @@ export.makeTypeObject["function"] = function(source, uri)
 		local name = ret.name or ""
 		local documentation = ret.comment and getDesc(ret.comment) or ""
 		local retType = export.inferObject({ ret }, function(_, _, view)
-			return (view == "table" and not ret.comment) and util.deepCopy(builtins["table"]) or nil
+			return (view == "table" and not ret.comment) and util.deepCopy(builtin["table"]) or nil
 		end)
 
 		table.insert(returns, { name = name, documentation = documentation, infer = retType })
@@ -427,8 +427,8 @@ export.makeTypeObject["doc.type.name"] = function(source, uri)
 
 	local value = source[1]
 
-	if builtins[value] then
-		return util.deepCopy(builtins[value])
+	if builtin[value] then
+		return util.deepCopy(builtin[value])
 	else
 		return {
 			kind = "typereference",
@@ -609,7 +609,7 @@ function export.inferObject(sources, resolveType)
 		local isOptional = infer.node:isOptional()
 
 		if view == "any" then
-			local any = util.deepCopy(builtins["any"])
+			local any = util.deepCopy(builtin["any"])
 			local type = isOptional and optional(any) or any
 			return { view = view, type = type }, infer, source
 		end
@@ -645,7 +645,7 @@ function export.inferObject(sources, resolveType)
 				local fields = export.fieldsObject(source)
 
 				if #fields == 0 then
-					table.insert(types, util.deepCopy(builtins["table"]))
+					table.insert(types, util.deepCopy(builtin["table"]))
 					goto continue
 				end
 
@@ -673,7 +673,7 @@ function export.inferObject(sources, resolveType)
 		end
 	end
 
-	local type = util.deepCopy(builtins["unknown"])
+	local type = util.deepCopy(builtin["unknown"])
 	return { view = "unknown", type = type }, nil, nil
 end
 
@@ -1108,7 +1108,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 		doc.meta = export.typeMetaObject(source)
 		doc.infer = {
 			view = "any",
-			type = util.deepCopy(builtins["any"]),
+			type = util.deepCopy(builtin["any"]),
 		}
 		doc.generics = {}
 
