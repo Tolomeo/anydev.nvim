@@ -4,10 +4,12 @@
         {
             "documentation": "\n Show or hide diagnostics based on the current cursor line.  If `true`, only diagnostics on the\n current cursor line are shown.  If `false`, all diagnostics are shown except on the current\n cursor line.  If `nil`, all diagnostics are shown.\n (default `nil`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,36 +36,39 @@
         {
             "documentation": "\n If not nil, the return value is the text used to display the diagnostic. Example:\n ```lua\n function(diagnostic)\n   if diagnostic.severity == vim.diagnostic.severity.ERROR then\n     return string.format(\"E: %s\", diagnostic.message)\n   end\n   return diagnostic.message\n end\n ```\n If the return value is nil, the diagnostic is not displayed by the handler.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.Diagnostic"
+                                    },
+                                    "view": "vim.Diagnostic"
                                 },
-                                "view": "vim.Diagnostic"
-                            },
-                            "name": "diagnostic"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": true,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                "name": "diagnostic"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "optional",
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        }
+                                    },
+                                    "view": "string?"
                                 },
-                                "view": "string?"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "fun(diagnostic: vim.Diagnostic):string??"
             },
@@ -90,23 +95,25 @@
         {
             "documentation": "\n See |nvim_buf_set_extmark()|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "stringliteral",
-                            "value": "'blend'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'combine'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'replace'"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "stringliteral",
+                                "value": "'blend'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'combine'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'replace'"
+                            }
+                        ]
+                    }
                 },
                 "view": "('blend'|'combine'|'replace')?"
             },
@@ -133,67 +140,65 @@
         {
             "documentation": "\n Prepend diagnostic message with prefix. If a `function`, {i} is the index\n of the diagnostic being evaluated, and {total} is the total number of\n diagnostics for the line. This can be used to render diagnostic symbols\n or error codes.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.Diagnostic"
+                                            },
+                                            "view": "vim.Diagnostic"
                                         },
-                                        "view": "vim.Diagnostic"
+                                        "name": "diagnostic"
                                     },
-                                    "name": "diagnostic"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
+                                        "name": "i"
                                     },
-                                    "name": "i"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "total"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                        "name": "total"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            },
+                                            "view": "string"
                                         },
-                                        "view": "string"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|fun(diagnostic: vim.Diagnostic, i: integer, total: integer):string)?"
             },
@@ -220,10 +225,12 @@
         {
             "documentation": "\n Only show virtual text for diagnostics matching the given\n severity |diagnostic-severity|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.SeverityFilter"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.SeverityFilter"
+                    }
                 },
                 "view": "(vim.diagnostic.SeverityFilter)?"
             },
@@ -250,19 +257,21 @@
         {
             "documentation": "\n Include the diagnostic source in virtual text. Use `'if_many'` to only\n show sources if there is more than one diagnostic source in the buffer.\n Otherwise, any truthy value means to always show the diagnostic source.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "\"if_many\""
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "\"if_many\""
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|\"if_many\")?"
             },
@@ -289,10 +298,12 @@
         {
             "documentation": "\n Amount of empty spaces inserted at the beginning of the virtual text.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -319,45 +330,45 @@
         {
             "documentation": "\n Append diagnostic message with suffix.\n This can be used to render an LSP diagnostic error code.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.Diagnostic"
+                                            },
+                                            "view": "vim.Diagnostic"
                                         },
-                                        "view": "vim.Diagnostic"
-                                    },
-                                    "name": "diagnostic"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                        "name": "diagnostic"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            },
+                                            "view": "string"
                                         },
-                                        "view": "string"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|fun(diagnostic: vim.Diagnostic):string)?"
             },
@@ -384,40 +395,40 @@
         {
             "documentation": "\n See |nvim_buf_set_extmark()|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "fields": [
-                            {
-                                "documentation": "",
-                                "infer": {
-                                    "optional": false,
-                                    "type": {
-                                        "kind": "builtin",
-                                        "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "fields": [
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        },
+                                        "view": "string"
                                     },
-                                    "view": "string"
+                                    "kind": "index",
+                                    "name": "1"
                                 },
-                                "kind": "index",
-                                "name": "1"
-                            },
-                            {
-                                "documentation": "",
-                                "infer": {
-                                    "optional": false,
-                                    "type": {
-                                        "kind": "builtin",
-                                        "value": "any"
+                                {
+                                    "documentation": "",
+                                    "infer": {
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "any"
+                                        },
+                                        "view": "any"
                                     },
-                                    "view": "any"
-                                },
-                                "kind": "index",
-                                "name": "2"
-                            }
-                        ],
-                        "kind": "table"
-                    },
-                    "kind": "array"
+                                    "kind": "index",
+                                    "name": "2"
+                                }
+                            ],
+                            "kind": "table"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "[string, any][]?"
             },
@@ -444,10 +455,12 @@
         {
             "documentation": "\n See |nvim_buf_set_extmark()|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -474,31 +487,33 @@
         {
             "documentation": "\n See |nvim_buf_set_extmark()|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "stringliteral",
-                            "value": "'eol'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'eol_right_align'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'inline'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'overlay'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'right_align'"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "stringliteral",
+                                "value": "'eol'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'eol_right_align'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'inline'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'overlay'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'right_align'"
+                            }
+                        ]
+                    }
                 },
                 "view": "('eol'|'eol_right_align'|'inline'|'overlay'|'right_align')?"
             },
@@ -525,10 +540,12 @@
         {
             "documentation": "\n See |nvim_buf_set_extmark()|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

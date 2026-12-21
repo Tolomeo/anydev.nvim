@@ -4,7 +4,6 @@
         {
             "documentation": "\nAn array of diagnostic information items.",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -37,7 +36,6 @@
         {
             "documentation": "\nThe URI for which diagnostic information is reported.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.DocumentUri"
@@ -67,10 +65,12 @@
         {
             "documentation": "\nOptional the version number of the document the diagnostics are published for.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

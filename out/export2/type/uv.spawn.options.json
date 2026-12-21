@@ -4,13 +4,15 @@
         {
             "documentation": "\n Command line arguments as a list of strings. The first\n string should *not* be the path to the program, since that is already\n provided via `path`. On Windows, this uses CreateProcess which concatenates\n the arguments into a string. This can cause some strange errors\n (see `options.verbatim` below for Windows).",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },
@@ -37,10 +39,12 @@
         {
             "documentation": "\n Set the current working directory for the sub-process.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -67,10 +71,12 @@
         {
             "documentation": "\n If true, spawn the child process in a detached state -\n this will make it a process group leader, and will effectively enable the\n child to keep running after the parent exits. Note that the child process\n will still keep the parent's event loop alive unless the parent process calls\n `uv.unref()` on the child's process handle.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -97,13 +103,15 @@
         {
             "documentation": "\n Set environment variables for the new process.\n Each entry should be a string in the form of `NAME=VALUE`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },
@@ -130,10 +138,12 @@
         {
             "documentation": "\n Set the child process' group id.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -160,10 +170,12 @@
         {
             "documentation": "\n If true, hide the subprocess console window that would\n normally be created. This option is only meaningful on Windows systems. On\n Unix it is silently ignored.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -190,32 +202,34 @@
         {
             "documentation": "\n Set the file descriptors that will be made available to\n the child process. The convention is that the first entries are stdin, stdout,\n and stderr.\n\n The entries can take many shapes.\n - If `integer`, then the child process inherits that same zero-indexed\n   fd from the parent process.\n - If `uv_stream_t` handles are passed in, those are used as a read-write pipe\n   or inherited stream depending if the stream has a valid fd.\n - If `nil`, means to ignore that fd in the child process.\n\n **Note**: On Windows, file descriptors after the third are\n available to the child process only if the child processes uses the MSVCRT\n runtime.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "builtin",
+                                "value": "integer"
+                            },
+                            {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    {
+                                        "kind": "typereference",
+                                        "value": "uv.uv_stream_t"
+                                    }
+                                ]
+                            }
+                        ],
+                        "base": {
                             "kind": "builtin",
-                            "value": "integer"
+                            "value": "table"
                         },
-                        {
-                            "kind": "union",
-                            "types": [
-                                {
-                                    "kind": "builtin",
-                                    "value": "integer"
-                                },
-                                {
-                                    "kind": "typereference",
-                                    "value": "uv.uv_stream_t"
-                                }
-                            ]
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<integer, (integer|uv.uv_stream_t)?>?"
             },
@@ -242,10 +256,12 @@
         {
             "documentation": "\n Set the child process' user id.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -272,10 +288,12 @@
         {
             "documentation": "\n If true, do not wrap any arguments in quotes, or\n perform any other escaping, when converting the argument list into a command\n line string. This option is only meaningful on Windows systems. On Unix it is\n silently ignored.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },

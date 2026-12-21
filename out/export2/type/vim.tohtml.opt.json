@@ -4,22 +4,24 @@
         {
             "documentation": "\n Fonts to use.\n (default: `guifont`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "string"
                             },
-                            "kind": "array"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                "kind": "array"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|string[])?"
             },
@@ -46,10 +48,12 @@
         {
             "documentation": "\n Show line numbers.\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -76,13 +80,15 @@
         {
             "documentation": "\n Range of rows to use.\n (default: entire buffer)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "integer"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "integer"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "integer[]?"
             },
@@ -109,19 +115,21 @@
         {
             "documentation": " @inlinedoc\n\n Title tag to set in the generated HTML code.\n (default: buffer name)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "booleanliteral",
-                            "value": "false"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "booleanliteral",
+                                "value": "false"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|false)?"
             },
@@ -148,10 +156,12 @@
         {
             "documentation": "\n Width used for items which are either right aligned or repeat a character\n infinitely.\n (default: 'textwidth' if non-zero or window width otherwise)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

@@ -4,13 +4,11 @@
         {
             "documentation": " Bind the UDP handle to an IP address and port. Any `flags` are set with a table\n with fields `reuseaddr`, `ipv6only`, `linux_recverr`, `reuseport` equal to `true` or `false`.\n\n - `reuseaddr`: Indicates if SO_REUSEADDR will be set when binding the handle.\n   This sets the SO_REUSEPORT socket flag on the BSDs (except for\n   DragonFlyBSD), OS X, and other platforms where SO_REUSEPORTs don't\n   have the capability of load balancing, as the opposite of what\n   `reuseport` would do. On other Unix platforms, it sets the\n   SO_REUSEADDR flag. What that means is that multiple threads or\n   processes can bind to the same address without error (provided\n   they all set the flag) but only the last one to bind will receive\n   any traffic, in effect \"stealing\" the port from the previous listener.\n - `ipv6only`: Disables dual stack mode.\n - `linux_recverr`: Indicates if IP_RECVERR/IPV6_RECVERR will be set when binding the handle.\n   This sets IP_RECVERR for IPv4 and IPV6_RECVERR for IPv6 UDP sockets on\n   Linux. This stops the Linux kernel from suppressing some ICMP error messages\n   and enables full ICMP error reporting for faster failover.\n   This flag is no-op on platforms other than Linux.\n - `reuseport`: Indicates if SO_REUSEPORT will be set when binding the handle.\n   This sets the SO_REUSEPORT socket option on supported platforms.\n   Unlike `reuseaddr`, this flag will make multiple threads or\n   processes that are binding to the same address and port \"share\"\n   the port, which means incoming datagrams are distributed across\n   the receiving sockets among threads or processes.\n   This flag is available only on Linux 3.9+, DragonFlyBSD 3.6+,\n   FreeBSD 12.0+, Solaris 11.4, and AIX 7.2.5+ for now.\n **Note**:\n The flag `linux_recverr` is only supported with Libuv >= 1.42.0.\n The flag `reuseport` is only supported with Libuv >= 1.49.0.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -22,7 +20,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -34,7 +31,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "number"
@@ -46,10 +42,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.udp_bind.flags"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.udp_bind.flags"
+                                    }
                                 },
                                 "view": "(uv.udp_bind.flags)?"
                             },
@@ -63,10 +61,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -75,10 +75,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -87,10 +89,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -124,13 +128,11 @@
         {
             "documentation": " Request handle to be closed. `callback` will be called asynchronously after this\n call. This MUST be called on each handle before memory is released.\n\n Handles that wrap file descriptors are closed immediately but `callback` will\n still be deferred to the next iteration of the event loop. It gives you a chance\n to free up any resources associated with the handle.\n\n In-progress requests, like `uv_connect_t` or `uv_write_t`, are cancelled and\n have their callbacks called asynchronously with `ECANCELED`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -142,12 +144,14 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [],
-                                    "generics": [],
-                                    "kind": "function",
-                                    "returns": []
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [],
+                                        "generics": [],
+                                        "kind": "function",
+                                        "returns": []
+                                    }
                                 },
                                 "view": "fun()?"
                             },
@@ -185,13 +189,11 @@
         {
             "documentation": " Associate the UDP handle to a remote address and port, so every message sent by\n this handle is automatically sent to that destination. Calling this function\n with a NULL addr disconnects the handle. Trying to call `uv.udp_connect()` on an\n already connected handle will result in an `EISCONN` error. Trying to disconnect\n a handle that is not connected will return an `ENOTCONN` error.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -203,7 +205,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -215,7 +216,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -232,10 +232,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -244,10 +246,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -256,10 +260,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -293,13 +299,11 @@
         {
             "documentation": " Gets the platform dependent file descriptor equivalent.\n\n The following handles are supported: TCP, pipes, TTY, UDP and poll. Passing any\n other handle type will fail with `EINVAL`.\n\n If a handle doesn't have an attached file descriptor yet or the handle itself\n has been closed, this function will return `EBADF`.\n **Warning**:\n Be very careful when using this function. libuv assumes it's in\n control of the file descriptor so any change to it may lead to malfunction.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -316,10 +320,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -328,10 +334,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -340,10 +348,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -377,13 +387,11 @@
         {
             "documentation": " Returns the handle's send queue count.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -400,7 +408,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -437,13 +444,11 @@
         {
             "documentation": " Returns the handle's send queue size.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -460,7 +465,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -497,13 +501,11 @@
         {
             "documentation": " Returns the name of the struct for a given handle (e.g. `\"pipe\"` for `uv_pipe_t`)\n and the libuv enum integer for the handle's type (`uv_handle_type`).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -520,7 +522,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -532,7 +533,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -569,13 +569,11 @@
         {
             "documentation": " Get the remote IP and port of the UDP handle on connected UDP handles.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -592,10 +590,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.socketinfo"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.socketinfo"
+                                    }
                                 },
                                 "view": "(uv.socketinfo)?"
                             },
@@ -604,10 +604,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -616,10 +618,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -653,13 +657,11 @@
         {
             "documentation": " Get the local IP and port of the UDP handle.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -676,10 +678,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.socketinfo"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.socketinfo"
+                                    }
                                 },
                                 "view": "(uv.socketinfo)?"
                             },
@@ -688,10 +692,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -700,10 +706,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -737,13 +745,11 @@
         {
             "documentation": " Returns `true` if the handle referenced, `false` if not.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -760,10 +766,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -772,10 +780,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -784,10 +794,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -821,13 +833,11 @@
         {
             "documentation": " Returns `true` if the handle is active, `false` if it's inactive. What \"active”\n means depends on the type of handle:\n\n   - A [`uv_async_t`][] handle is always active and cannot be deactivated, except\n   by closing it with `uv.close()`.\n\n   - A [`uv_pipe_t`][], [`uv_tcp_t`][], [`uv_udp_t`][], etc. handle - basically\n   any handle that deals with I/O - is active when it is doing something that\n   involves I/O, like reading, writing, connecting, accepting new connections,\n   etc.\n\n   - A [`uv_check_t`][], [`uv_idle_t`][], [`uv_timer_t`][], etc. handle is active\n   when it has been started with a call to `uv.check_start()`, `uv.idle_start()`,\n   `uv.timer_start()` etc. until it has been stopped with a call to its\n   respective stop function.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -844,10 +854,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -856,10 +868,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -868,10 +882,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -905,13 +921,11 @@
         {
             "documentation": " Returns `true` if the handle is closing or closed, `false` otherwise.\n **Note**:\n This function should only be used between the initialization of the\n handle and the arrival of the close callback.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -928,10 +942,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -940,10 +956,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -952,10 +970,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -989,13 +1009,11 @@
         {
             "documentation": " Opens an existing file descriptor or Windows SOCKET as a UDP handle.\n\n Unix only: The only requirement of the sock argument is that it follows the\n datagram contract (works in unconnected mode, supports sendmsg()/recvmsg(),\n etc). In other words, other datagram-type sockets like raw sockets or netlink\n sockets can also be passed to this function.\n\n The file descriptor is set to non-blocking mode.\n\n Note: The passed file descriptor or SOCKET is not checked for its type, but\n it's required that it represents a valid datagram socket.\n **Note**:\n `flags` is only supported with Libuv >= 1.52.0.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1007,7 +1025,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1019,46 +1036,52 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "integer"
-                                        },
-                                        {
-                                            "fields": [
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": true,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            {
+                                                "fields": [
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "optional",
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "boolean"
+                                                                }
+                                                            },
+                                                            "view": "boolean?"
                                                         },
-                                                        "view": "boolean?"
+                                                        "kind": "property",
+                                                        "name": "reuseaddr"
                                                     },
-                                                    "kind": "property",
-                                                    "name": "reuseaddr"
-                                                },
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": true,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "boolean"
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "optional",
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "boolean"
+                                                                }
+                                                            },
+                                                            "view": "boolean?"
                                                         },
-                                                        "view": "boolean?"
-                                                    },
-                                                    "kind": "property",
-                                                    "name": "reuseport"
-                                                }
-                                            ],
-                                            "kind": "table"
-                                        }
-                                    ]
+                                                        "kind": "property",
+                                                        "name": "reuseport"
+                                                    }
+                                                ],
+                                                "kind": "table"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(integer|{ reuseaddr: boolean?, reuseport: boolean? })?"
                             },
@@ -1072,10 +1095,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1084,10 +1109,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1096,10 +1123,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1133,13 +1162,11 @@
         {
             "documentation": " Gets or sets the size of the receive buffer that the operating system uses for\n the socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -1151,10 +1178,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -1168,10 +1197,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -1180,10 +1211,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1192,10 +1225,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1229,13 +1264,11 @@
         {
             "documentation": " Prepare for receiving data. If the socket has not previously been bound with\n `uv.udp_bind()` it is bound to `0.0.0.0` (the \"all interfaces\" IPv4 address)\n and a random port number.\n\n See [Constants][] for supported address `family` output values.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1247,7 +1280,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.udp_recv_start.callback"
@@ -1264,10 +1296,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1276,10 +1310,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1288,10 +1324,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1325,13 +1363,11 @@
         {
             "documentation": " Stop listening for incoming datagrams.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1348,10 +1384,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1360,10 +1398,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1372,10 +1412,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1409,13 +1451,11 @@
         {
             "documentation": " Reference the given handle. References are idempotent, that is, if a handle is\n already referenced calling this function again will have no effect.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -1456,13 +1496,11 @@
         {
             "documentation": " Send data over the UDP socket. If the socket has not previously been bound\n with `uv.udp_bind()` it will be bound to `0.0.0.0` (the \"all interfaces\" IPv4\n address) and a random port number.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1474,7 +1512,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.buffer"
@@ -1486,7 +1523,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1498,7 +1534,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1510,15 +1545,16 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "kind": "builtin",
-                                                    "value": "string"
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    }
                                                 },
                                                 "view": "string?"
                                             },
@@ -1541,10 +1577,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.uv_udp_send_t"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.uv_udp_send_t"
+                                    }
                                 },
                                 "view": "(uv.uv_udp_send_t)?"
                             },
@@ -1553,10 +1591,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1565,10 +1605,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1602,13 +1644,11 @@
         {
             "documentation": " Gets or sets the size of the send buffer that the operating system uses for the\n socket.\n\n If `size` is omitted (or `0`), this will return the current send buffer size; otherwise, this will use `size` to set the new send buffer size.\n\n This function works for TCP, pipe and UDP handles on Unix and for TCP and UDP\n handles on Windows.\n **Note**:\n Linux will set double the size and return double the size of the\n original set value.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"
@@ -1620,10 +1660,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -1637,10 +1679,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -1649,10 +1693,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1661,10 +1707,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1698,13 +1746,11 @@
         {
             "documentation": " Set broadcast on or off.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1716,7 +1762,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1733,10 +1778,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1745,10 +1792,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1757,10 +1806,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1794,13 +1845,11 @@
         {
             "documentation": " Set membership for a multicast address. `multicast_addr` is multicast address to\n set membership for. `interface_addr` is interface address. `membership` can be\n the string `\"leave\"` or `\"join\"`.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1812,7 +1861,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1824,10 +1872,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1836,7 +1886,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1853,10 +1902,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1865,10 +1916,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1877,10 +1930,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -1914,13 +1969,11 @@
         {
             "documentation": " Set the multicast interface to send or receive data on.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -1932,7 +1985,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1949,10 +2001,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -1961,10 +2015,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1973,10 +2029,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2010,13 +2068,11 @@
         {
             "documentation": " Set IP multicast loop flag. Makes multicast packets loop back to local\n sockets.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2028,7 +2084,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -2045,10 +2100,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -2057,10 +2114,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2069,10 +2128,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2106,13 +2167,11 @@
         {
             "documentation": " Set the multicast ttl.\n\n `ttl` is an integer 1 through 255.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2124,7 +2183,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2141,10 +2199,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -2153,10 +2213,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2165,10 +2227,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2202,13 +2266,11 @@
         {
             "documentation": " Set membership for a source-specific multicast group. `multicast_addr` is multicast\n address to set membership for. `interface_addr` is interface address. `source_addr`\n is source address. `membership` can be the string `\"leave\"` or `\"join\"`.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2220,7 +2282,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2232,10 +2293,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2244,7 +2307,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2256,7 +2318,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2273,10 +2334,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -2285,10 +2348,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2297,10 +2362,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2334,13 +2401,11 @@
         {
             "documentation": " Set the time to live.\n\n `ttl` is an integer 1 through 255.\n\n```lua\nsuccess:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2352,7 +2417,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2369,10 +2433,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "numericliteral",
-                                    "value": "0"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "numericliteral",
+                                        "value": "0"
+                                    }
                                 },
                                 "view": "0?"
                             },
@@ -2381,10 +2447,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2393,10 +2461,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2430,13 +2500,11 @@
         {
             "documentation": " Same as `uv.udp_send()`, but won't queue a send request if it can't be\n completed immediately.\n\n```lua\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2448,7 +2516,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.buffer"
@@ -2460,7 +2527,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2472,7 +2538,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2489,10 +2554,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -2501,10 +2568,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2513,10 +2582,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2550,13 +2621,11 @@
         {
             "documentation": " Like `uv.udp_try_send()`, but can send multiple datagrams.\n Lightweight abstraction around `sendmmsg(2)`, with a `sendmsg(2)` fallback loop\n for platforms that do not support the former. The `udp` handle must be fully\n initialized, either from a `uv.udp_bind` call, another call that will bind\n automatically (`udp_send`, `udp_try_send`, etc), or from `uv.udp_connect`.\n\n `messages` should be an array-like table, where `addr` must be specified\n if the `udp` has not been connected via `udp_connect`. Otherwise, `addr`\n must be `nil`.\n\n `flags` is reserved for future extension and must currently be `nil` or `0` or\n `{}`.\n\n Returns the number of messages sent successfully. An error will only be returned\n if the first datagram failed to be sent.\n Example\n ```lua\n -- If client:connect(...) was not called\n local addr = { ip = \"127.0.0.1\", port = 1234 }\n client:try_send2({\n   { data = \"Message 1\", addr = addr },\n   { data = \"Message 2\", addr = addr },\n })\n\n -- If client:connect(...) was called\n client:try_send2({\n   { data = \"Message 1\" },\n   { data = \"Message 2\" },\n })\n ```\n\n```lua\nflags:\n    | 0\n\nerr_name:\n    | 'E2BIG' -- argument list too long.\n    | 'EACCES' -- permission denied.\n    | 'EADDRINUSE' -- address already in use.\n    | 'EADDRNOTAVAIL' -- address not available.\n    | 'EAFNOSUPPORT' -- address family not supported.\n    | 'EAGAIN' -- resource temporarily unavailable.\n    | 'EAI_ADDRFAMILY' -- address family not supported.\n    | 'EAI_AGAIN' -- temporary failure.\n    | 'EAI_BADFLAGS' -- bad ai_flags value.\n    | 'EAI_BADHINTS' -- invalid value for hints.\n    | 'EAI_CANCELED' -- request canceled.\n    | 'EAI_FAIL' -- permanent failure.\n    | 'EAI_FAMILY' -- ai_family not supported.\n    | 'EAI_MEMORY' -- out of memory.\n    | 'EAI_NODATA' -- no address.\n    | 'EAI_NONAME' -- unknown node or service.\n    | 'EAI_OVERFLOW' -- argument buffer overflow.\n    | 'EAI_PROTOCOL' -- resolved protocol is unknown.\n    | 'EAI_SERVICE' -- service not available for socket type.\n    | 'EAI_SOCKTYPE' -- socket type not supported.\n    | 'EALREADY' -- connection already in progress.\n    | 'EBADF' -- bad file descriptor.\n    | 'EBUSY' -- resource busy or locked.\n    | 'ECANCELED' -- operation canceled.\n    | 'ECHARSET' -- invalid Unicode character.\n    | 'ECONNABORTED' -- software caused connection abort.\n    | 'ECONNREFUSED' -- connection refused.\n    | 'ECONNRESET' -- connection reset by peer.\n    | 'EDESTADDRREQ' -- destination address required.\n    | 'EEXIST' -- file already exists.\n    | 'EFAULT' -- bad address in system call argument.\n    | 'EFBIG' -- file too large.\n    | 'EHOSTUNREACH' -- host is unreachable.\n    | 'EINTR' -- interrupted system call.\n    | 'EINVAL' -- invalid argument.\n    | 'EIO' -- i/o error.\n    | 'EISCONN' -- socket is already connected.\n    | 'EISDIR' -- illegal operation on a directory.\n    | 'ELOOP' -- too many symbolic links encountered.\n    | 'EMFILE' -- too many open files.\n    | 'EMSGSIZE' -- message too long.\n    | 'ENAMETOOLONG' -- name too long.\n    | 'ENETDOWN' -- network is down.\n    | 'ENETUNREACH' -- network is unreachable.\n    | 'ENFILE' -- file table overflow.\n    | 'ENOBUFS' -- no buffer space available.\n    | 'ENODEV' -- no such device.\n    | 'ENOENT' -- no such file or directory.\n    | 'ENOMEM' -- not enough memory.\n    | 'ENONET' -- machine is not on the network.\n    | 'ENOPROTOOPT' -- protocol not available.\n    | 'ENOSPC' -- no space left on device.\n    | 'ENOSYS' -- function not implemented.\n    | 'ENOTCONN' -- socket is not connected.\n    | 'ENOTDIR' -- not a directory.\n    | 'ENOTEMPTY' -- directory not empty.\n    | 'ENOTSOCK' -- socket operation on non-socket.\n    | 'ENOTSUP' -- operation not supported on socket.\n    | 'EOVERFLOW' -- value too large for defined data type.\n    | 'EPERM' -- operation not permitted.\n    | 'EPIPE' -- broken pipe.\n    | 'EPROTO' -- protocol error.\n    | 'EPROTONOSUPPORT' -- protocol not supported.\n    | 'EPROTOTYPE' -- protocol wrong type for socket.\n    | 'ERANGE' -- result too large.\n    | 'EROFS' -- read-only file system.\n    | 'ESHUTDOWN' -- cannot send after transport endpoint shutdown.\n    | 'ESPIPE' -- invalid seek.\n    | 'ESRCH' -- no such process.\n    | 'ETIMEDOUT' -- connection timed out.\n    | 'ETXTBSY' -- text file is busy.\n    | 'EXDEV' -- cross-device link not permitted.\n    | 'UNKNOWN' -- unknown error.\n    | 'EOF' -- end of file.\n    | 'ENXIO' -- no such device or address.\n    | 'EMLINK' -- too many links.\n    | 'ENOTTY' -- inappropriate ioctl for device.\n    | 'EFTYPE' -- inappropriate file type or format.\n    | 'EILSEQ' -- illegal byte sequence.\n    | 'ESOCKTNOSUPPORT' -- socket type not supported.\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_udp_t"
@@ -2568,7 +2637,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -2580,7 +2648,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "uv.buffer"
@@ -2593,13 +2660,11 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "fields": [
                                                                 {
                                                                     "documentation": "",
                                                                     "infer": {
-                                                                        "optional": false,
                                                                         "type": {
                                                                             "kind": "builtin",
                                                                             "value": "string"
@@ -2612,7 +2677,6 @@
                                                                 {
                                                                     "documentation": "",
                                                                     "infer": {
-                                                                        "optional": false,
                                                                         "type": {
                                                                             "kind": "builtin",
                                                                             "value": "integer"
@@ -2647,19 +2711,21 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "table"
-                                        },
-                                        {
-                                            "kind": "numericliteral",
-                                            "value": "0"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            },
+                                            {
+                                                "kind": "numericliteral",
+                                                "value": "0"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(table|0)?"
                             },
@@ -2668,7 +2734,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2685,10 +2750,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -2697,10 +2764,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2709,10 +2778,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "uv.error_name"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "uv.error_name"
+                                    }
                                 },
                                 "view": "(uv.error_name)?"
                             },
@@ -2746,13 +2817,11 @@
         {
             "documentation": " Un-reference the given handle. References are idempotent, that is, if a handle\n is not referenced calling this function again will have no effect.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "uv.uv_handle_t"

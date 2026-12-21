@@ -4,10 +4,12 @@
         {
             "documentation": "\n Limit diagnostics to only enabled or disabled. If nil, enablement is ignored.\n See |vim.diagnostic.enable()|\n (default: `nil`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": "\n Limit diagnostics to those spanning the specified line number.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -64,22 +68,24 @@
         {
             "documentation": "\n Limit diagnostics to one or more namespaces.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "integer"
                             },
-                            "kind": "array"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                "kind": "array"
+                            }
+                        ]
+                    }
                 },
                 "view": "(integer|integer[])?"
             },
@@ -106,10 +112,12 @@
         {
             "documentation": "\n See |diagnostic-severity|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.SeverityFilter"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.SeverityFilter"
+                    }
                 },
                 "view": "(vim.diagnostic.SeverityFilter)?"
             },

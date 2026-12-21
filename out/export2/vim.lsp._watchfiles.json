@@ -1,13 +1,11 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Default excludes the same as VSCode's `files.watcherExclude` setting.\n https://github.com/microsoft/vscode/blob/eef30e7165e19b33daa1e15e92fa34ff4a5df0d3/src/vs/workbench/contrib/files/browser/files.contribution.ts#L261\nparsed Lpeg pattern",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "vim.lpeg.Pattern"
@@ -37,13 +35,11 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The path to watch. Must refer to a directory.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -55,10 +51,12 @@
                                 {
                                     "documentation": "Additional options",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim._watch.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim._watch.Opts"
+                                            }
                                         },
                                         "view": "(vim._watch.Opts)?"
                                     },
@@ -67,7 +65,6 @@
                                 {
                                     "documentation": "Callback for new events",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim._watch.Callback"
@@ -84,7 +81,6 @@
                                 {
                                     "documentation": "Stops the watcher",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [],
                                             "generics": [],
@@ -122,13 +118,11 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -168,13 +162,11 @@
                 {
                     "documentation": " Registers the workspace/didChangeWatchedFiles capability dynamically.\n\n@*param* `reg` — LSP Registration object.\n\n@*param* `client_id` — Client ID.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "LSP Registration object.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.Registration"
@@ -186,7 +178,6 @@
                                 {
                                     "documentation": "Client ID.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -226,13 +217,11 @@
                 {
                     "documentation": " Unregisters the workspace/didChangeWatchedFiles capability dynamically.\n\n@*param* `unreg` — LSP Unregistration object.\n\n@*param* `client_id` — Client ID.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "LSP Unregistration object.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.Unregistration"
@@ -244,7 +233,6 @@
                                 {
                                     "documentation": "Client ID.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"

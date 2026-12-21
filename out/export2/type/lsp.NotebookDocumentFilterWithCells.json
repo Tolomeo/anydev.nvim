@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe cells of the matching notebook to be synced.",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -37,19 +36,21 @@
         {
             "documentation": "\nThe notebook to be synced If a string\nvalue is provided it matches against the\nnotebook type. '*' matches every notebook.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.NotebookDocumentFilter"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.NotebookDocumentFilter"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|lsp.NotebookDocumentFilter)?"
             },

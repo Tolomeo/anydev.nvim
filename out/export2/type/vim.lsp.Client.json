@@ -4,13 +4,11 @@
         {
             "documentation": " Add a directory to the workspace folders.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -22,10 +20,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -63,7 +63,6 @@
         {
             "documentation": " Export for internal use only.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -106,10 +105,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.lsp.client.before_init_cb"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.lsp.client.before_init_cb"
+                    }
                 },
                 "view": "(vim.lsp.client.before_init_cb)?"
             },
@@ -136,7 +137,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -179,13 +179,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -197,7 +195,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -214,7 +211,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -251,13 +247,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -269,7 +263,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -281,10 +274,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -298,13 +293,15 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "items": {
-                                        "kind": "typereference",
-                                        "value": "lsp.Registration"
-                                    },
-                                    "kind": "array"
+                                    "kind": "optional",
+                                    "type": {
+                                        "items": {
+                                            "kind": "typereference",
+                                            "value": "lsp.Registration"
+                                        },
+                                        "kind": "array"
+                                    }
                                 },
                                 "view": "lsp.Registration[]?"
                             },
@@ -338,10 +335,12 @@
         {
             "documentation": "\n Track this so that we can escalate automatically if we've already tried a\n graceful shutdown",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "booleanliteral",
-                    "value": "true"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "booleanliteral",
+                        "value": "true"
+                    }
                 },
                 "view": "true?"
             },
@@ -368,7 +367,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -398,13 +396,11 @@
         {
             "documentation": " Handles a notification sent by an LSP server by invoking the\n corresponding handler.\n\n@*param* `method` — LSP method name\n\n@*param* `params` — The parameters for that method.\n\n```lua\n--  LSP Notification (direction: serverToClient)\nmethod:\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -416,7 +412,6 @@
                         {
                             "documentation": "LSP method name",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ServerToClient.Notification"
@@ -428,7 +423,6 @@
                         {
                             "documentation": "The parameters for that method.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "table"
@@ -469,7 +463,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -502,13 +495,11 @@
         {
             "documentation": "@*param* `bufnr` — resolved buffer",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -520,7 +511,6 @@
                         {
                             "documentation": "resolved buffer",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -561,13 +551,11 @@
         {
             "documentation": " Invoked when the client operation throws an error.\n\n@*param* `code` — Error code\n\n@*param* `err` — Other arguments may be passed depending on the error kind\n\n `vim.lsp.rpc.client_errors[code]` to get a human-friendly name.\nSee: ~vim.lsp.rpc.client_errors~ for possible errors. Use",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -579,7 +567,6 @@
                         {
                             "documentation": "Error code",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -591,7 +578,6 @@
                         {
                             "documentation": "Other arguments may be passed depending on the error kind",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -632,35 +618,35 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "name": "code"
                             },
-                            "name": "code"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "view": "string"
                                 },
-                                "view": "string"
-                            },
-                            "name": "err"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": []
+                                "name": "err"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": []
+                    }
                 },
                 "view": "fun(code: integer, err: string)?"
             },
@@ -687,13 +673,11 @@
         {
             "documentation": " Invoked on client exit.\n\n@*param* `code` — ) exit code of the process\n\n@*param* `signal` — the signal used to terminate (if any)",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -705,7 +689,6 @@
                         {
                             "documentation": ") exit code of the process",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -717,7 +700,6 @@
                         {
                             "documentation": "the signal used to terminate (if any)",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -758,7 +740,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -791,7 +772,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -824,10 +804,12 @@
         {
             "documentation": "\n Whether on-type formatting is enabled for this client.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -854,13 +836,11 @@
         {
             "documentation": "@*param* `bufnr` — (only required for req_type='pending')\n\n@*param* `method` — (only required for req_type='pending')\n\n```lua\nreq_type:\n    | 'pending'\n    | 'complete'\n    | 'cancel'\n\n--  LSP Message (direction: clientToServer).\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  LSP Message (direction: serverToClient).\n--  LSP Request (direction: serverToClient)\n--  LSP Notification (direction: serverToClient)\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'client/registerCapability'\n    | 'client/unregisterCapability'\n    | 'window/showDocument'\n    | 'window/showMessageRequest'\n    | 'window/workDoneProgress/create'\n    | 'workspace/applyEdit'\n    | 'workspace/codeLens/refresh'\n    | 'workspace/configuration'\n    | 'workspace/diagnostic/refresh'\n    | 'workspace/foldingRange/refresh'\n    | 'workspace/inlayHint/refresh'\n    | 'workspace/inlineValue/refresh'\n    | 'workspace/semanticTokens/refresh'\n    | 'workspace/textDocumentContent/refresh'\n    | 'workspace/workspaceFolders'\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -872,7 +852,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -884,7 +863,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -909,10 +887,12 @@
                         {
                             "documentation": "(only required for req_type='pending')",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -921,10 +901,12 @@
                         {
                             "documentation": "(only required for req_type='pending')",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.protocol.Method"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.protocol.Method"
+                                    }
                                 },
                                 "view": "(vim.lsp.protocol.Method)?"
                             },
@@ -962,13 +944,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1009,13 +989,11 @@
         {
             "documentation": " Executes callback fn for all registrations for a given LSP method.\n\n This handles both static capabilities (declared in server_capabilities during\n initialization) and dynamic registrations (registered at runtime via\n `client/registerCapability`).\n\n Some methods may have multiple registrations (e.g., different documentSelectors\n or configurations). The callback is invoked once for each registration.\n\n Example: Getting diagnostic identifiers from all registrations\n     client:_provider_foreach('textDocument/diagnostic', function(cap)\n       print(cap.identifier)  -- \"static-id\", \"dynamic-id-1\", \"dynamic-id-2\"\n     end)\n\n Note: Some capabilities alias to different providers. For example,\n `workspace/diagnostic` uses the same `diagnosticProvider` as `textDocument/diagnostic`.\n\n@*param* `method` — LSP method name\n\n@*param* `fn` — Callback invoked for each matching capability\n\n```lua\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP registration methods\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'notebookDocument/sync'\n    | 'textDocument/semanticTokens'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1027,7 +1005,6 @@
                         {
                             "documentation": "LSP method name",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -1048,12 +1025,10 @@
                         {
                             "documentation": "Callback invoked for each matching capability",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "typereference",
                                                     "value": "lsp.LSPAny"
@@ -1103,13 +1078,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1121,7 +1094,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1165,13 +1137,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1183,7 +1153,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1227,13 +1196,11 @@
         {
             "documentation": " Get provider for a method to be registered dynamically.\n\n```lua\n--  LSP Message (direction: clientToServer).\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  LSP Message (direction: serverToClient).\n--  LSP Request (direction: serverToClient)\n--  LSP Notification (direction: serverToClient)\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP registration methods\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'client/registerCapability'\n    | 'client/unregisterCapability'\n    | 'window/showDocument'\n    | 'window/showMessageRequest'\n    | 'window/workDoneProgress/create'\n    | 'workspace/applyEdit'\n    | 'workspace/codeLens/refresh'\n    | 'workspace/configuration'\n    | 'workspace/diagnostic/refresh'\n    | 'workspace/foldingRange/refresh'\n    | 'workspace/inlayHint/refresh'\n    | 'workspace/inlineValue/refresh'\n    | 'workspace/semanticTokens/refresh'\n    | 'workspace/textDocumentContent/refresh'\n    | 'workspace/workspaceFolders'\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n    | 'notebookDocument/sync'\n    | 'textDocument/semanticTokens'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1245,7 +1212,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -1271,7 +1237,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1308,13 +1273,11 @@
         {
             "documentation": " Remove a directory to the workspace folders.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1326,10 +1289,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -1367,13 +1332,11 @@
         {
             "documentation": " Returns the handler associated with an LSP method.\n Returns the default handler if the user hasn't set a custom one.\n\n@*param* `method` — LSP method name\n\n@*return* `handler` — for the given method, if defined, or the default from |vim.lsp.handlers|\n\n```lua\n--  LSP Message (direction: clientToServer).\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  LSP Message (direction: serverToClient).\n--  LSP Request (direction: serverToClient)\n--  LSP Notification (direction: serverToClient)\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'client/registerCapability'\n    | 'client/unregisterCapability'\n    | 'window/showDocument'\n    | 'window/showMessageRequest'\n    | 'window/workDoneProgress/create'\n    | 'workspace/applyEdit'\n    | 'workspace/codeLens/refresh'\n    | 'workspace/configuration'\n    | 'workspace/diagnostic/refresh'\n    | 'workspace/foldingRange/refresh'\n    | 'workspace/inlayHint/refresh'\n    | 'workspace/inlineValue/refresh'\n    | 'workspace/semanticTokens/refresh'\n    | 'workspace/textDocumentContent/refresh'\n    | 'workspace/workspaceFolders'\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1385,7 +1348,6 @@
                         {
                             "documentation": "LSP method name",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method"
@@ -1402,10 +1364,12 @@
                         {
                             "documentation": "for the given method, if defined, or the default from |vim.lsp.handlers|",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.Handler"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.Handler"
+                                    }
                                 },
                                 "view": "(lsp.Handler)?"
                             },
@@ -1439,13 +1403,11 @@
         {
             "documentation": " Stops a client, then starts a new client with the same config and attached\n buffers.\n\n@*param* `force` — See [Client:stop()] for details.\n\n                               (default: `self.exit_timeout`)",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1457,19 +1419,21 @@
                         {
                             "documentation": "See [Client:stop()] for details.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "builtin",
-                                            "value": "integer"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|integer)?"
                             },
@@ -1507,13 +1471,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1525,7 +1487,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "builtin",
@@ -1540,7 +1501,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1552,7 +1512,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -1593,13 +1552,11 @@
         {
             "documentation": " Handles a request from an LSP server by invoking the corresponding handler.\n\n@*param* `method` — LSP method name\n\n@*param* `params` — The parameters for that method\n\n@*return* `result`\n\n@*return* `error` — code and message set in case an exception happens during the request.\n\n```lua\n--  LSP Message (direction: serverToClient).\n--  LSP Request (direction: serverToClient)\n--  LSP Notification (direction: serverToClient)\nmethod:\n    | 'client/registerCapability'\n    | 'client/unregisterCapability'\n    | 'window/showDocument'\n    | 'window/showMessageRequest'\n    | 'window/workDoneProgress/create'\n    | 'workspace/applyEdit'\n    | 'workspace/codeLens/refresh'\n    | 'workspace/configuration'\n    | 'workspace/diagnostic/refresh'\n    | 'workspace/foldingRange/refresh'\n    | 'workspace/inlayHint/refresh'\n    | 'workspace/inlineValue/refresh'\n    | 'workspace/semanticTokens/refresh'\n    | 'workspace/textDocumentContent/refresh'\n    | 'workspace/workspaceFolders'\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1611,7 +1568,6 @@
                         {
                             "documentation": "LSP method name",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ServerToClient"
@@ -1623,7 +1579,6 @@
                         {
                             "documentation": "The parameters for that method",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "table"
@@ -1640,7 +1595,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -1652,10 +1606,12 @@
                         {
                             "documentation": "code and message set in case an exception happens during the request.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.ResponseError"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.ResponseError"
+                                    }
                                 },
                                 "view": "(lsp.ResponseError)?"
                             },
@@ -1689,10 +1645,12 @@
         {
             "documentation": "\n Timer for stop() with timeout.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uv.uv_timer_t"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uv.uv_timer_t"
+                    }
                 },
                 "view": "(uv.uv_timer_t)?"
             },
@@ -1719,13 +1677,11 @@
         {
             "documentation": " Get options for a method that is registered dynamically.\n\n```lua\n--  LSP Message (direction: clientToServer).\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  LSP Message (direction: serverToClient).\n--  LSP Request (direction: serverToClient)\n--  LSP Notification (direction: serverToClient)\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP registration methods\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'client/registerCapability'\n    | 'client/unregisterCapability'\n    | 'window/showDocument'\n    | 'window/showMessageRequest'\n    | 'window/workDoneProgress/create'\n    | 'workspace/applyEdit'\n    | 'workspace/codeLens/refresh'\n    | 'workspace/configuration'\n    | 'workspace/diagnostic/refresh'\n    | 'workspace/foldingRange/refresh'\n    | 'workspace/inlayHint/refresh'\n    | 'workspace/inlineValue/refresh'\n    | 'workspace/semanticTokens/refresh'\n    | 'workspace/textDocumentContent/refresh'\n    | 'workspace/workspaceFolders'\n    | '$/cancelRequest'\n    | '$/logTrace'\n    | '$/progress'\n    | 'telemetry/event'\n    | 'textDocument/publishDiagnostics'\n    | 'window/logMessage'\n    | 'window/showMessage'\n    | 'notebookDocument/sync'\n    | 'textDocument/semanticTokens'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1737,7 +1693,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -1763,7 +1718,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1800,13 +1754,11 @@
         {
             "documentation": " Default handler for the 'textDocument/didClose' LSP notification.\n\n@*param* `bufnr` — Number of the buffer, or 0 for current",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1818,7 +1770,6 @@
                         {
                             "documentation": "Number of the buffer, or 0 for current",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1859,13 +1810,11 @@
         {
             "documentation": " Default handler for the 'textDocument/didOpen' LSP notification.\n\n@*param* `bufnr` — Number of the buffer, or 0 for current",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1877,7 +1826,6 @@
                         {
                             "documentation": "Number of the buffer, or 0 for current",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1918,7 +1866,6 @@
         {
             "documentation": "\n The initial trace setting. If omitted trace is disabled (\"off\").\n trace = \"off\" | \"messages\" | \"verbose\";",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -1961,13 +1908,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1979,7 +1924,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -2023,13 +1967,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2041,7 +1983,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -2085,7 +2026,6 @@
         {
             "documentation": "\n Each buffer's last used `languageId`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2128,13 +2068,11 @@
         {
             "documentation": " Cancels a request with a given request id.\n\n@*param* `id` — id of request to cancel\n\n@*return* `status` — indicating if the notification was successful.\n\n @see |Client:notify()|",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2146,7 +2084,6 @@
                         {
                             "documentation": "id of request to cancel",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2163,7 +2100,6 @@
                         {
                             "documentation": "indicating if the notification was successful.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -2200,7 +2136,6 @@
         {
             "documentation": "\n Capabilities provided by the client (editor or tool), at startup.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.ClientCapabilities"
@@ -2230,7 +2165,6 @@
         {
             "documentation": "\n Client commands. See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2241,7 +2175,6 @@
                             "arguments": [
                                 {
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.Command"
@@ -2252,7 +2185,6 @@
                                 },
                                 {
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -2298,7 +2230,6 @@
         {
             "documentation": "\n Copy of the config passed to |vim.lsp.start()|.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.lsp.ClientConfig"
@@ -2328,13 +2259,11 @@
         {
             "documentation": " @nodoc",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.ClientConfig"
@@ -2351,10 +2280,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.Client"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.Client"
+                                    }
                                 },
                                 "view": "(vim.lsp.Client)?"
                             },
@@ -2387,7 +2318,6 @@
         {
             "documentation": "\n Capabilities provided at runtime (after startup).",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.DynamicCapabilities"
@@ -2417,13 +2347,11 @@
         {
             "documentation": " Execute a lsp command, either via client command function (if available)\n or via workspace/executeCommand (if supported by the server)\n\n@*param* `handler` — only called if a server command",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2435,7 +2363,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "lsp.Command"
@@ -2447,24 +2374,28 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "fields": [
-                                        {
-                                            "documentation": "",
-                                            "infer": {
-                                                "optional": true,
-                                                "type": {
-                                                    "kind": "builtin",
-                                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "fields": [
+                                            {
+                                                "documentation": "",
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "optional",
+                                                        "type": {
+                                                            "kind": "builtin",
+                                                            "value": "integer"
+                                                        }
+                                                    },
+                                                    "view": "integer?"
                                                 },
-                                                "view": "integer?"
-                                            },
-                                            "kind": "property",
-                                            "name": "bufnr"
-                                        }
-                                    ],
-                                    "kind": "table"
+                                                "kind": "property",
+                                                "name": "bufnr"
+                                            }
+                                        ],
+                                        "kind": "table"
+                                    }
                                 },
                                 "view": "{ bufnr: integer }?"
                             },
@@ -2473,10 +2404,12 @@
                         {
                             "documentation": "only called if a server command",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.Handler"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.Handler"
+                                    }
                                 },
                                 "view": "(lsp.Handler)?"
                             },
@@ -2514,7 +2447,6 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].\n (default: `false`)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -2553,7 +2485,6 @@
         {
             "documentation": "\n Experimental client flags:",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.lsp.Client.Flags"
@@ -2583,12 +2514,10 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2599,7 +2528,6 @@
                         },
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2614,7 +2542,6 @@
                     "returns": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2650,7 +2577,6 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2693,7 +2619,6 @@
         {
             "documentation": "\n The id allocated to the client.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -2723,13 +2648,11 @@
         {
             "documentation": " @nodoc",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2770,10 +2693,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "booleanliteral",
-                    "value": "true"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "booleanliteral",
+                        "value": "true"
+                    }
                 },
                 "view": "true?"
             },
@@ -2800,13 +2725,11 @@
         {
             "documentation": " Checks whether a client is stopped.\n\n@*return* — true if client is stopped or in the process of being\n\n stopped; false otherwise",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2823,7 +2746,6 @@
                         {
                             "documentation": "true if client is stopped or in the process of being",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -2860,7 +2782,6 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -2890,13 +2811,11 @@
         {
             "documentation": " Sends a notification to an LSP server.\n\n@*param* `method` — LSP method name.\n\n@*param* `params` — LSP request params.\n\n@*param* `bufnr` — Buffer associated with notification.\n\n@*return* `status` — indicating if the notification was successful.\n\n                        If it is false, then the client has shutdown.\n\n```lua\n--  LSP Notification (direction: clientToServer)\nmethod:\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -2908,7 +2827,6 @@
                         {
                             "documentation": "LSP method name.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ClientToServer.Notification"
@@ -2920,10 +2838,12 @@
                         {
                             "documentation": "LSP request params.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    }
                                 },
                                 "view": "table?"
                             },
@@ -2932,10 +2852,12 @@
                         {
                             "documentation": "Buffer associated with notification.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -2949,7 +2871,6 @@
                         {
                             "documentation": "indicating if the notification was successful.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -2986,7 +2907,6 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -3029,13 +2949,11 @@
         {
             "documentation": " Runs the on_attach function from the client's config if it was defined.\n Useful for buffer-local setup.\n\n@*param* `bufnr` — Buffer number",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3047,7 +2965,6 @@
                         {
                             "documentation": "Buffer number",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -3088,7 +3005,6 @@
         {
             "documentation": "\n A ring buffer (|vim.ringbuf()|) containing progress messages\n sent by the server.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.lsp.Client.Progress"
@@ -3118,7 +3034,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -3164,13 +3079,11 @@
         {
             "documentation": " Sends a request to the server.\n\n This is a thin wrapper around {client.rpc.request} with some additional\n checks for capabilities and handler availability.\n\n@*param* `method` — LSP method name.\n\n@*param* `params` — LSP request params.\n\n@*param* `handler` — Response |lsp-handler| for this method.\n\n@*param* `bufnr` — (default: 0) Buffer handle, or 0 for current.\n\n@*return* `status` — indicates whether the request was successful.\n\n     If it is `false`, then it will always be `false` (the client has shutdown).\n\n@*return* `request_id` — Can be used with |Client:cancel_request()|.\n\n                             `nil` is request failed.\n to cancel the-request.\n @see |vim.lsp.buf_request_all()|\n\n```lua\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3182,7 +3095,6 @@
                         {
                             "documentation": "LSP method name.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ClientToServer.Request"
@@ -3194,10 +3106,12 @@
                         {
                             "documentation": "LSP request params.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    }
                                 },
                                 "view": "table?"
                             },
@@ -3206,10 +3120,12 @@
                         {
                             "documentation": "Response |lsp-handler| for this method.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.Handler"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.Handler"
+                                    }
                                 },
                                 "view": "(lsp.Handler)?"
                             },
@@ -3218,10 +3134,12 @@
                         {
                             "documentation": "(default: 0) Buffer handle, or 0 for current.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -3235,7 +3153,6 @@
                         {
                             "documentation": "indicates whether the request was successful.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -3247,10 +3164,12 @@
                         {
                             "documentation": "Can be used with |Client:cancel_request()|.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -3284,13 +3203,11 @@
         {
             "documentation": " Sends a request to the server and synchronously waits for the response.\n\n This is a wrapper around |Client:request()|\n\n@*param* `method` — LSP method name.\n\n@*param* `params` — LSP request params.\n\n@*param* `timeout_ms` — Maximum time in milliseconds to wait for\n\n                                a result. Defaults to 1000\n\n@*param* `bufnr` — (default: 0) Buffer handle, or 0 for current.\n\n@*return* — `result` and `err` from the |lsp-handler|.\n\n                 `nil` is the request was unsuccessful\n\n@*return* `err` — On timeout, cancel or error, where `err` is a\n\n                 string describing the failure reason.\n @see |vim.lsp.buf_request_sync()|\n\n```lua\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3302,7 +3219,6 @@
                         {
                             "documentation": "LSP method name.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ClientToServer.Request"
@@ -3314,7 +3230,6 @@
                         {
                             "documentation": "LSP request params.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "table"
@@ -3326,10 +3241,12 @@
                         {
                             "documentation": "Maximum time in milliseconds to wait for",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -3338,10 +3255,12 @@
                         {
                             "documentation": "(default: 0) Buffer handle, or 0 for current.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -3355,37 +3274,40 @@
                         {
                             "documentation": "`result` and `err` from the |lsp-handler|.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "fields": [
-                                        {
-                                            "documentation": "",
-                                            "infer": {
-                                                "optional": true,
-                                                "type": {
-                                                    "kind": "typereference",
-                                                    "value": "lsp.ResponseError"
+                                    "kind": "optional",
+                                    "type": {
+                                        "fields": [
+                                            {
+                                                "documentation": "",
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "optional",
+                                                        "type": {
+                                                            "kind": "typereference",
+                                                            "value": "lsp.ResponseError"
+                                                        }
+                                                    },
+                                                    "view": "(lsp.ResponseError)?"
                                                 },
-                                                "view": "(lsp.ResponseError)?"
+                                                "kind": "property",
+                                                "name": "err"
                                             },
-                                            "kind": "property",
-                                            "name": "err"
-                                        },
-                                        {
-                                            "documentation": "",
-                                            "infer": {
-                                                "optional": false,
-                                                "type": {
-                                                    "kind": "builtin",
-                                                    "value": "any"
+                                            {
+                                                "documentation": "",
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "any"
+                                                    },
+                                                    "view": "any"
                                                 },
-                                                "view": "any"
-                                            },
-                                            "kind": "property",
-                                            "name": "result"
-                                        }
-                                    ],
-                                    "kind": "table"
+                                                "kind": "property",
+                                                "name": "result"
+                                            }
+                                        ],
+                                        "kind": "table"
+                                    }
                                 },
                                 "view": "{ err: (lsp.ResponseError)?, result: any }?"
                             },
@@ -3394,10 +3316,12 @@
                         {
                             "documentation": "On timeout, cancel or error, where `err` is a",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -3431,7 +3355,6 @@
         {
             "documentation": "\n The current pending requests in flight to the server. Entries are key-value\n pairs with the key being the request id while the value is a table with\n `type`, `bufnr`, and `method` key-value pairs. `type` is either \"pending\"\n for an active request, or \"cancel\" for a cancel request. It will be\n \"complete\" ephemerally while executing |LspRequest| autocmds when replies\n are received from the server.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -3443,7 +3366,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -3456,7 +3378,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -3469,7 +3390,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -3514,10 +3434,12 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -3544,7 +3466,6 @@
         {
             "documentation": "\n RPC client object, for low level interaction with the client.\n See |vim.lsp.rpc.start()|.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.lsp.rpc.PublicClient"
@@ -3574,10 +3495,12 @@
         {
             "documentation": "\n Response from the server sent on `initialize` describing the server's capabilities.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ServerCapabilities"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ServerCapabilities"
+                    }
                 },
                 "view": "(lsp.ServerCapabilities)?"
             },
@@ -3604,10 +3527,12 @@
         {
             "documentation": "\n Response from the server sent on `initialize` describing server information (e.g. version).",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ServerInfo"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ServerInfo"
+                    }
                 },
                 "view": "(lsp.ServerInfo)?"
             },
@@ -3634,7 +3559,6 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.LSPObject"
@@ -3664,13 +3588,11 @@
         {
             "documentation": " Stops a client, optionally with force after a timeout.\n\n By default this sends a \"shutdown\" request to the server, escalating to force-stop if the server\n has not exited after `self.exit_timeout` milliseconds (unless `exit_timeout=false`).\n Calling stop() on a client that was previously requested to shutdown, will escalate to\n force-stop immediately, regardless of `force` (or `self.exit_timeout` if `force=nil`).\n\n Note: Forcing shutdown while a server is busy writing out project or index files can lead to\n file corruption.\n\n@*param* `force` — (default: `self.exit_timeout`) Decides whether to force-stop the server.\n\n - `false`: Do not force-stop after \"shutdown\" request.\n - `nil`: Defaults to `exit_timeout` from |vim.lsp.ClientConfig|.\n - `true`: Force-stop after \"shutdown\" request.\n - number: Wait up to `force` milliseconds before force-stop.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3682,19 +3604,21 @@
                         {
                             "documentation": "(default: `self.exit_timeout`) Decides whether to force-stop the server.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "builtin",
-                                            "value": "integer"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|integer)?"
                             },
@@ -3732,13 +3656,11 @@
         {
             "documentation": " Checks if a client supports a given method.\n Always returns true for unknown off-spec methods.\n\n Note: Some language server capabilities can be file specific.\n\n```lua\n--  LSP Message (direction: clientToServer).\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP Request (direction: clientToServer)\n--  LSP Notification (direction: clientToServer)\n--  Generated by gen_lsp.lua, keep at end of file.\n--  LSP registration methods\nmethod:\n    | 'callHierarchy/incomingCalls'\n    | 'callHierarchy/outgoingCalls'\n    | 'codeAction/resolve'\n    | 'codeLens/resolve'\n    | 'completionItem/resolve'\n    | 'documentLink/resolve'\n    | 'initialize'\n    | 'inlayHint/resolve'\n    | 'shutdown'\n    | 'textDocument/codeAction'\n    | 'textDocument/codeLens'\n    | 'textDocument/colorPresentation'\n    | 'textDocument/completion'\n    | 'textDocument/declaration'\n    | 'textDocument/definition'\n    | 'textDocument/diagnostic'\n    | 'textDocument/documentColor'\n    | 'textDocument/documentHighlight'\n    | 'textDocument/documentLink'\n    | 'textDocument/documentSymbol'\n    | 'textDocument/foldingRange'\n    | 'textDocument/formatting'\n    | 'textDocument/hover'\n    | 'textDocument/implementation'\n    | 'textDocument/inlayHint'\n    | 'textDocument/inlineCompletion'\n    | 'textDocument/inlineValue'\n    | 'textDocument/linkedEditingRange'\n    | 'textDocument/moniker'\n    | 'textDocument/onTypeFormatting'\n    | 'textDocument/prepareCallHierarchy'\n    | 'textDocument/prepareRename'\n    | 'textDocument/prepareTypeHierarchy'\n    | 'textDocument/rangeFormatting'\n    | 'textDocument/rangesFormatting'\n    | 'textDocument/references'\n    | 'textDocument/rename'\n    | 'textDocument/selectionRange'\n    | 'textDocument/semanticTokens/full'\n    | 'textDocument/semanticTokens/full/delta'\n    | 'textDocument/semanticTokens/range'\n    | 'textDocument/signatureHelp'\n    | 'textDocument/typeDefinition'\n    | 'textDocument/willSaveWaitUntil'\n    | 'typeHierarchy/subtypes'\n    | 'typeHierarchy/supertypes'\n    | 'workspaceSymbol/resolve'\n    | 'workspace/diagnostic'\n    | 'workspace/executeCommand'\n    | 'workspace/symbol'\n    | 'workspace/textDocumentContent'\n    | 'workspace/willCreateFiles'\n    | 'workspace/willDeleteFiles'\n    | 'workspace/willRenameFiles'\n    | '$/cancelRequest'\n    | '$/progress'\n    | '$/setTrace'\n    | 'exit'\n    | 'initialized'\n    | 'notebookDocument/didChange'\n    | 'notebookDocument/didClose'\n    | 'notebookDocument/didOpen'\n    | 'notebookDocument/didSave'\n    | 'textDocument/didChange'\n    | 'textDocument/didClose'\n    | 'textDocument/didOpen'\n    | 'textDocument/didSave'\n    | 'textDocument/willSave'\n    | 'window/workDoneProgress/cancel'\n    | 'workspace/didChangeConfiguration'\n    | 'workspace/didChangeWatchedFiles'\n    | 'workspace/didChangeWorkspaceFolders'\n    | 'workspace/didCreateFiles'\n    | 'workspace/didDeleteFiles'\n    | 'workspace/didRenameFiles'\n    | 'notebookDocument/sync'\n    | 'textDocument/semanticTokens'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3750,7 +3672,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -3771,10 +3692,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -3788,7 +3711,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -3825,13 +3747,15 @@
         {
             "documentation": "\n See [vim.lsp.ClientConfig].",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.WorkspaceFolder"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.WorkspaceFolder"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.WorkspaceFolder[]?"
             },
@@ -3858,13 +3782,11 @@
         {
             "documentation": " Logs the given error to the LSP log and to the error buffer.\n\n@*param* `code` — Error code\n\n@*param* `err` — Error arguments",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -3876,7 +3798,6 @@
                         {
                             "documentation": "Error code",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -3888,7 +3809,6 @@
                         {
                             "documentation": "Error arguments",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"

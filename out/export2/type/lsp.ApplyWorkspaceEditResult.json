@@ -4,7 +4,6 @@
         {
             "documentation": "\nIndicates whether the edit was applied or not.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "boolean"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nDepending on the client's failure handling strategy `failedChange` might\ncontain the index of the change that failed. This property is only available\nif the client signals a `failureHandlingStrategy` in its client capabilities.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uinteger"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uinteger"
+                    }
                 },
                 "view": "uinteger?"
             },
@@ -64,10 +65,12 @@
         {
             "documentation": "\nAn optional textual description for why the edit was not applied.\nThis may be used by the server for diagnostic logging or to provide\na suitable error for a request that triggered the edit.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

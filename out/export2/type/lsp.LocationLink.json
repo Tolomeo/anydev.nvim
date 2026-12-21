@@ -4,10 +4,12 @@
         {
             "documentation": "\nSpan of the origin of this link.\n\nUsed as the underlined span for mouse interaction. Defaults to the word range at\nthe definition position.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.Range"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.Range"
+                    }
                 },
                 "view": "(lsp.Range)?"
             },
@@ -34,7 +36,6 @@
         {
             "documentation": "\nThe full target range of this link. If the target for example is a symbol then target range is the\nrange enclosing this symbol not including leading/trailing whitespace but everything else\nlike comments. This information is typically used to highlight the range in the editor.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -64,7 +65,6 @@
         {
             "documentation": "\nThe range that should be selected and revealed when this link is being followed, e.g the name of a function.\nMust be contained by the `targetRange`. See also `DocumentSymbol#range`",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -94,7 +94,6 @@
         {
             "documentation": "\nThe target resource identifier of this link.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.DocumentUri"

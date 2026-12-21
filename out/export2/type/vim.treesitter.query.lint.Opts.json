@@ -4,7 +4,6 @@
         {
             "documentation": "\n Just clear current lint errors",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "boolean"
@@ -34,22 +33,24 @@
         {
             "documentation": " @inlinedoc\n\n Language(s) to use for checking the query.\n If multiple languages are specified, queries are validated for all of them",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "string"
                             },
-                            "kind": "array"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                "kind": "array"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|string[])?"
             },

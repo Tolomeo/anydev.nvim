@@ -4,13 +4,11 @@
         {
             "documentation": " Cmdline message window. Used for regular messages with cfg.msg.target == 'cmd'.\n Also contains 'ruler', 'showcmd' and search_cmd/count messages as virt_text.\n Messages that don't fit the 'cmdheight' are first shown in an expanded cmdline.\n Otherwise, or after an expanded cmdline is closed upon the first keypress, the\n cmdline contains the messages with spilled and duplicate lines indicators.",
             "infer": {
-                "optional": false,
                 "type": {
                     "fields": [
                         {
                             "documentation": "List of visible messages.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -62,7 +60,6 @@
                         {
                             "documentation": " Crop text to start column of 'last' virt_text.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -92,7 +89,6 @@
                         {
                             "documentation": " Time an error was printed that should not be overwritten.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -122,7 +118,6 @@
                         {
                             "documentation": " Last row of message to distinguish for placing virt_text.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -177,10 +172,12 @@
         {
             "documentation": "vim.on_key namespace while cmdline is expanded.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -207,10 +204,12 @@
         {
             "documentation": "vim.on_key namespace for paging in the dialog window.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -237,7 +236,6 @@
         {
             "documentation": " Number of times message is repeated.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -267,13 +265,11 @@
         {
             "documentation": " Move messages to expanded cmdline, dialog or pager to show in full.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -285,7 +281,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -325,13 +320,11 @@
         {
             "documentation": " Message window. Used for regular messages with cfg.msg.target == 'msg'.\n Automatically resizes to the text dimensions up to a point, at which point\n only the most recent messages will fit and be shown. A timer is started for\n each message whose callback will remove the message from the window again.",
             "infer": {
-                "optional": false,
                 "type": {
                     "fields": [
                         {
                             "documentation": "List of visible messages.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -383,7 +376,6 @@
                         {
                             "documentation": " Current width of the message window.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -438,7 +430,6 @@
         {
             "documentation": "Clear currently visible messages.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [],
                     "generics": [],
@@ -471,13 +462,11 @@
         {
             "documentation": " Open the message history in the pager.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -492,7 +481,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -532,13 +520,11 @@
         {
             "documentation": " Place the 'ruler' text in the cmdline window.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "MsgContent"
@@ -578,13 +564,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -596,7 +580,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "MsgContent"
@@ -608,7 +591,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -620,7 +602,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -632,7 +613,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -644,7 +624,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -665,7 +644,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -705,13 +683,11 @@
         {
             "documentation": " Place text from the 'showcmd' buffer in the cmdline.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "MsgContent"
@@ -751,13 +727,11 @@
         {
             "documentation": " Place the mode text in the cmdline.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "MsgContent"
@@ -797,7 +771,6 @@
         {
             "documentation": "Message id of the previous message.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -836,7 +809,6 @@
         {
             "documentation": " Concatenated content of the previous message.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -866,33 +838,34 @@
         {
             "documentation": " Adjust visibility and dimensions of the message windows after certain events.\n\n@*param* `tgt` — Target window to be positioned (nil for all).\n\n```lua\ntgt:\n    | 'cmd'\n    | 'dialog'\n    | 'msg'\n    | 'pager'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "Target window to be positioned (nil for all).",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "stringliteral",
-                                            "value": "'cmd'"
-                                        },
-                                        {
-                                            "kind": "stringliteral",
-                                            "value": "'dialog'"
-                                        },
-                                        {
-                                            "kind": "stringliteral",
-                                            "value": "'msg'"
-                                        },
-                                        {
-                                            "kind": "stringliteral",
-                                            "value": "'pager'"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "stringliteral",
+                                                "value": "'cmd'"
+                                            },
+                                            {
+                                                "kind": "stringliteral",
+                                                "value": "'dialog'"
+                                            },
+                                            {
+                                                "kind": "stringliteral",
+                                                "value": "'msg'"
+                                            },
+                                            {
+                                                "kind": "stringliteral",
+                                                "value": "'pager'"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "('cmd'|'dialog'|'msg'|'pager')?"
                             },
@@ -929,13 +902,11 @@
         {
             "documentation": "```lua\ntgt:\n    | 'cmd'\n    | 'dialog'\n    | 'msg'\n    | 'pager'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -964,7 +935,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -976,7 +946,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "MsgContent"
@@ -988,7 +957,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1000,7 +968,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1012,7 +979,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -1061,13 +1027,11 @@
         {
             "documentation": " Stored virt_text state.",
             "infer": {
-                "optional": false,
                 "type": {
                     "fields": [
                         {
                             "documentation": "[+x] bottom indicator in dialog window.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1100,7 +1064,6 @@
                         {
                             "documentation": " Whether placement of 'last' virt_text is delayed.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1130,16 +1093,17 @@
                         {
                             "documentation": "Table of mark IDs.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "fields": [
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "kind": "builtin",
-                                                    "value": "integer"
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "integer"
+                                                    }
                                                 },
                                                 "view": "integer?"
                                             },
@@ -1174,13 +1138,11 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "fields": [
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1210,7 +1172,6 @@
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1240,7 +1201,6 @@
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1270,7 +1230,6 @@
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1300,7 +1259,6 @@
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1330,7 +1288,6 @@
                                         {
                                             "documentation": "",
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1385,7 +1342,6 @@
                         {
                             "documentation": "status in last cmdline row.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1418,7 +1374,6 @@
                         {
                             "documentation": "[(x)] indicators in msg window.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1451,7 +1406,6 @@
                         {
                             "documentation": "[+x] top indicator in dialog window.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",

@@ -4,10 +4,12 @@
         {
             "documentation": "\nThe server is interested in notifications/requests for operations on files.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.FileOperationOptions"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.FileOperationOptions"
+                    }
                 },
                 "view": "(lsp.FileOperationOptions)?"
             },
@@ -34,19 +36,21 @@
         {
             "documentation": "\nThe server supports the `workspace/textDocumentContent` request.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.TextDocumentContentOptions"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.TextDocumentContentRegistrationOptions"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.TextDocumentContentOptions"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.TextDocumentContentRegistrationOptions"
+                            }
+                        ]
+                    }
                 },
                 "view": "(lsp.TextDocumentContentOptions|lsp.TextDocumentContentRegistrationOptions)?"
             },
@@ -73,10 +77,12 @@
         {
             "documentation": "\nThe server supports workspace folder.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.WorkspaceFoldersServerCapabilities"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.WorkspaceFoldersServerCapabilities"
+                    }
                 },
                 "view": "(lsp.WorkspaceFoldersServerCapabilities)?"
             },

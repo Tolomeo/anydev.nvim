@@ -4,13 +4,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -22,7 +20,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -82,13 +79,11 @@
         {
             "documentation": " Run an asynchronous parse, calling {on_parse} when complete.\n\n@*return* `trees` — the list of parsed trees, if parsing completed synchronously",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -100,19 +95,21 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "Range"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range)?"
                             },
@@ -121,15 +118,16 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "kind": "builtin",
-                                                    "value": "string"
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    }
                                                 },
                                                 "view": "string?"
                                             },
@@ -137,23 +135,25 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "arguments": [
-                                                        {
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "arguments": [
+                                                            {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            {
+                                                                "kind": "typereference",
+                                                                "value": "TSTree"
+                                                            }
+                                                        ],
+                                                        "base": {
                                                             "kind": "builtin",
-                                                            "value": "integer"
+                                                            "value": "table"
                                                         },
-                                                        {
-                                                            "kind": "typereference",
-                                                            "value": "TSTree"
-                                                        }
-                                                    ],
-                                                    "base": {
-                                                        "kind": "builtin",
-                                                        "value": "table"
-                                                    },
-                                                    "kind": "typegenericreference"
+                                                        "kind": "typegenericreference"
+                                                    }
                                                 },
                                                 "view": "table<integer, TSTree>?"
                                             },
@@ -176,23 +176,25 @@
                         {
                             "documentation": "the list of parsed trees, if parsing completed synchronously",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [
-                                        {
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "TSTree"
+                                            }
+                                        ],
+                                        "base": {
                                             "kind": "builtin",
-                                            "value": "integer"
+                                            "value": "table"
                                         },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "TSTree"
-                                        }
-                                    ],
-                                    "base": {
-                                        "kind": "builtin",
-                                        "value": "table"
-                                    },
-                                    "kind": "typegenericreference"
+                                        "kind": "typegenericreference"
+                                    }
                                 },
                                 "view": "table<integer, TSTree>?"
                             },
@@ -226,7 +228,6 @@
         {
             "documentation": "Callback handlers",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -272,7 +273,6 @@
         {
             "documentation": "Callback handlers (recursive)",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -318,7 +318,6 @@
         {
             "documentation": "Table of callback queues, keyed by each region for which the callbacks should be run",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -330,10 +329,12 @@
                                 "arguments": [
                                     {
                                         "infer": {
-                                            "optional": true,
                                             "type": {
-                                                "kind": "builtin",
-                                                "value": "string"
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                }
                                             },
                                             "view": "string?"
                                         },
@@ -341,23 +342,25 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": true,
                                             "type": {
-                                                "arguments": [
-                                                    {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "arguments": [
+                                                        {
+                                                            "kind": "builtin",
+                                                            "value": "integer"
+                                                        },
+                                                        {
+                                                            "kind": "typereference",
+                                                            "value": "TSTree"
+                                                        }
+                                                    ],
+                                                    "base": {
                                                         "kind": "builtin",
-                                                        "value": "integer"
+                                                        "value": "table"
                                                     },
-                                                    {
-                                                        "kind": "typereference",
-                                                        "value": "TSTree"
-                                                    }
-                                                ],
-                                                "base": {
-                                                    "kind": "builtin",
-                                                    "value": "table"
-                                                },
-                                                "kind": "typegenericreference"
+                                                    "kind": "typegenericreference"
+                                                }
                                             },
                                             "view": "table<integer, TSTree>?"
                                         },
@@ -402,7 +405,6 @@
         {
             "documentation": "Injected languages",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -445,13 +447,11 @@
         {
             "documentation": "```lua\ncb_name:\n    | 'changedtree'\n    | 'bytes'\n    | 'detach'\n    | 'child_added'\n    | 'child_removed'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -463,7 +463,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSCallbackName"
@@ -475,7 +474,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "unknown"
@@ -516,13 +514,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -534,7 +530,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -546,7 +541,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -558,7 +552,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -570,7 +563,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -582,7 +574,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -594,7 +585,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -606,7 +596,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -618,7 +607,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -630,7 +618,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -671,13 +658,11 @@
         {
             "documentation": " Extract injections according to:\n https://tree-sitter.github.io/tree-sitter/3-syntax-highlighting.html#language-injection",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -689,7 +674,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -717,7 +701,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.query.TSMetadata"
@@ -734,10 +717,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -746,7 +731,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -758,7 +742,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -798,13 +781,11 @@
         {
             "documentation": " Gets language injection regions by language.\n\n This is where most of the injection processing occurs.\n\n TODO: Allow for an offset predicate to tailor the injection range\n       instead of using the entire nodes range.\n\n```lua\nrange:\n    | true\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -816,7 +797,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -844,7 +824,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "ParserThreadState"
@@ -861,7 +840,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -917,7 +895,6 @@
         {
             "documentation": "Queries defining injected languages",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.treesitter.Query"
@@ -947,7 +924,6 @@
         {
             "documentation": "Whether the entire tree (excluding children) is valid.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "boolean"
@@ -977,13 +953,11 @@
         {
             "documentation": "Iterate through all the regions. fn returns a boolean to indicate if the\nregion is valid or not.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -995,12 +969,10 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -1011,7 +983,6 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "items": {
                                                         "kind": "typereference",
@@ -1029,7 +1000,6 @@
                                     "returns": [
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "boolean"
@@ -1076,7 +1046,6 @@
         {
             "documentation": "Language name",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -1106,13 +1075,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1124,7 +1091,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -1165,10 +1131,12 @@
         {
             "documentation": "\n\n\n[View documents](command:extension.lua.doc?[\"en-us/51/manual.html/pdf-file\"])\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "file*"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "file*"
+                    }
                 },
                 "view": "file*?"
             },
@@ -1195,35 +1163,35 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "view": "string"
                                 },
-                                "view": "string"
+                                "name": "logtype"
                             },
-                            "name": "logtype"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "view": "string"
                                 },
-                                "view": "string"
-                            },
-                            "name": "msg"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": []
+                                "name": "msg"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": []
+                    }
                 },
                 "view": "fun(logtype: string, msg: string)?"
             },
@@ -1250,7 +1218,6 @@
         {
             "documentation": "The total number of regions. Since _regions can have holes, we cannot simply read this value from #_regions.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -1280,7 +1247,6 @@
         {
             "documentation": "Number of valid regions",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -1310,13 +1276,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1328,7 +1292,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1340,7 +1303,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1352,7 +1314,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1364,7 +1325,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1376,7 +1336,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1388,7 +1347,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1400,7 +1358,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1412,7 +1369,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1424,7 +1380,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1436,7 +1391,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1448,7 +1402,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1489,13 +1442,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1507,7 +1458,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "unknown"
@@ -1548,13 +1498,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1595,7 +1543,6 @@
         {
             "documentation": "Options",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "table"
@@ -1625,10 +1572,12 @@
         {
             "documentation": "Parent LanguageTree",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.treesitter.LanguageTree"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.treesitter.LanguageTree"
+                    }
                 },
                 "view": "(vim.treesitter.LanguageTree)?"
             },
@@ -1655,13 +1604,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1673,26 +1620,28 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        },
-                                        {
-                                            "items": {
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
                                                 "kind": "typereference",
                                                 "value": "Range"
                                             },
-                                            "kind": "array"
-                                        }
-                                    ]
+                                            {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "Range"
+                                                },
+                                                "kind": "array"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range|Range[])?"
                             },
@@ -1701,7 +1650,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "ParserThreadState"
@@ -1718,7 +1666,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -1743,7 +1690,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1780,13 +1726,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1798,26 +1742,28 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        },
-                                        {
-                                            "items": {
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
                                                 "kind": "typereference",
                                                 "value": "Range"
                                             },
-                                            "kind": "array"
-                                        }
-                                    ]
+                                            {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "Range"
+                                                },
+                                                "kind": "array"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range|Range[])?"
                             },
@@ -1826,7 +1772,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "ParserThreadState"
@@ -1843,7 +1788,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1858,7 +1802,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1870,7 +1813,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "number"
@@ -1907,7 +1849,6 @@
         {
             "documentation": "Parser for language",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "TSParser"
@@ -1937,13 +1878,15 @@
         {
             "documentation": "Range for which injections have been processed",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "Range"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "Range"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "Range[]?"
             },
@@ -1970,13 +1913,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -1988,19 +1929,21 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "Range"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range)?"
                             },
@@ -2009,15 +1952,16 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "kind": "builtin",
-                                                    "value": "string"
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    }
                                                 },
                                                 "view": "string?"
                                             },
@@ -2025,23 +1969,25 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "arguments": [
-                                                        {
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "arguments": [
+                                                            {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            {
+                                                                "kind": "typereference",
+                                                                "value": "TSTree"
+                                                            }
+                                                        ],
+                                                        "base": {
                                                             "kind": "builtin",
-                                                            "value": "integer"
+                                                            "value": "table"
                                                         },
-                                                        {
-                                                            "kind": "typereference",
-                                                            "value": "TSTree"
-                                                        }
-                                                    ],
-                                                    "base": {
-                                                        "kind": "builtin",
-                                                        "value": "table"
-                                                    },
-                                                    "kind": "typegenericreference"
+                                                        "kind": "typegenericreference"
+                                                    }
                                                 },
                                                 "view": "table<integer, TSTree>?"
                                             },
@@ -2088,7 +2034,6 @@
         {
             "documentation": "Table of regions for which the tree is currently running an async parse",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2131,26 +2076,28 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        {
-                            "items": {
-                                "kind": "typereference",
-                                "value": "Range6"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "builtin",
+                                "value": "integer"
                             },
-                            "kind": "array"
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                            {
+                                "items": {
+                                    "kind": "typereference",
+                                    "value": "Range6"
+                                },
+                                "kind": "array"
+                            }
+                        ],
+                        "base": {
+                            "kind": "builtin",
+                            "value": "table"
+                        },
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<integer, Range6[]>?"
             },
@@ -2177,13 +2124,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2195,19 +2140,21 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        }
-                                    ]
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "Range"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range)?"
                             },
@@ -2216,10 +2163,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    }
                                 },
                                 "view": "string?"
                             },
@@ -2228,23 +2177,25 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [
-                                        {
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "TSTree"
+                                            }
+                                        ],
+                                        "base": {
                                             "kind": "builtin",
-                                            "value": "integer"
+                                            "value": "table"
                                         },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "TSTree"
-                                        }
-                                    ],
-                                    "base": {
-                                        "kind": "builtin",
-                                        "value": "table"
-                                    },
-                                    "kind": "typegenericreference"
+                                        "kind": "typegenericreference"
+                                    }
                                 },
                                 "view": "table<integer, TSTree>?"
                             },
@@ -2282,13 +2233,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2329,7 +2278,6 @@
         {
             "documentation": "Buffer or string to parse",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -2368,13 +2316,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2386,7 +2332,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "ParserThreadState"
@@ -2398,7 +2343,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2439,7 +2383,6 @@
         {
             "documentation": "Reference to parsed tree (one for each language).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2482,7 +2425,6 @@
         {
             "documentation": "Set of valid region IDs.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -2525,13 +2467,11 @@
         {
             "documentation": " Adds a child language to this |LanguageTree|.\n\n If the language already exists as a child, it will first be removed.\n\n@*param* `lang` — Language to add.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2543,7 +2483,6 @@
                         {
                             "documentation": "Language to add.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -2560,7 +2499,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2597,13 +2535,11 @@
         {
             "documentation": " Returns a map of language to child tree.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2620,7 +2556,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -2670,13 +2605,11 @@
         {
             "documentation": " Determines whether {range} is contained in the |LanguageTree|.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2688,7 +2621,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "Range4"
@@ -2705,7 +2637,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -2742,13 +2673,11 @@
         {
             "documentation": " Destroys this |LanguageTree| and all its children.\n\n Any cleanup logic should be performed here.\n\n Note: This DOES NOT remove this tree from a parent. Instead,\n `remove_child` must be called on the parent to remove it.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2789,13 +2718,11 @@
         {
             "documentation": " Invokes the callback for each |LanguageTree| recursively.\n\n Note: This includes the invoking tree's child trees as well.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2807,12 +2734,10 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "typereference",
                                                     "value": "TSTree"
@@ -2823,7 +2748,6 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "typereference",
                                                     "value": "vim.treesitter.LanguageTree"
@@ -2873,13 +2797,11 @@
         {
             "documentation": "Gets the set of included regions managed by this LanguageTree. This can be different from the\nregions set by injection query, because a partial |LanguageTree:parse()| drops the regions\noutside the requested range.\nEach list represents a range in the form of\n{ {start_row}, {start_col}, {start_bytes}, {end_row}, {end_col}, {end_bytes} }.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2896,7 +2818,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -2949,13 +2870,11 @@
         {
             "documentation": " Invalidates this parser and its children.\n\n Should only be called when the tracked state of the LanguageTree is not valid against the parse\n tree in treesitter. Doesn't clear filesystem cache. Called often, so needs to be fast.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -2967,7 +2886,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -3017,13 +2935,11 @@
         {
             "documentation": " Returns whether this LanguageTree is valid, i.e., |LanguageTree:trees()| reflects the latest\n state of the source. If invalid, user should call |LanguageTree:parse()|.\n\n@*param* `exclude_children` — whether to ignore the validity of children (default `false`)\n\n@*param* `range` — range (or list of ranges, sorted by starting point in ascending order) to check for validity",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3035,10 +2951,12 @@
                         {
                             "documentation": "whether to ignore the validity of children (default `false`)",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -3047,22 +2965,24 @@
                         {
                             "documentation": "range (or list of ranges, sorted by starting point in ascending order) to check for validity",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        },
-                                        {
-                                            "items": {
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
                                                 "kind": "typereference",
                                                 "value": "Range"
                                             },
-                                            "kind": "array"
-                                        }
-                                    ]
+                                            {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "Range"
+                                                },
+                                                "kind": "array"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(Range|Range[])?"
                             },
@@ -3076,7 +2996,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -3113,13 +3032,11 @@
         {
             "documentation": " Gets the language of this tree node.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3136,7 +3053,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -3173,13 +3089,11 @@
         {
             "documentation": " Gets the appropriate language that contains {range}.\n\n@*return* `tree` — Managing {range}",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3191,7 +3105,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "Range4"
@@ -3208,7 +3121,6 @@
                         {
                             "documentation": "Managing {range}",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3245,13 +3157,11 @@
         {
             "documentation": " Gets the smallest named node that contains {range}.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3263,7 +3173,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "Range4"
@@ -3275,10 +3184,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    }
                                 },
                                 "view": "(vim.treesitter.LanguageTree.tree_for_range.Opts)?"
                             },
@@ -3292,10 +3203,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -3329,13 +3242,11 @@
         {
             "documentation": " @nodoc\n\n LanguageTree contains a tree of parsers: the root treesitter parser for {lang} and any\n \"injected\" language parsers, which themselves may inject other languages, recursively.\n\n@*param* `source` — Buffer or text string to parse\n\n@*param* `lang` — Root language of this tree\n\n@*return* `parser` — object",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "Buffer or text string to parse",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -3356,7 +3267,6 @@
                         {
                             "documentation": "Root language of this tree",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -3368,10 +3278,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.treesitter.LanguageTree.new.Opts"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.treesitter.LanguageTree.new.Opts"
+                                    }
                                 },
                                 "view": "(vim.treesitter.LanguageTree.new.Opts)?"
                             },
@@ -3385,7 +3297,6 @@
                         {
                             "documentation": "object",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3421,13 +3332,11 @@
         {
             "documentation": " Gets the smallest node that contains {range}.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3439,7 +3348,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "Range4"
@@ -3451,10 +3359,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    }
                                 },
                                 "view": "(vim.treesitter.LanguageTree.tree_for_range.Opts)?"
                             },
@@ -3468,10 +3378,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -3505,13 +3417,11 @@
         {
             "documentation": "Returns the parent tree. `nil` for the root tree.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3528,10 +3438,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.treesitter.LanguageTree"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.treesitter.LanguageTree"
+                                    }
                                 },
                                 "view": "(vim.treesitter.LanguageTree)?"
                             },
@@ -3565,13 +3477,11 @@
         {
             "documentation": " Recursively parse all regions in the language tree using |treesitter-parsers|\n for the corresponding languages and run injection queries on the parsed trees\n to determine whether child trees should be created and parsed.\n\n Any region with empty range (`{}`, typically only the root tree) is always parsed;\n otherwise (typically injections) only if it intersects {range} (or if {range} is `true`).\n\n@*param* `range` — : Parse this range (or list of ranges, sorted by starting\n\n     point in ascending order) in the parser's source.\n     Set to `true` to run a complete parse of the source (Note: Can be slow!)\n     Set to `false|nil` to only parse regions with empty ranges (typically\n     only the root tree without injections).\n\n@*param* `on_parse` — Function invoked when parsing completes.\n\n     When provided and `vim.g._ts_force_sync_parsing` is not set, parsing will run\n     asynchronously. The first argument to the function is a string representing the error type,\n     in case of a failure (currently only possible for timeouts). The second argument is the list\n     of trees returned by the parse (upon success), or `nil` if the parse timed out (determined\n     by 'redrawtime').\n\n     If parsing was still able to finish synchronously (within 3ms), `parse()` returns the list\n     of trees. Otherwise, it returns `nil`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3583,26 +3493,28 @@
                         {
                             "documentation": ": Parse this range (or list of ranges, sorted by starting",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "union",
-                                    "types": [
-                                        {
-                                            "kind": "builtin",
-                                            "value": "boolean"
-                                        },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "Range"
-                                        },
-                                        {
-                                            "items": {
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "union",
+                                        "types": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            },
+                                            {
                                                 "kind": "typereference",
                                                 "value": "Range"
                                             },
-                                            "kind": "array"
-                                        }
-                                    ]
+                                            {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "Range"
+                                                },
+                                                "kind": "array"
+                                            }
+                                        ]
+                                    }
                                 },
                                 "view": "(boolean|Range|Range[])?"
                             },
@@ -3611,48 +3523,54 @@
                         {
                             "documentation": "Function invoked when parsing completes.",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [
-                                        {
-                                            "infer": {
-                                                "optional": true,
-                                                "type": {
-                                                    "kind": "builtin",
-                                                    "value": "string"
-                                                },
-                                                "view": "string?"
-                                            },
-                                            "name": "err"
-                                        },
-                                        {
-                                            "infer": {
-                                                "optional": true,
-                                                "type": {
-                                                    "arguments": [
-                                                        {
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [
+                                            {
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "optional",
+                                                        "type": {
                                                             "kind": "builtin",
-                                                            "value": "integer"
-                                                        },
-                                                        {
-                                                            "kind": "typereference",
-                                                            "value": "TSTree"
+                                                            "value": "string"
                                                         }
-                                                    ],
-                                                    "base": {
-                                                        "kind": "builtin",
-                                                        "value": "table"
                                                     },
-                                                    "kind": "typegenericreference"
+                                                    "view": "string?"
                                                 },
-                                                "view": "table<integer, TSTree>?"
+                                                "name": "err"
                                             },
-                                            "name": "trees"
-                                        }
-                                    ],
-                                    "generics": [],
-                                    "kind": "function",
-                                    "returns": []
+                                            {
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "optional",
+                                                        "type": {
+                                                            "arguments": [
+                                                                {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                },
+                                                                {
+                                                                    "kind": "typereference",
+                                                                    "value": "TSTree"
+                                                                }
+                                                            ],
+                                                            "base": {
+                                                                "kind": "builtin",
+                                                                "value": "table"
+                                                            },
+                                                            "kind": "typegenericreference"
+                                                        }
+                                                    },
+                                                    "view": "table<integer, TSTree>?"
+                                                },
+                                                "name": "trees"
+                                            }
+                                        ],
+                                        "generics": [],
+                                        "kind": "function",
+                                        "returns": []
+                                    }
                                 },
                                 "view": "fun(err?: string, trees?: table<integer, TSTree>)?"
                             },
@@ -3666,23 +3584,25 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [
-                                        {
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [
+                                            {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            {
+                                                "kind": "typereference",
+                                                "value": "TSTree"
+                                            }
+                                        ],
+                                        "base": {
                                             "kind": "builtin",
-                                            "value": "integer"
+                                            "value": "table"
                                         },
-                                        {
-                                            "kind": "typereference",
-                                            "value": "TSTree"
-                                        }
-                                    ],
-                                    "base": {
-                                        "kind": "builtin",
-                                        "value": "table"
-                                    },
-                                    "kind": "typegenericreference"
+                                        "kind": "typegenericreference"
+                                    }
                                 },
                                 "view": "table<integer, TSTree>?"
                             },
@@ -3716,13 +3636,11 @@
         {
             "documentation": " Registers callbacks for the [LanguageTree].\n\n@*param* `cbs` — An [nvim_buf_attach()]-like table argument with the following handlers:\n\n           - `on_bytes` : see [nvim_buf_attach()].\n           - `on_changedtree` : a callback that will be called every time the tree has syntactical changes.\n              It will be passed two arguments: a table of the ranges (as node ranges) that\n              changed and the changed tree.\n           - `on_child_added` : emitted when a child is added to the tree.\n           - `on_child_removed` : emitted when a child is removed from the tree.\n           - `on_detach` : emitted when the buffer is detached, see [nvim_buf_detach_event].\n              Takes one argument, the number of the buffer.\n\n@*param* `recursive` — Apply callbacks recursively for all children. Any new children will\n\n                           also inherit the callbacks.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3734,7 +3652,6 @@
                         {
                             "documentation": "An [nvim_buf_attach()]-like table argument with the following handlers:",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
@@ -3759,10 +3676,12 @@
                         {
                             "documentation": "Apply callbacks recursively for all children. Any new children will",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -3800,13 +3719,11 @@
         {
             "documentation": " Removes a child language from this |LanguageTree|.\n\n@*param* `lang` — Language to remove.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3818,7 +3735,6 @@
                         {
                             "documentation": "Language to remove.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -3859,13 +3775,11 @@
         {
             "documentation": " Sets the included regions that should be parsed by this |LanguageTree|.\n A region is a set of nodes and/or ranges that will be parsed in the same context.\n\n For example, `{ { node1 }, { node2} }` contains two separate regions.\n They will be parsed by the parser in two different contexts, thus resulting\n in two separate trees.\n\n On the other hand, `{ { node1, node2 } }` is a single region consisting of\n two nodes. This will be parsed by the parser in a single context, thus resulting\n in a single tree.\n\n This allows for embedded languages to be parsed together across different\n nodes, which is useful for templating languages like ERB and EJS.\n\n@*param* `new_regions` — List of regions this tree should manage and parse.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3877,7 +3791,6 @@
                         {
                             "documentation": "List of regions this tree should manage and parse.",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "items": {
@@ -3937,13 +3850,11 @@
         {
             "documentation": " Returns the source content of the language tree (bufnr or string).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -3960,7 +3871,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -4006,13 +3916,11 @@
         {
             "documentation": " Gets the tree that contains {range}.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -4024,7 +3932,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "Range4"
@@ -4036,10 +3943,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.treesitter.LanguageTree.tree_for_range.Opts"
+                                    }
                                 },
                                 "view": "(vim.treesitter.LanguageTree.tree_for_range.Opts)?"
                             },
@@ -4053,10 +3962,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSTree"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSTree"
+                                    }
                                 },
                                 "view": "TSTree?"
                             },
@@ -4090,13 +4001,11 @@
         {
             "documentation": " Returns all trees of the regions parsed by this parser.\n Does not include child languages.\n The result is list-like if\n * this LanguageTree is the root, in which case the result is empty or a singleton list; or\n * the root LanguageTree is fully parsed.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.treesitter.LanguageTree"
@@ -4113,7 +4022,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {

@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe format options",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.FormattingOptions"
@@ -34,7 +33,6 @@
         {
             "documentation": "\nThe ranges to format",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -67,7 +65,6 @@
         {
             "documentation": "\nThe document to format.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.TextDocumentIdentifier"
@@ -97,10 +94,12 @@
         {
             "documentation": "\nAn optional token that a server can use to report work done progress.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ProgressToken"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ProgressToken"
+                    }
                 },
                 "view": "(lsp.ProgressToken)?"
             },

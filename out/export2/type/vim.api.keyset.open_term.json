@@ -4,10 +4,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,57 +36,55 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "stringliteral",
-                                    "value": "\"input\""
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "stringliteral",
+                                        "value": "\"input\""
+                                    },
+                                    "view": "\"input\""
                                 },
-                                "view": "\"input\""
+                                "name": "_"
                             },
-                            "name": "_"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "name": "term"
                             },
-                            "name": "term"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "name": "bufnr"
                             },
-                            "name": "bufnr"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "any"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "any"
+                                    },
+                                    "view": "any"
                                 },
-                                "view": "any"
-                            },
-                            "name": "data"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": []
+                                "name": "data"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": []
+                    }
                 },
                 "view": "fun(_: \"input\", term: integer, bufnr: integer, data: any)?"
             },

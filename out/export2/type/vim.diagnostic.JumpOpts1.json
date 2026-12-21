@@ -4,10 +4,12 @@
         {
             "documentation": "\n Go to the diagnostic with the highest severity.\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": "\n The number of diagnostics to move by, starting from {pos}. A positive\n integer moves forward by {count} diagnostics, while a negative integer moves\n backward by {count} diagnostics. Mutually exclusive with {diagnostic}.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -64,37 +68,37 @@
         {
             "documentation": "(deprecated) use pos",
             "infer": {
-                "optional": true,
                 "type": {
-                    "fields": [
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "fields": [
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "kind": "index",
+                                "name": "1"
                             },
-                            "kind": "index",
-                            "name": "1"
-                        },
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
-                            },
-                            "kind": "index",
-                            "name": "2"
-                        }
-                    ],
-                    "kind": "table"
+                                "kind": "index",
+                                "name": "2"
+                            }
+                        ],
+                        "kind": "table"
+                    }
                 },
                 "view": "[integer, integer]?"
             },
@@ -121,10 +125,12 @@
         {
             "documentation": "\n The diagnostic to jump to. Mutually exclusive with {count}, {namespace},\n and {severity}.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.Diagnostic"
+                    }
                 },
                 "view": "(vim.Diagnostic)?"
             },
@@ -151,10 +157,12 @@
         {
             "documentation": "\n Limit diagnostics to only enabled or disabled. If nil, enablement is ignored.\n See |vim.diagnostic.enable()|\n (default: `nil`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -181,19 +189,21 @@
         {
             "documentation": "(deprecated) use on_jump",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "kind": "builtin",
-                            "value": "table"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "kind": "builtin",
+                                "value": "table"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|table)?"
             },
@@ -220,10 +230,12 @@
         {
             "documentation": "\n Limit diagnostics to those spanning the specified line number.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -250,22 +262,24 @@
         {
             "documentation": "\n Limit diagnostics to one or more namespaces.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "integer"
                             },
-                            "kind": "array"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                "kind": "array"
+                            }
+                        ]
+                    }
                 },
                 "view": "(integer|integer[])?"
             },
@@ -292,35 +306,38 @@
         {
             "documentation": "\n Optional callback invoked with the diagnostic that was jumped to.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": true,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "optional",
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.Diagnostic"
+                                        }
+                                    },
+                                    "view": "(vim.Diagnostic)?"
                                 },
-                                "view": "(vim.Diagnostic)?"
+                                "name": "diagnostic"
                             },
-                            "name": "diagnostic"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
-                            },
-                            "name": "bufnr"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": []
+                                "name": "bufnr"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": []
+                    }
                 },
                 "view": "fun(diagnostic?: vim.Diagnostic, bufnr: integer)?"
             },
@@ -347,37 +364,37 @@
         {
             "documentation": "\n Cursor position as a `(row, col)` tuple. See |nvim_win_get_cursor()|. Used\n to find the nearest diagnostic when {count} is used. Only used when {count}\n is non-nil. Default is the current cursor position.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "fields": [
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "fields": [
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "kind": "index",
+                                "name": "1"
                             },
-                            "kind": "index",
-                            "name": "1"
-                        },
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
-                            },
-                            "kind": "index",
-                            "name": "2"
-                        }
-                    ],
-                    "kind": "table"
+                                "kind": "index",
+                                "name": "2"
+                            }
+                        ],
+                        "kind": "table"
+                    }
                 },
                 "view": "[integer, integer]?"
             },
@@ -404,10 +421,12 @@
         {
             "documentation": "\n See |diagnostic-severity|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.SeverityFilter"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.SeverityFilter"
+                    }
                 },
                 "view": "(vim.diagnostic.SeverityFilter)?"
             },
@@ -434,10 +453,12 @@
         {
             "documentation": "(deprecated) use winid",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -464,10 +485,12 @@
         {
             "documentation": " Window ID\n (default: `0`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -494,10 +517,12 @@
         {
             "documentation": "\n Whether to loop around file or not. Similar to 'wrapscan'.\n (default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },

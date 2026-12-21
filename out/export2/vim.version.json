@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": "\n Creates a new Version object, or returns `nil` if `version` is invalid.\n\n@*param* `strict` — Reject \"1.0\", \"0-x\", \"3.2a\" or other non-conforming version strings\n\n Adapted from https://github.com/folke/lazy.nvim",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -41,10 +38,12 @@
                                 {
                                     "documentation": "Reject \"1.0\", \"0-x\", \"3.2a\" or other non-conforming version strings",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -58,10 +57,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.Version"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.Version"
+                                            }
                                         },
                                         "view": "(vim.Version)?"
                                     },
@@ -94,13 +95,11 @@
                 {
                     "documentation": " Parses and compares two version objects (the result of |vim.version.parse()|, or\n specified literally as a `{major, minor, patch}` tuple, e.g. `{1, 0, 3}`).\n\n Example:\n\n ```lua\n if vim.version.cmp({1,0,3}, {0,2,1}) == 0 then\n   -- ...\n end\n local v1 = vim.version.parse('1.0.3-pre')\n local v2 = vim.version.parse('0.2.1')\n if vim.version.cmp(v1, v2) == 0 then\n   -- ...\n end\n ```\n\n @note Per semver, build metadata is ignored when comparing two otherwise-equivalent versions.\n @since 11\n\n@*param* `v1` — Version object.\n\n@*param* `v2` — Version to compare with `v1`.\n\n@*return* — -1 if `v1 < v2`, 0 if `v1 == v2`, 1 if `v1 > v2`.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Version object.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -128,7 +127,6 @@
                                 {
                                     "documentation": "Version to compare with `v1`.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -161,7 +159,6 @@
                                 {
                                     "documentation": "-1 if `v1 < v2`, 0 if `v1 == v2`, 1 if `v1 > v2`.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -197,13 +194,11 @@
                 {
                     "documentation": "Returns `true` if the given versions are equal. See |vim.version.cmp()| for usage.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -231,7 +226,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -264,7 +258,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -300,13 +293,11 @@
                 {
                     "documentation": "Returns `true` if `v1 >= v2`. See |vim.version.cmp()| for usage.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -334,7 +325,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -367,7 +357,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -403,13 +392,11 @@
                 {
                     "documentation": "Returns `true` if `v1 > v2`. See |vim.version.cmp()| for usage.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -437,7 +424,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -470,7 +456,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -506,13 +491,11 @@
                 {
                     "documentation": " Computes the common range shared by the given ranges.\n\n @since 14\n\n@*param* `r1` — First range to intersect.\n\n@*param* `r2` — Second range to intersect.\n\n@*return* `Maximal` — range that is present inside both `r1` and `r2`.\n\n   `nil` if such range does not exist.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "First range to intersect.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.VersionRange"
@@ -524,7 +507,6 @@
                                 {
                                     "documentation": "Second range to intersect.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.VersionRange"
@@ -541,10 +523,12 @@
                                 {
                                     "documentation": "range that is present inside both `r1` and `r2`.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.VersionRange"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.VersionRange"
+                                            }
                                         },
                                         "view": "(vim.VersionRange)?"
                                     },
@@ -577,13 +561,11 @@
                 {
                     "documentation": "TODO: generalize this, move to func.lua",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "genericreference",
@@ -600,7 +582,6 @@
                                 {
                                     "constraints": [
                                         {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "typereference",
                                                 "value": "vim.Version"
@@ -617,10 +598,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
-                                            "kind": "genericreference",
-                                            "value": "T"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "genericreference",
+                                                "value": "T"
+                                            }
                                         },
                                         "view": "<T:vim.Version>?"
                                     },
@@ -653,13 +636,11 @@
                 {
                     "documentation": "Returns `true` if `v1 <= v2`. See |vim.version.cmp()| for usage.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -687,7 +668,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -720,7 +700,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -756,13 +735,11 @@
                 {
                     "documentation": "Returns `true` if `v1 < v2`. See |vim.version.cmp()| for usage.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -790,7 +767,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -823,7 +799,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -859,13 +834,11 @@
                 {
                     "documentation": " Parses a semantic version string and returns a version object which can be used with other\n `vim.version` functions. For example \"1.0.1-rc1+build.2\" returns:\n\n ```\n { major = 1, minor = 0, patch = 1, prerelease = \"rc1\", build = \"build.2\" }\n ```\n\n\n@*param* `version` — Version string to parse.\n\n@*param* `opts` — Options for parsing.\n\n@*return* — `Version` object or `nil` if input is invalid.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Version string to parse.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -877,10 +850,12 @@
                                 {
                                     "documentation": "Options for parsing.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.version.parse.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.version.parse.Opts"
+                                            }
                                         },
                                         "view": "(vim.version.parse.Opts)?"
                                     },
@@ -894,10 +869,12 @@
                                 {
                                     "documentation": "`Version` object or `nil` if input is invalid.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.Version"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.Version"
+                                            }
                                         },
                                         "view": "(vim.Version)?"
                                     },
@@ -930,13 +907,11 @@
                 {
                     "documentation": " Parses a semver |version-range| \"spec\" and returns |vim.VersionRange| object:\n @since 11\n\n@*param* `spec` — Version range \"spec\"\n\n Adapted from https://github.com/folke/lazy.nvim",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Version range \"spec\"",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -953,10 +928,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.VersionRange"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.VersionRange"
+                                            }
                                         },
                                         "view": "(vim.VersionRange)?"
                                     },

@@ -4,10 +4,12 @@
         {
             "documentation": " Whether to use the |location-list| or the |quickfix| list in the default handler.\n ```lua\n vim.lsp.buf.definition({ loclist = true })\n vim.lsp.buf.references(nil, { loclist = false })\n ```",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,24 +36,25 @@
         {
             "documentation": "\n list-handler replacing the default handler.\n Called for any non-empty result.\n This table can be used with |setqflist()| or |setloclist()|. E.g.:\n ```lua\n local function on_list(options)\n   vim.fn.setqflist({}, ' ', options)\n   vim.cmd.cfirst()\n end\n\n vim.lsp.buf.definition({ on_list = on_list })\n vim.lsp.buf.references(nil, { on_list = on_list })\n ```",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.LocationOpts.OnList"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.LocationOpts.OnList"
+                                    },
+                                    "view": "vim.lsp.LocationOpts.OnList"
                                 },
-                                "view": "vim.lsp.LocationOpts.OnList"
-                            },
-                            "name": "t"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": []
+                                "name": "t"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": []
+                    }
                 },
                 "view": "fun(t: vim.lsp.LocationOpts.OnList)?"
             },
@@ -78,10 +81,12 @@
         {
             "documentation": "\n Jump to existing window if buffer is already open.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },

@@ -4,19 +4,21 @@
         {
             "documentation": "\nThe human-readable doc-comment of this parameter. Will be shown\nin the UI but can be omitted.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.MarkupContent"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.MarkupContent"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|lsp.MarkupContent)?"
             },
@@ -43,7 +45,6 @@
         {
             "documentation": "\nThe label of this parameter information.\n\nEither a string or an inclusive start and exclusive end offsets within its containing\nsignature label. (see SignatureInformation.label). The offsets are based on a UTF-16\nstring representation as `Position` and `Range` does.\n\nTo avoid ambiguities a server should use the [start, end] offset value instead of using\na substring. Whether a client support this is controlled via `labelOffsetSupport` client\ncapability.\n\n*Note*: a label of type string should be a substring of its containing signature label.\nIts intended use case is to highlight the parameter label part in the `SignatureInformation.label`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -56,7 +57,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "uinteger"
@@ -69,7 +69,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "uinteger"

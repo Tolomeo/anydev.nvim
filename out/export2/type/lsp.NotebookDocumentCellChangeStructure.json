@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe change to the cell array.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.NotebookCellArrayChange"
@@ -34,13 +33,15 @@
         {
             "documentation": "\nAdditional closed cell text documents.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.TextDocumentIdentifier"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.TextDocumentIdentifier"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.TextDocumentIdentifier[]?"
             },
@@ -67,13 +68,15 @@
         {
             "documentation": "\nAdditional opened cell text documents.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.TextDocumentItem"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.TextDocumentItem"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.TextDocumentItem[]?"
             },

@@ -201,6 +201,20 @@ local builtins = {
 	["function"] = { kind = "builtin", value = "function" },
 }
 
+local function optional(type)
+	return {
+		kind = "optional",
+		type = type,
+	}
+end
+
+local function union(types)
+	return {
+		kind = "union",
+		types = types
+	}
+end
+
 export.makeTypeObject["nil"] = function(source)
 	return util.deepCopy(builtins[source.type])
 end
@@ -249,7 +263,6 @@ export.makeTypeObject["table"] = function(source, uri)
 				--TODO: CALCULATE META? CALCULATE OPTIONAL?
 				local meta = { "public" }
 				local infer = {
-					optional = false,
 					type = {
 						kind = "typereference",
 						value = doc.enum[1],
@@ -593,10 +606,12 @@ function export.inferObject(sources, resolveType)
 	for _, source in ipairs(sources) do
 		local infer = vm.getInfer(source)
 		local view = infer:view(wsRootUri)
-		local optional = infer.node:isOptional()
+		local isOptional = infer.node:isOptional()
 
 		if view == "any" then
-			return { view = view, type = util.deepCopy(builtins["any"]), optional = optional }, infer, source
+			local any = util.deepCopy(builtins["any"])
+			local type = isOptional and optional(any) or any
+			return { view = view, type = type }, infer, source
 		end
 
 		local typeNodes = {}
@@ -650,13 +665,16 @@ function export.inferObject(sources, resolveType)
 		end
 
 		if #types == 1 then
-			return { view = view, type = types[1], optional = optional }, infer, source
+			local type = isOptional and optional(types[1]) or types[1]
+			return { view = view, type = type }, infer, source
 		elseif #types > 1 then
-			return { view = view, type = { kind = "union", types = types }, optional = optional }, infer, source
+			local type = isOptional and optional(union(types)) or union(types)
+			return { view = view, type = type }, infer, source
 		end
 	end
 
-	return { view = "unknown", type = util.deepCopy(builtins["unknown"]), optional = false }, nil, nil
+	local type = util.deepCopy(builtins["unknown"])
+	return { view = "unknown", type = type }, nil, nil
 end
 
 export.fieldsObject = function(source)
@@ -1091,7 +1109,6 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 		doc.infer = {
 			view = "any",
 			type = util.deepCopy(builtins["any"]),
-			optional = false,
 		}
 		doc.generics = {}
 

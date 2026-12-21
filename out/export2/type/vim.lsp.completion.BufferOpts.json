@@ -4,10 +4,12 @@
         {
             "documentation": "(default: false) When true, completion triggers automatically based on the server's `triggerCharacters`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,47 +36,46 @@
         {
             "documentation": "Comparator for sorting merged completion items from all servers.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    },
+                                    "view": "table"
                                 },
-                                "view": "table"
+                                "name": "a"
                             },
-                            "name": "a"
-                        },
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    },
+                                    "view": "table"
                                 },
-                                "view": "table"
-                            },
-                            "name": "b"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                "name": "b"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    },
+                                    "view": "boolean"
                                 },
-                                "view": "boolean"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "(fun(a: table, b: table):boolean)?"
             },
@@ -101,36 +102,36 @@
         {
             "documentation": "Transforms an LSP CompletionItem to |complete-items|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.CompletionItem"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.CompletionItem"
+                                    },
+                                    "view": "lsp.CompletionItem"
                                 },
-                                "view": "lsp.CompletionItem"
-                            },
-                            "name": "item"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                                "name": "item"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    },
+                                    "view": "table"
                                 },
-                                "view": "table"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "(fun(item: lsp.CompletionItem):table)?"
             },

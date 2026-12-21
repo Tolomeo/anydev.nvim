@@ -1,13 +1,11 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " @nodoc",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "union",
                             "types": [
@@ -72,13 +70,11 @@
                 {
                     "documentation": " Create a LSP RPC client factory that connects to either:\n\n  - a named pipe (windows)\n  - a domain socket (unix)\n  - a host and port via TCP\n\n Return a function that can be passed to the `cmd` field for\n |vim.lsp.start()|.\n\n@*param* `host_or_path` — host to connect to or path to a pipe/domain socket\n\n@*param* `port` — TCP port to connect to. If absent the first argument must be a pipe",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "host to connect to or path to a pipe/domain socket",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -90,10 +86,12 @@
                                 {
                                     "documentation": "TCP port to connect to. If absent the first argument must be a pipe",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -107,12 +105,10 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "vim.lsp.rpc.Dispatchers"
@@ -127,7 +123,6 @@
                                             "returns": [
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "vim.lsp.rpc.PublicClient"
@@ -169,18 +164,15 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "string"
@@ -201,12 +193,14 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "arguments": [],
-                                            "generics": [],
-                                            "kind": "function",
-                                            "returns": []
+                                            "kind": "optional",
+                                            "type": {
+                                                "arguments": [],
+                                                "generics": [],
+                                                "kind": "function",
+                                                "returns": []
+                                            }
                                         },
                                         "view": "fun()?"
                                     },
@@ -215,35 +209,35 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "arguments": [
-                                                {
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "any"
+                                            "kind": "optional",
+                                            "type": {
+                                                "arguments": [
+                                                    {
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "any"
+                                                            },
+                                                            "view": "any"
                                                         },
-                                                        "view": "any"
+                                                        "name": "err"
                                                     },
-                                                    "name": "err"
-                                                },
-                                                {
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "typereference",
-                                                            "value": "vim.lsp.rpc.ClientErrors"
+                                                    {
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "typereference",
+                                                                "value": "vim.lsp.rpc.ClientErrors"
+                                                            },
+                                                            "view": "vim.lsp.rpc.ClientErrors"
                                                         },
-                                                        "view": "vim.lsp.rpc.ClientErrors"
-                                                    },
-                                                    "name": "errkind"
-                                                }
-                                            ],
-                                            "generics": [],
-                                            "kind": "function",
-                                            "returns": []
+                                                        "name": "errkind"
+                                                    }
+                                                ],
+                                                "generics": [],
+                                                "kind": "function",
+                                                "returns": []
+                                            }
                                         },
                                         "view": "fun(err: any, errkind: vim.lsp.rpc.ClientErrors)?"
                                     },
@@ -257,13 +251,11 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
@@ -275,7 +267,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "any"
@@ -321,13 +312,11 @@
                 {
                     "documentation": " Constructs an error message from an LSP error object.\n\n@*param* `err` — The error object\n\n@*return* `error_message` — The formatted error message",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "The error object",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -344,7 +333,6 @@
                                 {
                                     "documentation": "The formatted error message",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -380,13 +368,11 @@
                 {
                     "documentation": " Creates an RPC response table `error` to be sent to the LSP response.\n\n@*param* `code` — RPC error code defined, see `vim.lsp.protocol.ErrorCodes`\n\n@*param* `message` — arbitrary message to send to server\n\n@*param* `data` — arbitrary data to send to server\n\n\nSee: [lsp.ErrorCodes](file:///usr/local/share/nvim/runtime/lua/vim/lsp/_meta/protocol.lua#5225#10) See `vim.lsp.protocol.ErrorCodes`",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "RPC error code defined, see `vim.lsp.protocol.ErrorCodes`",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -398,10 +384,12 @@
                                 {
                                     "documentation": "arbitrary message to send to server",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -410,10 +398,12 @@
                                 {
                                     "documentation": "arbitrary data to send to server",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "any"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "any"
+                                            }
                                         },
                                         "view": "any"
                                     },
@@ -427,7 +417,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.ResponseError"
@@ -463,13 +452,11 @@
                 {
                     "documentation": " Starts an LSP server process and create an LSP RPC client object to\n interact with it. Communication with the spawned process happens via stdio. For\n communication via TCP, spawn a process manually and use |vim.lsp.rpc.connect()|\n\n@*param* `cmd` — Command to start the LSP server.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Command to start the LSP server.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -484,10 +471,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.rpc.Dispatchers"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.rpc.Dispatchers"
+                                            }
                                         },
                                         "view": "(vim.lsp.rpc.Dispatchers)?"
                                     },
@@ -496,10 +485,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.rpc.ExtraSpawnParams"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.rpc.ExtraSpawnParams"
+                                            }
                                         },
                                         "view": "(vim.lsp.rpc.ExtraSpawnParams)?"
                                     },
@@ -513,7 +504,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.lsp.rpc.PublicClient"

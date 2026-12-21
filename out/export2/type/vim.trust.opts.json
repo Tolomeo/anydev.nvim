@@ -4,7 +4,6 @@
         {
             "documentation": " @inlinedoc\n\n One of:\n   - `'allow'` to add a file to the trust database and trust it,\n   - `'deny'` to add a file to the trust database and deny it,\n   - `'remove'` to remove file from the trust database",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -47,10 +46,12 @@
         {
             "documentation": " Buffer number to update. Mutually exclusive with {path}.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -77,10 +78,12 @@
         {
             "documentation": "\n Path to a file to update. Mutually exclusive with {bufnr}.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

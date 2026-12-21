@@ -4,7 +4,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -47,7 +46,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -90,7 +88,6 @@
         {
             "documentation": "\n The augroup owned by this instance, which will be cleared upon destruction.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -120,13 +117,11 @@
         {
             "documentation": " Automatically request with debouncing, used as callbacks in autocmd events.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -167,7 +162,6 @@
         {
             "documentation": "\n Buffer number it associated with.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -197,23 +191,25 @@
         {
             "documentation": "\n Index In the form of client_id -> client_state",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "builtin",
+                                "value": "integer"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.lsp.codelens.ClientState"
+                            }
+                        ],
+                        "base": {
                             "kind": "builtin",
-                            "value": "integer"
+                            "value": "table"
                         },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.lsp.codelens.ClientState"
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<integer, (vim.lsp.codelens.ClientState)?>?"
             },
@@ -240,13 +236,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -287,13 +281,11 @@
         {
             "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.capability.Name"
@@ -305,10 +297,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -317,10 +311,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.capability.enable.Filter"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.capability.enable.Filter"
+                                    }
                                 },
                                 "view": "(vim.lsp.capability.enable.Filter)?"
                             },
@@ -357,13 +353,11 @@
         {
             "documentation": " `lsp.Handler` for `textDocument/codeLens`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -375,10 +369,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "lsp.ResponseError"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "lsp.ResponseError"
+                                    }
                                 },
                                 "view": "(lsp.ResponseError)?"
                             },
@@ -387,13 +383,15 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "items": {
-                                        "kind": "typereference",
-                                        "value": "lsp.CodeLens"
-                                    },
-                                    "kind": "array"
+                                    "kind": "optional",
+                                    "type": {
+                                        "items": {
+                                            "kind": "typereference",
+                                            "value": "lsp.CodeLens"
+                                        },
+                                        "kind": "array"
+                                    }
                                 },
                                 "view": "lsp.CodeLens[]?"
                             },
@@ -402,7 +400,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "lsp.HandlerContext"
@@ -443,13 +440,11 @@
         {
             "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.capability.Name"
@@ -461,10 +456,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.capability.enable.Filter"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.capability.enable.Filter"
+                                    }
                                 },
                                 "view": "(vim.lsp.capability.enable.Filter)?"
                             },
@@ -478,7 +475,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "false"
@@ -514,7 +510,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -544,7 +539,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -574,13 +568,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -592,7 +584,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -609,7 +600,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -646,13 +636,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -664,7 +652,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -705,13 +692,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -723,7 +708,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -764,13 +748,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -782,7 +764,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -794,7 +775,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -835,13 +815,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -853,7 +831,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -865,7 +842,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "function"
@@ -906,13 +882,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -924,10 +898,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -936,10 +912,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "function"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "function"
+                                    }
                                 },
                                 "view": "function?"
                             },
@@ -977,13 +955,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -1024,13 +1000,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.codelens.Provider"
@@ -1042,7 +1016,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Client"
@@ -1054,7 +1027,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "lsp.CodeLens"
@@ -1095,7 +1067,6 @@
         {
             "documentation": "\n Last version of codelens applied to this line.\n\n Index In the form of row -> true?",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -1138,10 +1109,12 @@
         {
             "documentation": "\n Timer for debouncing automatic requests.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uv.uv_timer_t"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uv.uv_timer_t"
+                    }
                 },
                 "view": "(uv.uv_timer_t)?"
             },
@@ -1168,10 +1141,12 @@
         {
             "documentation": "\n `TextDocument` version current state corresponds to.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

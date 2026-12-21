@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe capabilities the language server provides.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.ServerCapabilities"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nInformation about the server.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ServerInfo"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ServerInfo"
+                    }
                 },
                 "view": "(lsp.ServerInfo)?"
             },

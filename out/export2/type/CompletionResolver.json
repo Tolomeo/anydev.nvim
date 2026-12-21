@@ -4,10 +4,12 @@
         {
             "documentation": "Buffer number for which the resolution is triggered",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -34,13 +36,11 @@
         {
             "documentation": " @nodoc\n\n Cancels any pending requests.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "CompletionResolver"
@@ -81,13 +81,11 @@
         {
             "documentation": " @nodoc\n\n Cleans up the timer and cancels any ongoing requests.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "CompletionResolver"
@@ -128,12 +126,10 @@
         {
             "documentation": "Last request timestamp",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -148,7 +144,6 @@
                     "returns": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -184,7 +179,6 @@
         {
             "documentation": "Last request timestamp",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -214,13 +208,11 @@
         {
             "documentation": " @nodoc\n\n Checks if the completionItem/resolve request is valid by ensuring the buffer\n and word are valid.\n\n@*return* `Validity` — of the request and the completion info",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "CompletionResolver"
@@ -237,7 +229,6 @@
                         {
                             "documentation": "of the request and the completion info",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -249,7 +240,6 @@
                         {
                             "documentation": "of the request and the completion info",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "table"
@@ -286,10 +276,12 @@
         {
             "documentation": "Last request timestamp",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -316,7 +308,6 @@
         {
             "documentation": " @nodoc\n\n Creates a new instance of `resolve_completion_item`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [],
                     "generics": [],
@@ -326,7 +317,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "CompletionResolver"
@@ -362,13 +352,11 @@
         {
             "documentation": " @nodoc\n\n Invokes and handles \"completionItem/resolve\".\n\n@*param* `bufnr` — The buffer number where the request is triggered\n\n@*param* `param` — The parameters for the LSP request\n\n@*param* `selected_word` — The word being completed",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "CompletionResolver"
@@ -380,7 +368,6 @@
                         {
                             "documentation": "The buffer number where the request is triggered",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -392,7 +379,6 @@
                         {
                             "documentation": "The parameters for the LSP request",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "table"
@@ -404,7 +390,6 @@
                         {
                             "documentation": "The word being completed",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -445,10 +430,12 @@
         {
             "documentation": "Timer used for debouncing",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uv.uv_timer_t"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uv.uv_timer_t"
+                    }
                 },
                 "view": "(uv.uv_timer_t)?"
             },
@@ -475,10 +462,12 @@
         {
             "documentation": "Word being completed",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

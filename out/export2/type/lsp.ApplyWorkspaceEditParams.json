@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe edits to apply.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.WorkspaceEdit"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nAn optional label of the workspace edit. This label is\npresented in the user interface for example on an undo\nstack to undo the workspace edit.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -64,10 +65,12 @@
         {
             "documentation": "\nAdditional data about the edit.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.WorkspaceEditMetadata"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.WorkspaceEditMetadata"
+                    }
                 },
                 "view": "(lsp.WorkspaceEditMetadata)?"
             },

@@ -4,10 +4,12 @@
         {
             "documentation": "Whether to ask user to confirm initial install. Default `true`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,60 +36,59 @@
         {
             "documentation": " @inlinedoc\n Load `plugin/` files and `ftdetect/` scripts. If `false`, works like `:packadd!`.\n If function, called with plugin data and is fully responsible for loading plugin.\n Default `false` during |init.lua| sourcing and `true` afterwards.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "fields": [
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "typereference",
-                                                            "value": "vim.pack.Spec"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "fields": [
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "typereference",
+                                                                "value": "vim.pack.Spec"
+                                                            },
+                                                            "view": "vim.pack.Spec"
                                                         },
-                                                        "view": "vim.pack.Spec"
+                                                        "kind": "property",
+                                                        "name": "spec"
                                                     },
-                                                    "kind": "property",
-                                                    "name": "spec"
-                                                },
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "string"
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "string"
+                                                            },
+                                                            "view": "string"
                                                         },
-                                                        "view": "string"
-                                                    },
-                                                    "kind": "property",
-                                                    "name": "path"
-                                                }
-                                            ],
-                                            "kind": "table"
+                                                        "kind": "property",
+                                                        "name": "path"
+                                                    }
+                                                ],
+                                                "kind": "table"
+                                            },
+                                            "view": "{ spec: vim.pack.Spec, path: string }"
                                         },
-                                        "view": "{ spec: vim.pack.Spec, path: string }"
-                                    },
-                                    "name": "plug_data"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": []
-                        }
-                    ]
+                                        "name": "plug_data"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": []
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(plug_data: { spec: vim.pack.Spec, path: string }))?"
             },

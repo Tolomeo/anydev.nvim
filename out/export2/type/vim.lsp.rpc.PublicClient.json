@@ -4,7 +4,6 @@
         {
             "documentation": "\n Indicates if the RPC is closing.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [],
                     "generics": [],
@@ -12,7 +11,6 @@
                     "returns": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -48,12 +46,10 @@
         {
             "documentation": "\n See [vim.lsp.rpc.notify()]",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ClientToServer.Notification"
@@ -64,7 +60,6 @@
                         },
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "any"
@@ -79,7 +74,6 @@
                     "returns": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -115,12 +109,10 @@
         {
             "documentation": "\n See [vim.lsp.rpc.request()]",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.protocol.Method.ClientToServer.Request"
@@ -131,10 +123,12 @@
                         },
                         {
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "table"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "table"
+                                    }
                                 },
                                 "view": "table?"
                             },
@@ -142,15 +136,16 @@
                         },
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [
                                         {
                                             "infer": {
-                                                "optional": true,
                                                 "type": {
-                                                    "kind": "typereference",
-                                                    "value": "lsp.ResponseError"
+                                                    "kind": "optional",
+                                                    "type": {
+                                                        "kind": "typereference",
+                                                        "value": "lsp.ResponseError"
+                                                    }
                                                 },
                                                 "view": "(lsp.ResponseError)?"
                                             },
@@ -158,7 +153,6 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "any"
@@ -169,7 +163,6 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "integer"
@@ -189,24 +182,25 @@
                         },
                         {
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "arguments": [
-                                        {
-                                            "infer": {
-                                                "optional": false,
-                                                "type": {
-                                                    "kind": "builtin",
-                                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "arguments": [
+                                            {
+                                                "infer": {
+                                                    "type": {
+                                                        "kind": "builtin",
+                                                        "value": "integer"
+                                                    },
+                                                    "view": "integer"
                                                 },
-                                                "view": "integer"
-                                            },
-                                            "name": "message_id"
-                                        }
-                                    ],
-                                    "generics": [],
-                                    "kind": "function",
-                                    "returns": []
+                                                "name": "message_id"
+                                            }
+                                        ],
+                                        "generics": [],
+                                        "kind": "function",
+                                        "returns": []
+                                    }
                                 },
                                 "view": "fun(message_id: integer)?"
                             },
@@ -218,7 +212,6 @@
                     "returns": [
                         {
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -229,10 +222,12 @@
                         },
                         {
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -265,7 +260,6 @@
         {
             "documentation": "\n Terminates the RPC client.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [],
                     "generics": [],

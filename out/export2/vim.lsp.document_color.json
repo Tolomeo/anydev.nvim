@@ -1,13 +1,11 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Select from a list of presentations for the color under the cursor.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -40,16 +38,17 @@
                 {
                     "documentation": " Enables or disables document color highlighting for the {filter}ed scope.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.lsp.document_color.enable(not vim.lsp.document_color.is_enabled())\n ```\n\n@*param* `enable` — True to enable, false to disable. (default: `true`)",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "True to enable, false to disable. (default: `true`)",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -58,10 +57,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -70,10 +71,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.document_color.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.document_color.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.document_color.Opts)?"
                                     },
@@ -110,16 +113,17 @@
                 {
                     "documentation": " Query whether document colors are enabled in the {filter}ed scope.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -133,7 +137,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"

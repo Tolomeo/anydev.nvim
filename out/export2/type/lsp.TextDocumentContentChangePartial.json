@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe range of the document that changed.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nThe optional length of the range that got replaced.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uinteger"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uinteger"
+                    }
                 },
                 "view": "uinteger?"
             },
@@ -64,7 +65,6 @@
         {
             "documentation": "\nThe new text for the provided range.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"

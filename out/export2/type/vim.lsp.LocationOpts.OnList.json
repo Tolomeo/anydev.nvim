@@ -4,37 +4,37 @@
         {
             "documentation": "Subset of `ctx` from |lsp-handler|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "fields": [
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "fields": [
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    },
+                                    "view": "integer"
                                 },
-                                "view": "integer"
+                                "kind": "property",
+                                "name": "bufnr"
                             },
-                            "kind": "property",
-                            "name": "bufnr"
-                        },
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    "view": "string"
                                 },
-                                "view": "string"
-                            },
-                            "kind": "property",
-                            "name": "method"
-                        }
-                    ],
-                    "kind": "table"
+                                "kind": "property",
+                                "name": "method"
+                            }
+                        ],
+                        "kind": "table"
+                    }
                 },
                 "view": "{ bufnr: integer, method: string }?"
             },
@@ -61,7 +61,6 @@
         {
             "documentation": "See |setqflist-what|",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -94,10 +93,12 @@
         {
             "documentation": "Title for the list.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

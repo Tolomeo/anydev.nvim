@@ -4,10 +4,12 @@
         {
             "documentation": "\nThe name of the symbol containing this symbol. This information is for\nuser interface purposes (e.g. to render a qualifier in the user interface\nif necessary). It can't be used to re-infer a hierarchy for the document\nsymbols.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -34,7 +36,6 @@
         {
             "documentation": "\nThe kind of this symbol.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.SymbolKind"
@@ -64,7 +65,6 @@
         {
             "documentation": "\nThe name of this symbol.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -94,13 +94,15 @@
         {
             "documentation": "\nTags for this symbol.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.SymbolTag"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.SymbolTag"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.SymbolTag[]?"
             },

@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe capabilities provided by the client (editor or tool)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.ClientCapabilities"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nInformation about the client\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ClientInfo"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ClientInfo"
+                    }
                 },
                 "view": "(lsp.ClientInfo)?"
             },
@@ -64,10 +65,12 @@
         {
             "documentation": "\nUser provided initialization options.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.LSPAny"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.LSPAny"
+                    }
                 },
                 "view": "(lsp.LSPAny)?"
             },
@@ -94,10 +97,12 @@
         {
             "documentation": "\nThe locale the client is currently showing the user interface\nin. This must not necessarily be the locale of the operating\nsystem.\n\nUses IETF language tags as the value's syntax\n(See https://en.wikipedia.org/wiki/IETF_language_tag)\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -124,7 +129,6 @@
         {
             "documentation": "\nThe process Id of the parent process that started\nthe server.\n\nIs `null` if the process has not been started by another process.\nIf the parent process is not alive then the server should exit.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -163,19 +167,21 @@
         {
             "documentation": "\nThe rootPath of the workspace. Is null\nif no folder is open.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.null"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.null"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|lsp.null)?"
             },
@@ -202,7 +208,6 @@
         {
             "documentation": "\nThe rootUri of the workspace. Is null if no\nfolder is open. If both `rootPath` and `rootUri` are set\n`rootUri` wins.\n",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -241,10 +246,12 @@
         {
             "documentation": "\nThe initial trace setting. If omitted trace is disabled ('off').",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.TraceValue"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.TraceValue"
+                    }
                 },
                 "view": "(lsp.TraceValue)?"
             },
@@ -271,10 +278,12 @@
         {
             "documentation": "\nAn optional token that a server can use to report work done progress.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ProgressToken"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ProgressToken"
+                    }
                 },
                 "view": "(lsp.ProgressToken)?"
             },

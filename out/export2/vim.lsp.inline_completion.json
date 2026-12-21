@@ -1,22 +1,22 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Enables or disables inline completion for the {filter}ed scope,\n inline completion will automatically be refreshed when you are in insert mode.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.lsp.inline_completion.enable(not vim.lsp.inline_completion.is_enabled())\n ```\n\n@*param* `enable` — true/nil to enable, false to disable",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -25,10 +25,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -65,16 +67,17 @@
                 {
                     "documentation": " Accept the currently displayed completion candidate to the buffer.\n\n It returns false when no candidate can be accepted,\n so you can use the return value to implement a fallback:\n\n ```lua\n  vim.keymap.set('i', '<Tab>', function()\n   if not vim.lsp.inline_completion.get() then\n     return '<Tab>'\n   end\n end, { expr = true, desc = 'Accept the current inline completion' })\n ````\n\n@*return* — `true` if a completion was applied, else `false`.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.inline_completion.get.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.inline_completion.get.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.inline_completion.get.Opts)?"
                                     },
@@ -88,7 +91,6 @@
                                 {
                                     "documentation": "`true` if a completion was applied, else `false`.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -124,16 +126,17 @@
                 {
                     "documentation": " Query whether inline completion is enabled in the {filter}ed scope",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -147,7 +150,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "false"
@@ -183,16 +185,17 @@
                 {
                     "documentation": " Switch between available inline completion candidates.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.inline_completion.select.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.inline_completion.select.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.inline_completion.select.Opts)?"
                                     },

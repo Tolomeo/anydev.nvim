@@ -4,7 +4,6 @@
         {
             "documentation": "Latest recorded revision.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -34,7 +33,6 @@
         {
             "documentation": "Plugin source.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -64,19 +62,21 @@
         {
             "documentation": "Plugin `version`, as supplied in `spec`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.VersionRange"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.VersionRange"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|vim.VersionRange)?"
             },

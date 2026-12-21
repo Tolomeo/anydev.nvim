@@ -4,10 +4,12 @@
         {
             "documentation": "\nAn optional token that a server can use to report partial results (e.g. streaming) to\nthe client.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ProgressToken"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ProgressToken"
+                    }
                 },
                 "view": "(lsp.ProgressToken)?"
             },
@@ -34,7 +36,6 @@
         {
             "documentation": "\nA query string to filter symbols by. Clients may send an empty\nstring here to request all symbols.\n\nThe `query`-parameter should be interpreted in a *relaxed way* as editors\nwill apply their own highlighting and scoring on the results. A good rule\nof thumb is to match case-insensitive and to simply check that the\ncharacters of *query* appear in their order in a candidate symbol.\nServers shouldn't use prefix, substring, or similar strict matching.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -64,10 +65,12 @@
         {
             "documentation": "\nAn optional token that a server can use to report work done progress.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ProgressToken"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ProgressToken"
+                    }
                 },
                 "view": "(lsp.ProgressToken)?"
             },

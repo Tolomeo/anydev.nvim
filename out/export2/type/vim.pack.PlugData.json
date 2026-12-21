@@ -4,7 +4,6 @@
         {
             "documentation": "Whether plugin was added via |vim.pack.add()| to current session.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "boolean"
@@ -34,13 +33,15 @@
         {
             "documentation": "Available Git branches (first is default). Missing if `info=false`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },
@@ -67,7 +68,6 @@
         {
             "documentation": "Plugin's path on disk.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -97,7 +97,6 @@
         {
             "documentation": "Current Git revision.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -127,7 +126,6 @@
         {
             "documentation": "A |vim.pack.Spec| with resolved `name`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.pack.SpecResolved"
@@ -157,13 +155,15 @@
         {
             "documentation": "Available Git tags. Missing if `info=false`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },

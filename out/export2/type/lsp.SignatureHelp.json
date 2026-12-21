@@ -4,19 +4,21 @@
         {
             "documentation": "\nThe active parameter of the active signature.\n\nIf `null`, no parameter of the signature is active (for example a named\nargument that does not match any declared parameters). This is only valid\nif the client specifies the client capability\n`textDocument.signatureHelp.noActiveParameterSupport === true`\n\nIf omitted or the value lies outside the range of\n`signatures[activeSignature].parameters` defaults to 0 if the active\nsignature has parameters.\n\nIf the active signature has no parameters it is ignored.\n\nIn future version of the protocol this property might become\nmandatory (but still nullable) to better express the active parameter if\nthe active signature does have any.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.null"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "uinteger"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.null"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "uinteger"
+                            }
+                        ]
+                    }
                 },
                 "view": "(lsp.null|uinteger)?"
             },
@@ -43,10 +45,12 @@
         {
             "documentation": "\nThe active signature. If omitted or the value lies outside the\nrange of `signatures` the value defaults to zero or is ignored if\nthe `SignatureHelp` has no signatures.\n\nWhenever possible implementors should make an active decision about\nthe active signature and shouldn't rely on a default value.\n\nIn future version of the protocol this property might become\nmandatory to better express this.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "uinteger"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "uinteger"
+                    }
                 },
                 "view": "uinteger?"
             },
@@ -73,7 +77,6 @@
         {
             "documentation": "\nOne or more signatures.",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",

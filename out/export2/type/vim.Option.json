@@ -4,13 +4,11 @@
         {
             "documentation": " Append a value to string-style options. See |:set+=|\n\n These are equivalent:\n\n ```lua\n vim.opt.formatoptions:append('j')\n vim.opt.formatoptions = vim.opt.formatoptions + 'j'\n ```\n\n@*param* `value` — Value to append\n\n luacheck: no unused",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.Option"
@@ -22,7 +20,6 @@
                         {
                             "documentation": "Value to append",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -63,13 +60,11 @@
         {
             "documentation": " Returns a Lua-representation of the option. Boolean, number and string\n values will be returned in exactly the same fashion.\n\n For values that are comma-separated lists, an array will be returned with\n the values as entries in the array:\n\n ```lua\n vim.cmd [[set wildignore=*.pyc,*.o]]\n\n vim.print(vim.opt.wildignore:get())\n -- { \"*.pyc\", \"*.o\", }\n\n for _, ignore_pattern in ipairs(vim.opt.wildignore:get()) do\n     print(\"Will ignore:\", ignore_pattern)\n end\n -- Will ignore: *.pyc\n -- Will ignore: *.o\n ```\n\n For values that are comma-separated maps, a table will be returned with\n the names as keys and the values as entries:\n\n ```lua\n vim.cmd [[set listchars=space:_,tab:>~]]\n\n vim.print(vim.opt.listchars:get())\n --  { space = \"_\", tab = \">~\", }\n\n for char, representation in pairs(vim.opt.listchars:get()) do\n     print(char, \"=>\", representation)\n end\n ```\n\n For values that are lists of flags, a set will be returned with the flags\n as keys and `true` as entries.\n\n ```lua\n vim.cmd [[set formatoptions=njtcroql]]\n\n vim.print(vim.opt.formatoptions:get())\n -- { n = true, j = true, c = true, ... }\n\n local format_opts = vim.opt.formatoptions:get()\n if format_opts.j then\n     print(\"J is enabled!\")\n end\n ```\n\n@*return* `value` — of option",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.Option"
@@ -86,7 +81,6 @@
                         {
                             "documentation": "of option",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -140,13 +134,11 @@
         {
             "documentation": " Prepend a value to string-style options. See |:set^=|\n\n These are equivalent:\n\n ```lua\n vim.opt.wildignore:prepend('*.o')\n vim.opt.wildignore = vim.opt.wildignore ^ '*.o'\n ```\n\n@*param* `value` — Value to prepend\n\n luacheck: no unused",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.Option"
@@ -158,7 +150,6 @@
                         {
                             "documentation": "Value to prepend",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -199,13 +190,11 @@
         {
             "documentation": " Remove a value from string-style options. See |:set-=|\n\n These are equivalent:\n\n ```lua\n vim.opt.wildignore:remove('*.pyc')\n vim.opt.wildignore = vim.opt.wildignore - '*.pyc'\n ```\n\n@*param* `value` — Value to remove\n\n luacheck: no unused",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.Option"
@@ -217,7 +206,6 @@
                         {
                             "documentation": "Value to remove",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"

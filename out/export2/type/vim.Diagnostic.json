@@ -4,10 +4,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -34,37 +36,37 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "fields": [
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "fields": [
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    },
+                                    "view": "boolean"
                                 },
-                                "view": "boolean"
+                                "kind": "property",
+                                "name": "deprecated"
                             },
-                            "kind": "property",
-                            "name": "deprecated"
-                        },
-                        {
-                            "documentation": "",
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                            {
+                                "documentation": "",
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    },
+                                    "view": "boolean"
                                 },
-                                "view": "boolean"
-                            },
-                            "kind": "property",
-                            "name": "unnecessary"
-                        }
-                    ],
-                    "kind": "table"
+                                "kind": "property",
+                                "name": "unnecessary"
+                            }
+                        ],
+                        "kind": "table"
+                    }
                 },
                 "view": "{ deprecated: boolean, unnecessary: boolean }?"
             },
@@ -91,7 +93,6 @@
         {
             "documentation": "Buffer number",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -121,19 +122,21 @@
         {
             "documentation": "\n The diagnostic code",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "builtin",
+                                "value": "integer"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|integer)?"
             },
@@ -160,7 +163,6 @@
         {
             "documentation": "The starting column of the diagnostic (0-indexed)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -190,7 +192,6 @@
         {
             "documentation": "The final column of the diagnostic (0-indexed)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -220,7 +221,6 @@
         {
             "documentation": "The final line of the diagnostic (0-indexed)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -250,7 +250,6 @@
         {
             "documentation": "\n The starting line of the diagnostic (0-indexed)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -280,7 +279,6 @@
         {
             "documentation": "\n The diagnostic text",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -310,10 +308,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -340,7 +340,6 @@
         {
             "documentation": "The severity of the diagnostic |vim.diagnostic.severity|",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.diagnostic.Severity"
@@ -370,10 +369,12 @@
         {
             "documentation": "\n The source of the diagnostic",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -400,10 +401,12 @@
         {
             "documentation": "arbitrary data plugins can add",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "any"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "any"
+                    }
                 },
                 "view": "any"
             },

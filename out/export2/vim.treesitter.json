@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Creates a new parser\n\n It is not recommended to use this; use |get_parser()| instead.\n\n@*param* `buf` — Buffer the parser will be tied to (0 for current buffer)\n\n@*param* `lang` — Language of the parser\n\n@*param* `opts` — Options to pass to the created language tree\n\n\n@*return* `object` — to use for parsing",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer the parser will be tied to (0 for current buffer)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -25,7 +22,6 @@
                                 {
                                     "documentation": "Language of the parser",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -37,7 +33,6 @@
                                 {
                                     "documentation": "Options to pass to the created language tree",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -63,7 +58,6 @@
                                 {
                                     "documentation": "to use for parsing",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.treesitter.LanguageTree"
@@ -99,13 +93,11 @@
                 {
                     "documentation": " Returns the fold level for {lnum} in the current buffer. Can be set directly to 'foldexpr':\n\n ```lua\n vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'\n ```\n\n@*param* `lnum` — Line number to calculate fold level for",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Line number to calculate fold level for",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -131,7 +123,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -167,13 +158,11 @@
                 {
                     "documentation": " Returns a list of highlight capture names under the cursor\n\n@*param* `win` — |window-ID| or 0 for current window (default)\n\n\n@*return* `List` — of capture names",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "|window-ID| or 0 for current window (default)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -199,7 +188,6 @@
                                 {
                                     "documentation": "of capture names",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -238,13 +226,11 @@
                 {
                     "documentation": " Returns a list of highlight captures at the given position\n\n Each capture is represented by a table containing the capture name as a string, the capture's\n language, a table of metadata (`priority`, `conceal`, ...; empty if none are defined), the id\n of the capture, and the (0-indexed) id of the matched pattern in the query.\n\n@*param* `buf` — Buffer number (0 for current buffer)\n\n@*param* `row` — Position row\n\n@*param* `col` — Position column",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number (0 for current buffer)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -256,7 +242,6 @@
                                 {
                                     "documentation": "Position row",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -268,7 +253,6 @@
                                 {
                                     "documentation": "Position column",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -285,14 +269,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "fields": [
                                                     {
                                                         "documentation": "",
                                                         "infer": {
-                                                            "optional": false,
                                                             "type": {
                                                                 "kind": "builtin",
                                                                 "value": "string"
@@ -305,7 +287,6 @@
                                                     {
                                                         "documentation": "",
                                                         "infer": {
-                                                            "optional": false,
                                                             "type": {
                                                                 "kind": "builtin",
                                                                 "value": "string"
@@ -318,7 +299,6 @@
                                                     {
                                                         "documentation": "",
                                                         "infer": {
-                                                            "optional": false,
                                                             "type": {
                                                                 "kind": "typereference",
                                                                 "value": "vim.treesitter.query.TSMetadata"
@@ -331,7 +311,6 @@
                                                     {
                                                         "documentation": "",
                                                         "infer": {
-                                                            "optional": false,
                                                             "type": {
                                                                 "kind": "builtin",
                                                                 "value": "integer"
@@ -344,7 +323,6 @@
                                                     {
                                                         "documentation": "",
                                                         "infer": {
-                                                            "optional": false,
                                                             "type": {
                                                                 "kind": "builtin",
                                                                 "value": "integer"
@@ -390,16 +368,17 @@
                 {
                     "documentation": " Returns the smallest named node at the given position\n\n NOTE: Calling this on an unparsed tree can yield an invalid node.\n If the tree is not known to be parsed by, e.g., an active highlighter,\n parse the tree first via\n\n ```lua\n vim.treesitter.get_parser(bufnr):parse(range)\n ```\n\n\n@*return* `Node` — at the given position",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.treesitter.get_node.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.treesitter.get_node.Opts"
+                                            }
                                         },
                                         "view": "(vim.treesitter.get_node.Opts)?"
                                     },
@@ -413,7 +392,6 @@
                                 {
                                     "documentation": "at the given position",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -458,13 +436,11 @@
                 {
                     "documentation": " Returns the node's range or an unpacked range table\n\n@*param* `node_or_range` — Node or table of positions\n\n\n@*return* `start_row`\n\n@*return* `start_col` — (byte offset)\n\n@*return* `end_row`\n\n@*return* `end_col` — (byte offset)",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Node or table of positions",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -490,7 +466,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -502,7 +477,6 @@
                                 {
                                     "documentation": "(byte offset)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -514,7 +488,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -526,7 +499,6 @@
                                 {
                                     "documentation": "(byte offset)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -562,13 +534,11 @@
                 {
                     "documentation": " Gets the text corresponding to a given node\n\n@*param* `source` — Buffer or string from which the {node} is extracted\n\n@*param* `opts` — Optional parameters.\n\n          - metadata (table) Metadata of a specific capture. This would be\n            set to `metadata[capture_id]` when using |vim.treesitter.query.add_directive()|.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -580,7 +550,6 @@
                                 {
                                     "documentation": "Buffer or string from which the {node} is extracted",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -601,7 +570,6 @@
                                 {
                                     "documentation": "Optional parameters.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -627,7 +595,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -663,13 +630,11 @@
                 {
                     "documentation": " Returns the parser for a specific buffer and attaches it to the buffer\n\n If needed, this will create the parser.\n\n If no parser can be created, nil (and an error message) is returned.\n\n@*param* `buf` — (default: current buffer) Buffer the parser should be tied to\n\n@*param* `lang` — (default: from 'filetype') Language of this parser\n\n@*param* `opts` — Options to pass to the created language tree\n\n\n@*return* `object` — to use for parsing\n\n@*return* `error` — message, if applicable",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "(default: current buffer) Buffer the parser should be tied to",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -690,7 +655,6 @@
                                 {
                                     "documentation": "(default: from 'filetype') Language of this parser",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -711,7 +675,6 @@
                                 {
                                     "documentation": "Options to pass to the created language tree",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -737,10 +700,12 @@
                                 {
                                     "documentation": "to use for parsing",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.treesitter.LanguageTree"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.treesitter.LanguageTree"
+                                            }
                                         },
                                         "view": "(vim.treesitter.LanguageTree)?"
                                     },
@@ -749,10 +714,12 @@
                                 {
                                     "documentation": "message, if applicable",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -785,13 +752,11 @@
                 {
                     "documentation": "Get the range of a |TSNode|. Can also supply {source} and {metadata}\nto get the range with directives applied.\n\n@*param* `source` — Buffer or string from which the {node} is extracted",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -803,7 +768,6 @@
                                 {
                                     "documentation": "Buffer or string from which the {node} is extracted",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -828,7 +792,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -854,7 +817,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "Range6"
@@ -890,13 +852,11 @@
                 {
                     "documentation": " Returns a string parser\n\n@*param* `str` — Text to parse\n\n@*param* `lang` — Language of this string\n\n@*param* `opts` — Options to pass to the created language tree\n\n\n@*return* `object` — to use for parsing",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Text to parse",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -908,7 +868,6 @@
                                 {
                                     "documentation": "Language of this string",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -920,7 +879,6 @@
                                 {
                                     "documentation": "Options to pass to the created language tree",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -946,7 +904,6 @@
                                 {
                                     "documentation": "to use for parsing",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.treesitter.LanguageTree"
@@ -982,7 +939,6 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "vim.treesitter.highlighter"
@@ -1012,13 +968,11 @@
                 {
                     "documentation": " Open a window that displays a textual representation of the nodes in the language tree.\n\n While in the window, press \"a\" to toggle display of anonymous nodes, \"I\" to toggle the\n display of the source language of each node, \"o\" to toggle the query editor, and press\n [<Enter>] to jump to the node under the cursor in the source buffer. Folding also works\n (try |zo|, |zc|, etc.).\n\n Can also be shown with `:InspectTree`. [:InspectTree](file:///usr/local/share/nvim/runtime/lua/vim)\n\n@*param* `opts` — Optional options table with the following possible keys:\n\n                      - bufnr (integer|nil): Buffer to draw the tree into. If omitted, a new\n                        buffer is created.\n                      - command (string|nil): Vimscript command to create the window. Default\n                        value is \"60vnew\". Only used when {winid} is nil.\n                      - lang (string|nil): The language of the source buffer. If omitted, detect\n                        from the filetype of the source buffer.\n                      - title (string|fun(bufnr:integer):string|nil): Title of the window. If a\n                        function, it accepts the buffer number of the source buffer as its only\n                        argument and should return a string.\n                      - winid (integer|nil): Window id to display the tree buffer in. If omitted,\n                        a new window is created with {command}.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Optional options table with the following possible keys:",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1067,13 +1021,11 @@
                 {
                     "documentation": " Determines whether a node is the ancestor of another\n\n@*param* `dest` — Possible ancestor\n\n@*param* `source` — Possible descendant\n\n\n@*return* `True` — if {dest} is an ancestor of {source}",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Possible ancestor",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -1085,7 +1037,6 @@
                                 {
                                     "documentation": "Possible descendant",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -1102,7 +1053,6 @@
                                 {
                                     "documentation": "if {dest} is an ancestor of {source}",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -1138,13 +1088,11 @@
                 {
                     "documentation": " Determines whether (line, col) position is in node range\n\n@*param* `node` — defining the range\n\n@*param* `line` — Line (0-based)\n\n@*param* `col` — Column (0-based)\n\n\n@*return* `True` — if the position is in node range",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "defining the range",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -1156,7 +1104,6 @@
                                 {
                                     "documentation": "Line (0-based)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1168,7 +1115,6 @@
                                 {
                                     "documentation": "Column (0-based)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1185,7 +1131,6 @@
                                 {
                                     "documentation": "if the position is in node range",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -1221,7 +1166,6 @@
                 {
                     "documentation": " @nodoc",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "builtin",
                             "value": "integer"
@@ -1251,7 +1195,6 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "vim.treesitter.LanguageTree"
@@ -1281,7 +1224,6 @@
                 {
                     "documentation": " @nodoc",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "builtin",
                             "value": "integer"
@@ -1311,13 +1253,11 @@
                 {
                     "documentation": " Determines if a node contains a range\n\n\n@*return* `True` — if the {node} contains the {range}",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "TSNode"
@@ -1329,7 +1269,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -1346,7 +1285,6 @@
                                 {
                                     "documentation": "if the {node} contains the {range}",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -1382,13 +1320,11 @@
                 {
                     "documentation": " Starts or adjusts a |Visual| selection at cursor, based on tree nodes. The `target` parameter\n decides the selection behavior.\n\n@*param* `target` — Decides the selection behavior.\n\n@*param* `count` — (default: 1) Expand or adjust the selection this many times.\n\n```lua\ntarget:\n    | 'parent'\n    | 'child'\n    | 'next'\n    | 'prev'\n    | 'extend_next'\n    | 'extend_prev'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Decides the selection behavior.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1425,10 +1361,12 @@
                                 {
                                     "documentation": "(default: 1) Expand or adjust the selection this many times.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -1465,16 +1403,17 @@
                 {
                     "documentation": " Starts treesitter highlighting for a buffer\n\n Can be used in an ftplugin or FileType autocommand.\n\n Note: By default, disables regex syntax highlighting, which may be required for some plugins.\n In this case, add `vim.bo.syntax = 'ON'` after the call to `start`.\n\n Note: By default, the highlighter parses code asynchronously, using a segment time of 3ms.\n\n Example:\n\n ```lua\n vim.api.nvim_create_autocmd( 'FileType', { pattern = 'tex',\n     callback = function(ev)\n         vim.treesitter.start(ev.buf, 'latex')\n         vim.bo[ev.buf].syntax = 'ON'  -- only if additional legacy syntax is needed\n     end\n })\n ```\n\n@*param* `buf` — (default: current buffer) Buffer to be highlighted\n\n@*param* `lang` — (default: from 'filetype') Language of the parser",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "(default: current buffer) Buffer to be highlighted",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -1483,10 +1422,12 @@
                                 {
                                     "documentation": "(default: from 'filetype') Language of the parser",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -1523,13 +1464,11 @@
                 {
                     "documentation": " Stops treesitter highlighting for a buffer\n\n@*param* `buf` — (default: current buffer) Buffer to stop highlighting",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "(default: current buffer) Buffer to stop highlighting",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [

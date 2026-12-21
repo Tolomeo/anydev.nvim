@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe new name of the symbol. If the given name is not valid the\nrequest must return a {@link ResponseError} with an\nappropriate message set.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -34,7 +33,6 @@
         {
             "documentation": "\nThe position inside the text document.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Position"
@@ -64,7 +62,6 @@
         {
             "documentation": "\nThe text document.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.TextDocumentIdentifier"
@@ -94,10 +91,12 @@
         {
             "documentation": "\nAn optional token that a server can use to report work done progress.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ProgressToken"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ProgressToken"
+                    }
                 },
                 "view": "(lsp.ProgressToken)?"
             },

@@ -4,10 +4,12 @@
         {
             "documentation": "\nA data entry field that is preserved on an inlay hint between\na `textDocument/inlayHint` and a `inlayHint/resolve` request.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.LSPAny"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.LSPAny"
+                    }
                 },
                 "view": "(lsp.LSPAny)?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": "\nThe kind of this hint. Can be omitted in which case the client\nshould fall back to a reasonable default.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.InlayHintKind"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.InlayHintKind"
+                    }
                 },
                 "view": "(lsp.InlayHintKind)?"
             },
@@ -64,7 +68,6 @@
         {
             "documentation": "\nThe label of this hint. A human readable string or an array of\nInlayHintLabelPart label parts.\n\n*Note* that neither the string nor the label part can be empty.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -106,10 +109,12 @@
         {
             "documentation": "\nRender padding before the hint.\n\nNote: Padding should use the editor's background color, not the\nbackground color of the hint itself. That means padding can be used\nto visually align/separate an inlay hint.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -136,10 +141,12 @@
         {
             "documentation": "\nRender padding after the hint.\n\nNote: Padding should use the editor's background color, not the\nbackground color of the hint itself. That means padding can be used\nto visually align/separate an inlay hint.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -166,7 +173,6 @@
         {
             "documentation": "\nThe position of this hint.\n\nIf multiple hints have the same position, they will be shown in the order\nthey appear in the response.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Position"
@@ -196,13 +202,15 @@
         {
             "documentation": "\nOptional text edits that are performed when accepting this inlay hint.\n\n*Note* that edits are expected to change the document so that the inlay\nhint (or its nearest variant) is now part of the document and the inlay\nhint itself is now obsolete.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.TextEdit"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.TextEdit"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.TextEdit[]?"
             },
@@ -229,19 +237,21 @@
         {
             "documentation": "\nThe tooltip text when you hover over this item.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.MarkupContent"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.MarkupContent"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|lsp.MarkupContent)?"
             },

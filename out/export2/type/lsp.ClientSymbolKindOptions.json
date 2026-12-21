@@ -4,13 +4,15 @@
         {
             "documentation": "\nThe symbol kind values the client supports. When this\nproperty exists the client also guarantees that it will\nhandle values outside its set gracefully and falls back\nto a default value when unknown.\n\nIf this property is not present the client only supports\nthe symbol kinds from `File` to `Array` as defined in\nthe initial version of the protocol.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.SymbolKind"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.SymbolKind"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.SymbolKind[]?"
             },

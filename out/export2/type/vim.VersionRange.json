@@ -4,7 +4,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.Version"
@@ -34,13 +33,11 @@
         {
             "documentation": " Check if a version is in the range (inclusive `from`, exclusive `to`).\n\n Example:\n\n ```lua\n local r = vim.version.range('1.0.0 - 2.0.0')\n print(r:has('1.9.9'))       -- true\n print(r:has('2.0.0'))       -- false\n print(r:has(vim.version())) -- check against current Nvim version\n ```\n\n Or use cmp(), le(), lt(), ge(), gt(), and/or eq() to compare a version\n against `.to` and `.from` directly:\n\n ```lua\n local r = vim.version.range('1.0.0 - 2.0.0') -- >=1.0, <2.0\n print(vim.version.ge({1,0,3}, r.from) and vim.version.lt({1,0,3}, r.to))\n ```\n\n @see # https://github.com/npm/node-semver#ranges\n @since 11",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.VersionRange"
@@ -52,7 +49,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "union",
                                     "types": [
@@ -78,7 +74,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -115,10 +110,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.Version"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.Version"
+                    }
                 },
                 "view": "(vim.Version)?"
             },

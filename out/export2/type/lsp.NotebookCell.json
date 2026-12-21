@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe URI of the cell's text document\ncontent.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.DocumentUri"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nAdditional execution summary information\nif supported by the client.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ExecutionSummary"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ExecutionSummary"
+                    }
                 },
                 "view": "(lsp.ExecutionSummary)?"
             },
@@ -64,7 +65,6 @@
         {
             "documentation": "\nThe cell's kind",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.NotebookCellKind"
@@ -94,10 +94,12 @@
         {
             "documentation": "\nAdditional metadata stored with the cell.\n\nNote: should always be an object literal (e.g. LSPObject)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.LSPObject"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.LSPObject"
+                    }
                 },
                 "view": "(lsp.LSPObject)?"
             },

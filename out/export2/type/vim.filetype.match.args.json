@@ -4,10 +4,12 @@
         {
             "documentation": " @inlinedoc\n\n Buffer number to use for matching. Mutually exclusive with {contents}",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -34,13 +36,15 @@
         {
             "documentation": "\n An array of lines representing file contents to use for\n matching. Can be used with {filename}. Mutually exclusive\n with {buf}.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },
@@ -67,10 +71,12 @@
         {
             "documentation": "\n Filename to use for matching. When {buf} is given,\n defaults to the filename of the given buffer number. The\n file need not actually exist in the filesystem. When used\n without {buf} only the name of the file is used for\n filetype matching. This may result in failure to detect\n the filetype in cases where the filename alone is not\n enough to disambiguate the filetype.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

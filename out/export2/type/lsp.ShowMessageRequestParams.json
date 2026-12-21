@@ -4,13 +4,15 @@
         {
             "documentation": "\nThe message action items to present.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.MessageActionItem"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.MessageActionItem"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.MessageActionItem[]?"
             },
@@ -37,7 +39,6 @@
         {
             "documentation": "\nThe actual message.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -67,7 +68,6 @@
         {
             "documentation": "\nThe message type. See {@link MessageType}",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.MessageType"

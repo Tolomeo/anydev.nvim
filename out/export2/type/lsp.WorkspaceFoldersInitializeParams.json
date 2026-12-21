@@ -4,22 +4,24 @@
         {
             "documentation": "\nThe workspace folders configured in the client when the server starts.\n\nThis property is only available if the client supports workspace folders.\nIt can be `null` if the client supports workspace folders but none are\nconfigured.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "items": {
-                                "kind": "typereference",
-                                "value": "lsp.WorkspaceFolder"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "items": {
+                                    "kind": "typereference",
+                                    "value": "lsp.WorkspaceFolder"
+                                },
+                                "kind": "array"
                             },
-                            "kind": "array"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.null"
-                        }
-                    ]
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.null"
+                            }
+                        ]
+                    }
                 },
                 "view": "(lsp.WorkspaceFolder[]|lsp.null)?"
             },

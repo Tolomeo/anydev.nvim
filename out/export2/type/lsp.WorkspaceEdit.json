@@ -4,23 +4,25 @@
         {
             "documentation": "\nA map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and\ndelete file / folder operations.\n\nWhether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.ChangeAnnotationIdentifier"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.ChangeAnnotationIdentifier"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.ChangeAnnotation"
+                            }
+                        ],
+                        "base": {
+                            "kind": "builtin",
+                            "value": "table"
                         },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.ChangeAnnotation"
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<lsp.ChangeAnnotationIdentifier, lsp.ChangeAnnotation>?"
             },
@@ -47,26 +49,28 @@
         {
             "documentation": "\nHolds changes to existing resources.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.DocumentUri"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
                                 "kind": "typereference",
-                                "value": "lsp.TextEdit"
+                                "value": "lsp.DocumentUri"
                             },
-                            "kind": "array"
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                            {
+                                "items": {
+                                    "kind": "typereference",
+                                    "value": "lsp.TextEdit"
+                                },
+                                "kind": "array"
+                            }
+                        ],
+                        "base": {
+                            "kind": "builtin",
+                            "value": "table"
+                        },
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<lsp.DocumentUri, lsp.TextEdit[]>?"
             },
@@ -93,30 +97,32 @@
         {
             "documentation": "\nDepending on the client capability `workspace.workspaceEdit.resourceOperations` document changes\nare either an array of `TextDocumentEdit`s to express changes to n different text documents\nwhere each text document edit addresses a specific version of a text document. Or it can contain\nabove `TextDocumentEdit`s mixed with create, rename and delete file / folder operations.\n\nWhether a client supports versioned document edits is expressed via\n`workspace.workspaceEdit.documentChanges` client capability.\n\nIf a client neither supports `documentChanges` nor `workspace.workspaceEdit.resourceOperations` then\nonly plain `TextEdit`s using the `changes` property are supported.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "union",
-                        "types": [
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.CreateFile"
-                            },
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.DeleteFile"
-                            },
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.RenameFile"
-                            },
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.TextDocumentEdit"
-                            }
-                        ]
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.CreateFile"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.DeleteFile"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.RenameFile"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.TextDocumentEdit"
+                                }
+                            ]
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "(lsp.CreateFile|lsp.DeleteFile|lsp.RenameFile|lsp.TextDocumentEdit)[]?"
             },

@@ -4,7 +4,6 @@
         {
             "documentation": "\nHow to perform the lookup.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "boolean"
@@ -34,7 +33,6 @@
         {
             "documentation": "\nThe document range for which the inline value applies.\nThe range is used to extract the variable name from the underlying document.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -64,10 +62,12 @@
         {
             "documentation": "\nIf specified the name of the variable to look up.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

@@ -4,7 +4,6 @@
         {
             "documentation": "\n Static field for retrieving the instance associated with a specific `bufnr`.\n\n Index in the form of `bufnr` -> `capability`",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -47,7 +46,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -90,7 +88,6 @@
         {
             "documentation": "\n The augroup owned by this instance, which will be cleared upon destruction.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -120,7 +117,6 @@
         {
             "documentation": "\n Buffer number it associated with.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"
@@ -150,7 +146,6 @@
         {
             "documentation": "\n Per-client state data, scoped to the lifetime of the attached client.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
@@ -193,13 +188,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Capability"
@@ -240,13 +233,11 @@
         {
             "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.capability.Name"
@@ -258,10 +249,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "boolean"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "boolean"
+                                    }
                                 },
                                 "view": "boolean?"
                             },
@@ -270,10 +263,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.capability.enable.Filter"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.capability.enable.Filter"
+                                    }
                                 },
                                 "view": "(vim.lsp.capability.enable.Filter)?"
                             },
@@ -310,13 +305,11 @@
         {
             "documentation": "```lua\nname:\n    | 'codelens'\n    | 'document_color'\n    | 'semantic_tokens'\n    | 'folding_range'\n    | 'linked_editing_range'\n    | 'inline_completion'\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.capability.Name"
@@ -328,10 +321,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.capability.enable.Filter"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.capability.enable.Filter"
+                                    }
                                 },
                                 "view": "(vim.lsp.capability.enable.Filter)?"
                             },
@@ -345,7 +340,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "false"
@@ -381,7 +375,6 @@
         {
             "documentation": "\n Static field records the method this capability requires.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -420,7 +413,6 @@
         {
             "documentation": "\n Static field as the identifier of the LSP capability it supports.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.lsp.capability.Name"
@@ -450,13 +442,11 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "genericreference",
                                     "value": "T"
@@ -468,7 +458,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -482,7 +471,6 @@
                         {
                             "constraints": [
                                 {
-                                    "optional": false,
                                     "type": {
                                         "kind": "typereference",
                                         "value": "vim.lsp.Capability"
@@ -499,7 +487,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "genericreference",
                                     "value": "T"
@@ -536,13 +523,11 @@
         {
             "documentation": " Callback invoked when an LSP client attaches.\n Use it to initialize per-client state (empty table, new namespaces, etc.),\n or issue requests as needed.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Capability"
@@ -554,7 +539,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -595,13 +579,11 @@
         {
             "documentation": " Callback invoked when an LSP client detaches.\n Use it to clear per-client state (cached data, extmarks, etc.).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.lsp.Capability"
@@ -613,7 +595,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"

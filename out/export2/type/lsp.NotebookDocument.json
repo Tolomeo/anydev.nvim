@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe cells of a notebook.",
             "infer": {
-                "optional": false,
                 "type": {
                     "items": {
                         "kind": "typereference",
@@ -37,10 +36,12 @@
         {
             "documentation": "\nAdditional metadata stored with the notebook\ndocument.\n\nNote: should always be an object literal (e.g. LSPObject)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.LSPObject"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.LSPObject"
+                    }
                 },
                 "view": "(lsp.LSPObject)?"
             },
@@ -67,7 +68,6 @@
         {
             "documentation": "\nThe type of the notebook.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -97,7 +97,6 @@
         {
             "documentation": "\nThe notebook document's uri.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.URI"
@@ -127,7 +126,6 @@
         {
             "documentation": "\nThe version number of this document (it will increase after each\nchange, including undo/redo).",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "integer"

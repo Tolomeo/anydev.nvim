@@ -4,36 +4,39 @@
         {
             "documentation": "\n A function that takes a diagnostic as input and returns a string or nil.\n If the return value is nil, the diagnostic is not displayed in the quickfix list.\n Else the output text is used to display the diagnostic.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.Diagnostic"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.Diagnostic"
+                                    },
+                                    "view": "vim.Diagnostic"
                                 },
-                                "view": "vim.Diagnostic"
-                            },
-                            "name": "diagnostic"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": true,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "string"
+                                "name": "diagnostic"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "optional",
+                                        "type": {
+                                            "kind": "builtin",
+                                            "value": "string"
+                                        }
+                                    },
+                                    "view": "string?"
                                 },
-                                "view": "string?"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "fun(diagnostic: vim.Diagnostic):string??"
             },
@@ -60,22 +63,24 @@
         {
             "documentation": " @inlinedoc\n\n Only add diagnostics from the given namespace(s).",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "integer"
                             },
-                            "kind": "array"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "integer"
+                                },
+                                "kind": "array"
+                            }
+                        ]
+                    }
                 },
                 "view": "(integer|integer[])?"
             },
@@ -102,10 +107,12 @@
         {
             "documentation": "\n Open quickfix list after setting.\n (default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -132,10 +139,12 @@
         {
             "documentation": "\n See |diagnostic-severity|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.SeverityFilter"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.SeverityFilter"
+                    }
                 },
                 "view": "(vim.diagnostic.SeverityFilter)?"
             },
@@ -162,10 +171,12 @@
         {
             "documentation": "\n Title of quickfix list. Defaults to \"Diagnostics\". If there's already a quickfix list with this\n title, it's updated. If not, a new quickfix list is created.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

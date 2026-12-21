@@ -1,22 +1,22 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -25,10 +25,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -66,19 +68,20 @@
                 {
                     "documentation": "@*param* `lenses` — lenses to display",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "lenses to display",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "typereference",
-                                                "value": "lsp.CodeLens"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "lsp.CodeLens"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "lsp.CodeLens[]?"
                                     },
@@ -87,7 +90,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -99,7 +101,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -140,16 +141,17 @@
                 {
                     "documentation": " Enables or disables code lens for the {filter}ed scope.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled())\n ```\n\n To run a code lens, see |vim.lsp.codelens.run()|.\n\n@*param* `enable` — true/nil to enable, false to disable",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -158,10 +160,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -198,16 +202,17 @@
                 {
                     "documentation": " Get all code lenses in the {filter}ed scope.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.codelens.get.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.codelens.get.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.codelens.get.Filter)?"
                                     },
@@ -221,7 +226,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -260,16 +264,17 @@
                 {
                     "documentation": " Query whether code lens is enabled in the {filter}ed scope\n\n@*return* `whether` — code lens is enabled.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.capability.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.capability.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.capability.enable.Filter)?"
                                     },
@@ -283,7 +288,6 @@
                                 {
                                     "documentation": "code lens is enabled.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -319,16 +323,17 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "lsp.ResponseError"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "lsp.ResponseError"
+                                            }
                                         },
                                         "view": "(lsp.ResponseError)?"
                                     },
@@ -337,7 +342,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -352,7 +356,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
@@ -393,7 +396,6 @@
                 {
                     "documentation": " |lsp-handler| for the method `workspace/codeLens/refresh`",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "kind": "typereference",
                             "value": "lsp.Handler"
@@ -423,16 +425,17 @@
                 {
                     "documentation": "@*param* `opts` — Optional fields",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Optional fields",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.codelens.refresh.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.codelens.refresh.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.codelens.refresh.Opts)?"
                                     },
@@ -470,16 +473,17 @@
                 {
                     "documentation": " Run code lens at the current cursor position.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.codelens.run.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.codelens.run.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.codelens.run.Opts)?"
                                     },
@@ -516,19 +520,20 @@
                 {
                     "documentation": "@*param* `lenses` — lenses to store",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "lenses to store",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "typereference",
-                                                "value": "lsp.CodeLens"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "lsp.CodeLens"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "lsp.CodeLens[]?"
                                     },
@@ -537,7 +542,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -549,7 +553,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"

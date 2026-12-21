@@ -4,10 +4,12 @@
         {
             "documentation": "\n Buffer handle, or 0 for current.\n (default: 0)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -34,36 +36,39 @@
         {
             "documentation": "\n A callback triggered when a completion item is accepted.\n You can use it to modify the completion item that is about to be accepted\n and return it to apply the changes,\n or return `nil` to prevent the changes from being applied to the buffer\n so you can implement custom behavior.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.inline_completion.Item"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "vim.lsp.inline_completion.Item"
+                                    },
+                                    "view": "vim.lsp.inline_completion.Item"
                                 },
-                                "view": "vim.lsp.inline_completion.Item"
-                            },
-                            "name": "item"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": true,
-                                "type": {
-                                    "kind": "typereference",
-                                    "value": "vim.lsp.inline_completion.Item"
+                                "name": "item"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "optional",
+                                        "type": {
+                                            "kind": "typereference",
+                                            "value": "vim.lsp.inline_completion.Item"
+                                        }
+                                    },
+                                    "view": "(vim.lsp.inline_completion.Item)?"
                                 },
-                                "view": "(vim.lsp.inline_completion.Item)?"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "fun(item: vim.lsp.inline_completion.Item):(vim.lsp.inline_completion.Item)??"
             },

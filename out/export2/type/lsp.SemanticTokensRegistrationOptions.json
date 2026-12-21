@@ -4,7 +4,6 @@
         {
             "documentation": "\nA document selector to identify the scope of the registration. If set to null\nthe document selector provided on the client side will be used.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [
@@ -43,19 +42,21 @@
         {
             "documentation": "\nServer supports providing semantic tokens for a full document.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp.SemanticTokensFullDelta"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp.SemanticTokensFullDelta"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|lsp.SemanticTokensFullDelta)?"
             },
@@ -82,10 +83,12 @@
         {
             "documentation": "\nThe id used to register the request. The id can be used to deregister\nthe request again. See also Registration#id.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -112,7 +115,6 @@
         {
             "documentation": "\nThe legend used by the server",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.SemanticTokensLegend"
@@ -142,19 +144,21 @@
         {
             "documentation": "\nServer supports providing semantic tokens for a specific range\nof a document.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "lsp._anonym1.range"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "lsp._anonym1.range"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|lsp._anonym1.range)?"
             },
@@ -181,10 +185,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },

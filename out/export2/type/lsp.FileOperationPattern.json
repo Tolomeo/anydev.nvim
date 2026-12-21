@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe glob pattern to match. Glob patterns can have the following syntax:\n- `*` to match one or more characters in a path segment\n- `?` to match on one character in a path segment\n- `**` to match any number of path segments, including none\n- `{}` to group sub patterns into an OR expression. (e.g. `**/*.{ts,js}` matches all TypeScript and JavaScript files)\n- `[]` to declare a range of characters to match in a path segment (e.g., `example.[0-9]` to match on `example.0`, `example.1`, …)\n- `[!...]` to negate a range of characters to match in a path segment (e.g., `example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nWhether to match files or folders with this pattern.\n\nMatches both if undefined.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.FileOperationPatternKind"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.FileOperationPatternKind"
+                    }
                 },
                 "view": "(lsp.FileOperationPatternKind)?"
             },
@@ -64,10 +65,12 @@
         {
             "documentation": "\nAdditional options used during matching.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.FileOperationPatternOptions"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.FileOperationPatternOptions"
+                    }
                 },
                 "view": "(lsp.FileOperationPatternOptions)?"
             },

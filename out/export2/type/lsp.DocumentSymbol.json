@@ -4,13 +4,15 @@
         {
             "documentation": "\nChildren of this symbol, e.g. properties of a class.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.DocumentSymbol"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.DocumentSymbol"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.DocumentSymbol[]?"
             },
@@ -37,10 +39,12 @@
         {
             "documentation": "\nIndicates if this symbol is deprecated.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -67,10 +71,12 @@
         {
             "documentation": "\nMore detail for this symbol, e.g the signature of a function.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -97,7 +103,6 @@
         {
             "documentation": "\nThe kind of this symbol.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.SymbolKind"
@@ -127,7 +132,6 @@
         {
             "documentation": "\nThe name of this symbol. Will be displayed in the user interface and therefore must not be\nan empty string or a string only consisting of white spaces.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -157,7 +161,6 @@
         {
             "documentation": "\nThe range enclosing this symbol not including leading/trailing whitespace but everything else\nlike comments. This information is typically used to determine if the clients cursor is\ninside the symbol to reveal in the symbol in the UI.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -187,7 +190,6 @@
         {
             "documentation": "\nThe range that should be selected and revealed when this symbol is being picked, e.g the name of a function.\nMust be contained by the `range`.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.Range"
@@ -217,13 +219,15 @@
         {
             "documentation": "\nTags for this document symbol.\n",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.SymbolTag"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.SymbolTag"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.SymbolTag[]?"
             },

@@ -4,13 +4,11 @@
         {
             "documentation": " Check if the node has any of the given node types as its ancestor.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -22,7 +20,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "builtin",
@@ -42,7 +39,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -79,13 +75,11 @@
         {
             "documentation": " Return the number of bytes spanned by this node.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -102,7 +96,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -139,13 +132,11 @@
         {
             "documentation": " Get the node's child at the given {index}, where zero represents the first\n child.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -157,7 +148,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -174,10 +164,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -211,13 +203,11 @@
         {
             "documentation": " Get the node's number of children.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -234,7 +224,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -271,13 +260,11 @@
         {
             "documentation": " Get the node's child that contains {descendant} (includes {descendant}).\n\n For example, with the following node hierarchy:\n\n ```\n a -> b -> c\n\n a:child_with_descendant(c) == b\n a:child_with_descendant(b) == b\n a:child_with_descendant(a) == nil\n ```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -289,7 +276,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -306,10 +292,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -343,13 +331,11 @@
         {
             "documentation": " Get the smallest node within this node that spans the given range of (row,\n column) positions",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -361,7 +347,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -373,7 +358,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -385,7 +369,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -397,7 +380,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -414,10 +396,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -451,13 +435,11 @@
         {
             "documentation": " Get the node's end position. Return three values: the row, column and\n total byte count (all zero-based).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -474,7 +456,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -486,7 +467,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -498,7 +478,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -535,13 +514,11 @@
         {
             "documentation": " Check if {node} refers to the same node within the same tree.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -553,7 +530,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -570,7 +546,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -607,13 +582,11 @@
         {
             "documentation": " Check if the node is extra. Extra nodes represent things like comments,\n which are not required by the grammar but can appear anywhere.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -630,7 +603,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -667,13 +639,11 @@
         {
             "documentation": " Returns a list of all the node's children that have the given field name.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -685,7 +655,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -702,7 +671,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -742,13 +710,11 @@
         {
             "documentation": " Check if a syntax node has been edited.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -765,7 +731,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -802,13 +767,11 @@
         {
             "documentation": " Check if the node is a syntax error or contains any syntax errors.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -825,7 +788,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -862,13 +824,11 @@
         {
             "documentation": " Get a unique identifier for the node inside its own tree.\n\n No guarantees are made about this identifier's internal representation,\n except for being a primitive Lua type with value equality (so not a\n table). Presently it is a (non-printable) string.\n\n Note: The `id` is not guaranteed to be unique for nodes from different\n trees.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -885,7 +845,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -922,13 +881,11 @@
         {
             "documentation": " Iterates over all the direct children of {TSNode}, regardless of whether\n they are named or not.\n Returns the child node plus the eventual field name corresponding to this\n child node.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -945,7 +902,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "arguments": [],
                                     "generics": [],
@@ -953,7 +909,6 @@
                                     "returns": [
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "typereference",
                                                     "value": "TSNode"
@@ -964,7 +919,6 @@
                                         },
                                         {
                                             "infer": {
-                                                "optional": false,
                                                 "type": {
                                                     "kind": "builtin",
                                                     "value": "string"
@@ -1007,13 +961,11 @@
         {
             "documentation": " Check if the node is missing. Missing nodes are inserted by the parser in\n order to recover from certain kinds of syntax errors.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1030,7 +982,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1067,13 +1018,11 @@
         {
             "documentation": " Check if the node is named. Named nodes correspond to named rules in the\n grammar, whereas anonymous nodes correspond to string literals in the\n grammar.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1090,7 +1039,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "boolean"
@@ -1127,13 +1075,11 @@
         {
             "documentation": " Get the node's named child at the given {index}, where zero represents the\n first named child.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1145,7 +1091,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1162,10 +1107,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1199,13 +1146,11 @@
         {
             "documentation": " Get the node's number of named children.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1222,7 +1167,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1259,13 +1203,11 @@
         {
             "documentation": " Returns a list of the node's named children.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1282,7 +1224,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "items": {
                                         "kind": "typereference",
@@ -1322,13 +1263,11 @@
         {
             "documentation": " Get the smallest named node within this node that spans the given range of\n (row, column) positions",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1340,7 +1279,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1352,7 +1290,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1364,7 +1301,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1376,7 +1312,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1393,10 +1328,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1430,13 +1367,11 @@
         {
             "documentation": " Get the node's next named sibling.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1453,10 +1388,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1490,13 +1427,11 @@
         {
             "documentation": " Get the node's next sibling.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1513,10 +1448,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1550,13 +1487,11 @@
         {
             "documentation": " Get the node's immediate parent.\n Prefer |TSNode:child_with_descendant()|\n for iterating over the node's ancestors.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1573,10 +1508,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1610,13 +1547,11 @@
         {
             "documentation": " Get the node's previous named sibling.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1633,10 +1568,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1670,13 +1607,11 @@
         {
             "documentation": " Get the node's previous sibling.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1693,10 +1628,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "typereference",
-                                    "value": "TSNode"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "typereference",
+                                        "value": "TSNode"
+                                    }
                                 },
                                 "view": "TSNode?"
                             },
@@ -1730,13 +1667,11 @@
         {
             "documentation": " Get the range of the node.\n\n Return four or six values:\n\n - start row\n - start column\n - start byte (if {include_bytes} is `true`)\n - end row\n - end column\n - end byte (if {include_bytes} is `true`)\n\n---\n\n```lua\ninclude_bytes:\n    | false\n```",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1748,10 +1683,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "booleanliteral",
-                                    "value": "false"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "booleanliteral",
+                                        "value": "false"
+                                    }
                                 },
                                 "view": "false?"
                             },
@@ -1767,7 +1704,6 @@
                                 "arguments": [
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "typereference",
                                                 "value": "TSNode"
@@ -1778,7 +1714,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "booleanliteral",
                                                 "value": "true"
@@ -1793,7 +1728,6 @@
                                 "returns": [
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1804,7 +1738,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1815,7 +1748,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1826,7 +1758,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1837,7 +1768,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1848,7 +1778,6 @@
                                     },
                                     {
                                         "infer": {
-                                            "optional": false,
                                             "type": {
                                                 "kind": "builtin",
                                                 "value": "integer"
@@ -1865,7 +1794,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1877,7 +1805,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1889,7 +1816,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1901,7 +1827,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -1938,13 +1863,11 @@
         {
             "documentation": " Get an S-expression representing the node as a string.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -1961,7 +1884,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -1998,13 +1920,11 @@
         {
             "documentation": " Get the node's start position. Return three values: the row, column and\n total byte count (all zero-based).",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -2021,7 +1941,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2033,7 +1952,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2045,7 +1963,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2082,13 +1999,11 @@
         {
             "documentation": " Get the node's type as a numerical id.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -2105,7 +2020,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -2142,13 +2056,11 @@
         {
             "documentation": " Get the |TSTree| of the node.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -2165,7 +2077,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSTree"
@@ -2202,13 +2113,11 @@
         {
             "documentation": " Get the node's type as a string.",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "TSNode"
@@ -2225,7 +2134,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"

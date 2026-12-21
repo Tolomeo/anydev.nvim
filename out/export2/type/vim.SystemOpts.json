@@ -4,10 +4,12 @@
         {
             "documentation": "\n `env` defines the job environment exactly, instead of merging current environment. Note: if\n `env` is `nil`, the current environment is used but without `NVIM` set.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": " @inlinedoc\n\n Set the current working directory for the sub-process.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -64,10 +68,12 @@
         {
             "documentation": "\n Spawn the child process in a detached state - this will make it a process group leader, and will\n effectively enable the child to keep running after the parent exits. Note that the child process\n will still keep the parent's event loop alive unless the parent process calls [uv.unref()] on\n the child's process handle.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -94,32 +100,34 @@
         {
             "documentation": "\n Set environment variables for the new process. Inherits the current environment with `NVIM` set\n to |v:servername|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "union",
+                                "types": [
+                                    {
+                                        "kind": "builtin",
+                                        "value": "string"
+                                    },
+                                    {
+                                        "kind": "builtin",
+                                        "value": "number"
+                                    }
+                                ]
+                            }
+                        ],
+                        "base": {
                             "kind": "builtin",
-                            "value": "string"
+                            "value": "table"
                         },
-                        {
-                            "kind": "union",
-                            "types": [
-                                {
-                                    "kind": "builtin",
-                                    "value": "string"
-                                },
-                                {
-                                    "kind": "builtin",
-                                    "value": "number"
-                                }
-                            ]
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<string, string|number>?"
             },
@@ -146,44 +154,50 @@
         {
             "documentation": "\n Handle output from stderr.\n (Default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                }
+                                            },
+                                            "view": "string?"
                                         },
-                                        "view": "string?"
+                                        "name": "err"
                                     },
-                                    "name": "err"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                }
+                                            },
+                                            "view": "string?"
                                         },
-                                        "view": "string?"
-                                    },
-                                    "name": "data"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": []
-                        }
-                    ]
+                                        "name": "data"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": []
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(err?: string, data?: string))?"
             },
@@ -210,26 +224,28 @@
         {
             "documentation": "\n If `true`, then a pipe to stdin is opened and can be written to via the `write()` method to\n SystemObj. If `string` or `string[]` then will be written to stdin and closed.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "items": {
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
                                 "kind": "builtin",
                                 "value": "string"
                             },
-                            "kind": "array"
-                        },
-                        {
-                            "kind": "booleanliteral",
-                            "value": "true"
-                        }
-                    ]
+                            {
+                                "items": {
+                                    "kind": "builtin",
+                                    "value": "string"
+                                },
+                                "kind": "array"
+                            },
+                            {
+                                "kind": "booleanliteral",
+                                "value": "true"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|string[]|true)?"
             },
@@ -256,44 +272,50 @@
         {
             "documentation": "\n Handle output from stdout.\n (Default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                }
+                                            },
+                                            "view": "string?"
                                         },
-                                        "view": "string?"
+                                        "name": "err"
                                     },
-                                    "name": "err"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                }
+                                            },
+                                            "view": "string?"
                                         },
-                                        "view": "string?"
-                                    },
-                                    "name": "data"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": []
-                        }
-                    ]
+                                        "name": "data"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": []
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(err?: string, data?: string))?"
             },
@@ -320,10 +342,12 @@
         {
             "documentation": "\n Handle stdout and stderr as text. Normalizes line endings by replacing `\\r\\n` with `\\n`.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -350,10 +374,12 @@
         {
             "documentation": "\n Run the command with a time limit in ms. Upon timeout the process is sent the TERM signal (15)\n and the exit code is set to 124.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

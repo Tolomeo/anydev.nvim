@@ -1,22 +1,22 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Cancel all {filter}ed requests.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util._cancel_requests.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util._cancel_requests.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.util._cancel_requests.Filter)?"
                                     },
@@ -53,13 +53,11 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
@@ -71,7 +69,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.Position"
@@ -83,7 +80,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -113,7 +109,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -149,13 +144,11 @@
                 {
                     "documentation": " Utility function for getting the encoding of the first LSP client on the given buffer.\n\n@*param* `bufnr` — buffer handle or 0 for current, defaults to current\n\n@*return* `encoding` — first client if there is one, nil otherwise\n\n```lua\nencoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "buffer handle or 0 for current, defaults to current",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -172,7 +165,6 @@
                                 {
                                     "documentation": "first client if there is one, nil otherwise",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -222,13 +214,11 @@
                 {
                     "documentation": " Computes size of float needed to show contents (with optional wrapping)\n\n@*param* `contents` — of lines to show in window\n\n@*return* `width` — size of float\n\n@*return* `height` — size of float",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "of lines to show in window",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -243,10 +233,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.open_floating_preview.Opts)?"
                                     },
@@ -260,7 +252,6 @@
                                 {
                                     "documentation": "size of float",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -272,7 +263,6 @@
                                 {
                                     "documentation": "size of float",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -308,13 +298,11 @@
                 {
                     "documentation": " Converts line range (0-based, end-inclusive) to lsp range,\n handles absence of a trailing newline\n\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -326,7 +314,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -338,7 +325,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -350,7 +336,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -380,7 +365,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.Range"
@@ -416,13 +400,11 @@
                 {
                     "documentation": " Normalizes Markdown input to a canonical form.\n\n The returned Markdown adheres to the GitHub Flavored Markdown (GFM)\n specification, as required by the LSP.\n\n The following transformations are made:\n\n   1. Carriage returns ('\\r') and empty lines at the beginning and end are removed\n   2. Successive empty lines are collapsed into a single empty line\n   3. Thematic breaks are expanded to the given width\n\n@*return* `table` — of lines containing normalized Markdown\n\nSee:\n  * ~https~ ://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#markupContent\n  * ~https~ ://github.github.com/gfm",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -437,10 +419,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util._normalize_markdown.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util._normalize_markdown.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util._normalize_markdown.Opts)?"
                                     },
@@ -454,7 +438,6 @@
                                 {
                                     "documentation": "of lines containing normalized Markdown",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -493,13 +476,11 @@
                 {
                     "documentation": " Applies a `TextDocumentEdit`, which is a list of changes to a single\n document.\n\n@*param* `index` — : Optional index of the edit, if from a list of edits (or nil, if not from a list)\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocumentEdit",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.TextDocumentEdit"
@@ -511,10 +492,12 @@
                                 {
                                     "documentation": ": Optional index of the edit, if from a list of edits (or nil, if not from a list)",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -523,23 +506,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -548,23 +533,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "arguments": [
-                                                {
+                                            "kind": "optional",
+                                            "type": {
+                                                "arguments": [
+                                                    {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    },
+                                                    {
+                                                        "kind": "typereference",
+                                                        "value": "lsp.ChangeAnnotation"
+                                                    }
+                                                ],
+                                                "base": {
                                                     "kind": "builtin",
-                                                    "value": "string"
+                                                    "value": "table"
                                                 },
-                                                {
-                                                    "kind": "typereference",
-                                                    "value": "lsp.ChangeAnnotation"
-                                                }
-                                            ],
-                                            "base": {
-                                                "kind": "builtin",
-                                                "value": "table"
-                                            },
-                                            "kind": "typegenericreference"
+                                                "kind": "typegenericreference"
+                                            }
                                         },
                                         "view": "table<string, lsp.ChangeAnnotation>?"
                                     },
@@ -601,13 +588,11 @@
                 {
                     "documentation": " Applies a list of text edits to a buffer. Note: this mutates `text_edits` (sorts in-place and\n adds `_index` fields).\n\n@*param* `bufnr` — Buffer id\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textEdit",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "union",
@@ -631,7 +616,6 @@
                                 {
                                     "documentation": "Buffer id",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -643,7 +627,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -668,23 +651,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "arguments": [
-                                                {
+                                            "kind": "optional",
+                                            "type": {
+                                                "arguments": [
+                                                    {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    },
+                                                    {
+                                                        "kind": "typereference",
+                                                        "value": "lsp.ChangeAnnotation"
+                                                    }
+                                                ],
+                                                "base": {
                                                     "kind": "builtin",
-                                                    "value": "string"
+                                                    "value": "table"
                                                 },
-                                                {
-                                                    "kind": "typereference",
-                                                    "value": "lsp.ChangeAnnotation"
-                                                }
-                                            ],
-                                            "base": {
-                                                "kind": "builtin",
-                                                "value": "table"
-                                            },
-                                            "kind": "typegenericreference"
+                                                "kind": "typegenericreference"
+                                            }
                                         },
                                         "view": "table<string, lsp.ChangeAnnotation>?"
                                     },
@@ -721,13 +706,11 @@
                 {
                     "documentation": " Applies a `WorkspaceEdit`.\n\n@*param* `position_encoding` — (required)\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#workspace_applyEdit",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.WorkspaceEdit"
@@ -739,7 +722,6 @@
                                 {
                                     "documentation": "(required)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -792,16 +774,17 @@
                 {
                     "documentation": " Removes document highlights from a buffer.\n\n@*param* `bufnr` — Buffer id",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer id",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -838,13 +821,11 @@
                 {
                     "documentation": " Shows a list of document highlights for a certain buffer.\n\n@*param* `bufnr` — Buffer id\n\n@*param* `references` — objects to highlight\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specification/#textDocumentContentChangeEvent",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer id",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -856,7 +837,6 @@
                                 {
                                     "documentation": "objects to highlight",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -871,7 +851,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -924,7 +903,6 @@
                 {
                     "documentation": "",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
@@ -967,13 +945,11 @@
                 {
                     "documentation": " Returns the UTF-32 and UTF-16 offsets for a position in a certain buffer.\n\n@*param* `buf` — buffer number (0 for current)\n\n@*param* `row` — 0-indexed line\n\n@*param* `col` — 0-indexed byte offset in line\n\n                        defaults to `offset_encoding` of first client of `buf`\n\n@*return* — `offset_encoding` index of the character in line {row} column {col} in buffer {buf}\n\n```lua\noffset_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "buffer number (0 for current)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -985,7 +961,6 @@
                                 {
                                     "documentation": "0-indexed line",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -997,7 +972,6 @@
                                 {
                                     "documentation": "0-indexed byte offset in line",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1009,23 +983,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -1039,7 +1015,6 @@
                                 {
                                     "documentation": "`offset_encoding` index of the character in line {row} column {col} in buffer {buf}",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1075,13 +1050,11 @@
                 {
                     "documentation": " Converts any of `MarkedString` | `MarkedString[]` | `MarkupContent` into\n a list of lines containing valid markdown. Useful to populate the hover\n window for `textDocument/hover`, for parsing the result of\n `textDocument/signatureHelp`, and potentially others.\n\n Note that if the input is of type `MarkupContent` and its kind is `plaintext`,\n then the corresponding value is returned without further modifications.\n\n@*param* `contents` — List of strings to extend with converted lines. Defaults to {}.\n\n@*return* `extended` — with lines of converted markdown.\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_hover",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1109,13 +1082,15 @@
                                 {
                                     "documentation": "List of strings to extend with converted lines. Defaults to {}.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "builtin",
-                                                "value": "string"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "string[]?"
                                     },
@@ -1129,7 +1104,6 @@
                                 {
                                     "documentation": "with lines of converted markdown.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -1168,13 +1142,11 @@
                 {
                     "documentation": " Converts `textDocument/signatureHelp` response to markdown lines.\n\n@*param* `signature_help` — Response of `textDocument/SignatureHelp`\n\n@*param* `ft` — filetype that will be use as the `lang` for the label markdown code block\n\n@*param* `triggers` — list of trigger characters from the lsp server. used to better determine parameter offsets\n\n@*return* — lines of converted markdown.\n\n@*return* — highlight range for the active parameter\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_signatureHelp",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Response of `textDocument/SignatureHelp`",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.SignatureHelp"
@@ -1186,10 +1158,12 @@
                                 {
                                     "documentation": "filetype that will be use as the `lang` for the label markdown code block",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -1198,13 +1172,15 @@
                                 {
                                     "documentation": "list of trigger characters from the lsp server. used to better determine parameter offsets",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "builtin",
-                                                "value": "string"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "string[]?"
                                     },
@@ -1218,13 +1194,15 @@
                                 {
                                     "documentation": "lines of converted markdown.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "builtin",
-                                                "value": "string"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "builtin",
+                                                    "value": "string"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "string[]?"
                                     },
@@ -1233,10 +1211,12 @@
                                 {
                                     "documentation": "highlight range for the active parameter",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "Range4"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "Range4"
+                                            }
                                         },
                                         "view": "Range4?"
                                     },
@@ -1269,16 +1249,17 @@
                 {
                     "documentation": " Returns indentation size.\n\n@*param* `bufnr` — : Buffer handle, defaults to current\n\n@*return* `indentation` — size",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": ": Buffer handle, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -1292,7 +1273,6 @@
                                 {
                                     "documentation": "size",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1328,13 +1308,11 @@
                 {
                     "documentation": " Jumps to a location.\n\n@*param* `reuse_win` — Jump to existing window if buffer is already open.\n\n@*return* — `true` if the jump succeeded\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1355,23 +1333,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -1380,10 +1360,12 @@
                                 {
                                     "documentation": "Jump to existing window if buffer is already open.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -1397,7 +1379,6 @@
                                 {
                                     "documentation": "`true` if the jump succeeded",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -1434,13 +1415,11 @@
                 {
                     "documentation": " Returns the items with the byte position calculated correctly and in sorted\n order, for display in quickfix and location lists.\n\n The `user_data` field of each resulting item will contain the original\n `Location` or `LocationLink` it was computed from.\n\n The result can be passed to the {list} argument of |setqflist()| or\n |setloclist()|.\n\n                         default to first client of buffer\n\n@*return* — See |setqflist()| for the format\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1467,23 +1446,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -1497,7 +1478,6 @@
                                 {
                                     "documentation": "See |setqflist()| for the format",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -1536,13 +1516,11 @@
                 {
                     "documentation": " Helper function to return nested values in language server settings\n\n@*param* `settings` — language server settings\n\n@*param* `section` — indicating the field of the settings table\n\n@*return* `The` — value of settings accessed via section. `vim.NIL` if not found.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "language server settings",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -1554,7 +1532,6 @@
                                 {
                                     "documentation": "indicating the field of the settings table",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -1571,7 +1548,6 @@
                                 {
                                     "documentation": "value of settings accessed via section. `vim.NIL` if not found.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1621,13 +1597,11 @@
                 {
                     "documentation": " Creates a table with sensible default options for a floating window. The\n table can be passed to |nvim_open_win()|.\n\n@*param* `width` — window width (in character cells)\n\n@*param* `height` — window height (in character cells)",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "window width (in character cells)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1639,7 +1613,6 @@
                                 {
                                     "documentation": "window height (in character cells)",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -1651,10 +1624,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.open_floating_preview.Opts)?"
                                     },
@@ -1668,7 +1643,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.api.keyset.win_config"
@@ -1704,16 +1678,17 @@
                 {
                     "documentation": " Creates a `DocumentFormattingParams` object for the current buffer and cursor position.\n\n@*param* `options` — with valid `FormattingOptions` entries\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocument_formatting",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "with valid `FormattingOptions` entries",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "lsp.FormattingOptions"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "lsp.FormattingOptions"
+                                            }
                                         },
                                         "view": "(lsp.FormattingOptions)?"
                                     },
@@ -1727,7 +1702,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.DocumentFormattingParams"
@@ -1763,43 +1737,42 @@
                 {
                     "documentation": " Using the given range in the current buffer, creates an object that\n is similar to |vim.lsp.util.make_range_params()|.\n\n@*param* `start_pos` — {row,col} mark-indexed position.\n\n Defaults to the start of the last visual selection.\n\n@*param* `end_pos` — {row,col} mark-indexed position.\n\n Defaults to the end of the last visual selection.\n\n@*param* `bufnr` — buffer handle or 0 for current, defaults to current\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "{row,col} mark-indexed position.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "fields": [
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "fields": [
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "view": "integer"
                                                         },
-                                                        "view": "integer"
+                                                        "kind": "index",
+                                                        "name": "1"
                                                     },
-                                                    "kind": "index",
-                                                    "name": "1"
-                                                },
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "view": "integer"
                                                         },
-                                                        "view": "integer"
-                                                    },
-                                                    "kind": "index",
-                                                    "name": "2"
-                                                }
-                                            ],
-                                            "kind": "table"
+                                                        "kind": "index",
+                                                        "name": "2"
+                                                    }
+                                                ],
+                                                "kind": "table"
+                                            }
                                         },
                                         "view": "[integer, integer]?"
                                     },
@@ -1808,37 +1781,37 @@
                                 {
                                     "documentation": "{row,col} mark-indexed position.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "fields": [
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "fields": [
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "view": "integer"
                                                         },
-                                                        "view": "integer"
+                                                        "kind": "index",
+                                                        "name": "1"
                                                     },
-                                                    "kind": "index",
-                                                    "name": "1"
-                                                },
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": false,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "view": "integer"
                                                         },
-                                                        "view": "integer"
-                                                    },
-                                                    "kind": "index",
-                                                    "name": "2"
-                                                }
-                                            ],
-                                            "kind": "table"
+                                                        "kind": "index",
+                                                        "name": "2"
+                                                    }
+                                                ],
+                                                "kind": "table"
+                                            }
                                         },
                                         "view": "[integer, integer]?"
                                     },
@@ -1847,10 +1820,12 @@
                                 {
                                     "documentation": "buffer handle or 0 for current, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -1859,7 +1834,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -1889,19 +1863,16 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "fields": [
                                                                 {
                                                                     "documentation": "",
                                                                     "infer": {
-                                                                        "optional": false,
                                                                         "type": {
                                                                             "kind": "typereference",
                                                                             "value": "lsp.DocumentUri"
@@ -1922,7 +1893,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "lsp.Range"
@@ -1966,16 +1936,17 @@
                 {
                     "documentation": " Creates a `TextDocumentPositionParams` object for the current buffer and cursor position.\n\n@*param* `win` — : |window-ID| or 0 for current, defaults to current\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocumentPositionParams",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": ": |window-ID| or 0 for current, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -1984,7 +1955,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -2014,7 +1984,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.TextDocumentPositionParams"
@@ -2050,16 +2019,17 @@
                 {
                     "documentation": " Using the current position in the current buffer, creates an object that\n can be used as a building block for several LSP requests, such as\n `textDocument/codeAction`, `textDocument/colorPresentation`,\n `textDocument/rangeFormatting`.\n\n@*param* `win` — : |window-ID| or 0 for current, defaults to current\n\n```lua\nposition_encoding:\n    | \"utf-8\"\n    | \"utf-16\"\n    | \"utf-32\"\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": ": |window-ID| or 0 for current, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -2068,7 +2038,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -2098,19 +2067,16 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "fields": [
                                                                 {
                                                                     "documentation": "",
                                                                     "infer": {
-                                                                        "optional": false,
                                                                         "type": {
                                                                             "kind": "typereference",
                                                                             "value": "lsp.DocumentUri"
@@ -2131,7 +2097,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "lsp.Range"
@@ -2175,16 +2140,17 @@
                 {
                     "documentation": " Creates a `TextDocumentIdentifier` object for the current buffer.\n\n@*param* `bufnr` — : Buffer handle, defaults to current\n\nSee: ~https~ ://microsoft.github.io/language-server-protocol/specifications/specification-current/#textDocumentIdentifier",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": ": Buffer handle, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -2198,7 +2164,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.TextDocumentIdentifier"
@@ -2234,13 +2199,11 @@
                 {
                     "documentation": " Create the workspace params",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -2255,7 +2218,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -2275,7 +2237,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.DidChangeWorkspaceFoldersParams"
@@ -2311,13 +2272,11 @@
                 {
                     "documentation": " Shows contents in a floating window.\n\n@*param* `contents` — of lines to show in window\n\n@*param* `syntax` — of syntax to set for opened buffer\n\n@*param* `opts` — with optional fields\n\n (additional keys are filtered with |vim.lsp.util.make_floating_popup_options()|\n before they are passed on to |nvim_open_win()|)\n\n@*return* `bufnr` — of newly created float window\n\n@*return* `winid` — of newly created float window preview window",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "of lines to show in window",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -2329,7 +2288,6 @@
                                 {
                                     "documentation": "of syntax to set for opened buffer",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -2341,10 +2299,12 @@
                                 {
                                     "documentation": "with optional fields",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.open_floating_preview.Opts)?"
                                     },
@@ -2358,7 +2318,6 @@
                                 {
                                     "documentation": "of newly created float window",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -2370,7 +2329,6 @@
                                 {
                                     "documentation": "of newly created float window preview window",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -2406,13 +2364,11 @@
                 {
                     "documentation": " Previews a location in a floating window\n\n behavior depends on type of location:\n   - for Location, range is shown (e.g., function definition)\n   - for LocationLink, targetRange is shown (e.g., body of function definition)\n\n@*return* `buffer` — id of float window\n\n@*return* `window` — id of float window",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -2433,10 +2389,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.open_floating_preview.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.open_floating_preview.Opts)?"
                                     },
@@ -2450,10 +2408,12 @@
                                 {
                                     "documentation": "id of float window",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -2462,10 +2422,12 @@
                                 {
                                     "documentation": "id of float window",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -2498,13 +2460,11 @@
                 {
                     "documentation": " Rename old_fname to new_fname\n\n Existing buffers are renamed as well, while maintaining their bufnr.\n\n It deletes existing buffers that conflict with the renamed file name only when\n * `opts` requests overwriting; or\n * the conflicting buffers are not loaded, so that deleting them does not result in data loss.\n\n@*param* `opts` — Options:",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -2516,7 +2476,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -2528,10 +2487,12 @@
                                 {
                                     "documentation": "Options:",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.rename.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.rename.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.rename.Opts)?"
                                     },
@@ -2568,13 +2529,11 @@
                 {
                     "documentation": " Replaces text in a range with new text.\n\n CAUTION: Changes in-place!\n\n@*param* `lines` — Original list of strings\n\n@*param* `A` — Start position; a 2-tuple of {line,col} numbers\n\n@*param* `B` — End position; a 2-tuple {line,col} numbers\n\n@*param* `new_lines` — list of strings to replace the original\n\n@*return* `The` — modified {lines} object",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Original list of strings",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -2589,13 +2548,11 @@
                                 {
                                     "documentation": "Start position; a 2-tuple of {line,col} numbers",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -2608,7 +2565,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -2628,13 +2584,11 @@
                                 {
                                     "documentation": "End position; a 2-tuple {line,col} numbers",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "fields": [
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -2647,7 +2601,6 @@
                                                 {
                                                     "documentation": "",
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -2667,7 +2620,6 @@
                                 {
                                     "documentation": "list of strings to replace the original",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -2687,7 +2639,6 @@
                                 {
                                     "documentation": "modified {lines} object",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -2727,13 +2678,11 @@
                 {
                     "documentation": " Shows document and optionally jumps to the location.\n\n@*return* — `true` if succeeded\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -2754,23 +2703,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -2779,10 +2730,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.util.show_document.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.util.show_document.Opts"
+                                            }
                                         },
                                         "view": "(vim.lsp.util.show_document.Opts)?"
                                     },
@@ -2796,7 +2749,6 @@
                                 {
                                     "documentation": "`true` if succeeded",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -2832,13 +2784,11 @@
                 {
                     "documentation": " Converts markdown into syntax highlighted regions by stripping the code\n blocks and converting them into highlighted code.\n This will by default insert a blank line separator after those code block\n regions to improve readability.\n\n This method configures the given buffer and returns the lines to set.\n\n If you want to open a popup with fancy markdown, use `open_floating_preview` instead\n\n@*param* `contents` — of lines to show in window\n\n@*param* `opts` — with optional fields\n\n  - height    of floating window\n  - max_height maximal height of floating window\n  - max_width  maximal width of floating window\n  - separator insert separator after code block\n  - width     of floating window\n  - wrap_at   character to wrap at for computing height\n\n@*return* `stripped` — content",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -2850,7 +2800,6 @@
                                 {
                                     "documentation": "of lines to show in window",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -2865,10 +2814,12 @@
                                 {
                                     "documentation": "with optional fields",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "table"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "table"
+                                            }
                                         },
                                         "view": "table?"
                                     },
@@ -2882,7 +2833,6 @@
                                 {
                                     "documentation": "content",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -2919,13 +2869,11 @@
                 {
                     "documentation": " Converts symbols to quickfix list items.\n\n@*param* `symbols` — list of symbols\n\n@*param* `bufnr` — buffer handle or 0 for current, defaults to current\n\n                         default to first client of buffer\n\n@*return* — See |setqflist()| for the format\n\n```lua\nposition_encoding:\n    | 'utf-8'\n    | 'utf-16'\n    | 'utf-32'\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "list of symbols",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -2959,10 +2907,12 @@
                                 {
                                     "documentation": "buffer handle or 0 for current, defaults to current",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            }
                                         },
                                         "view": "integer?"
                                     },
@@ -2971,23 +2921,25 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-16'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-32'"
-                                                },
-                                                {
-                                                    "kind": "stringliteral",
-                                                    "value": "'utf-8'"
-                                                }
-                                            ]
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-16'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-32'"
+                                                    },
+                                                    {
+                                                        "kind": "stringliteral",
+                                                        "value": "'utf-8'"
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "('utf-16'|'utf-32'|'utf-8')?"
                                     },
@@ -3001,7 +2953,6 @@
                                 {
                                     "documentation": "See |setqflist()| for the format",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -3040,13 +2991,11 @@
                 {
                     "documentation": " Removes empty lines from the beginning and end.\n\n@*param* `lines` — list of lines to trim\n\n@*return* `trimmed` — list of lines",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "list of lines to trim",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -3063,7 +3012,6 @@
                                 {
                                     "documentation": "list of lines",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "table"
@@ -3100,13 +3048,11 @@
                 {
                     "documentation": " Accepts markdown lines and tries to reduce them to a filetype if they\n comprise just a single code block.\n\n CAUTION: Modifies the input in-place!\n\n@*param* `lines` — list of lines\n\n@*return* `filetype` — or \"markdown\" if it was unchanged.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "list of lines",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -3126,7 +3072,6 @@
                                 {
                                     "documentation": "or \"markdown\" if it was unchanged.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"

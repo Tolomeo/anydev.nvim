@@ -4,7 +4,6 @@
         {
             "documentation": "",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.HandlerContext"
@@ -34,10 +33,12 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.ResponseError"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.ResponseError"
+                    }
                 },
                 "view": "(lsp.ResponseError)?"
             },
@@ -64,22 +65,24 @@
         {
             "documentation": "",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "union",
-                        "types": [
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.CodeAction"
-                            },
-                            {
-                                "kind": "typereference",
-                                "value": "lsp.Command"
-                            }
-                        ]
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "union",
+                            "types": [
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.CodeAction"
+                                },
+                                {
+                                    "kind": "typereference",
+                                    "value": "lsp.Command"
+                                }
+                            ]
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "(lsp.CodeAction|lsp.Command)[]?"
             },

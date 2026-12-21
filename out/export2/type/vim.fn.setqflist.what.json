@@ -4,10 +4,12 @@
         {
             "documentation": "\n quickfix list context. See |quickfix-context|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "table"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "table"
+                    }
                 },
                 "view": "table?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": "\n errorformat to use when parsing text from\n \"lines\". If this is not present, then the\n 'errorformat' option value is used.\n See |quickfix-parse|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -64,10 +68,12 @@
         {
             "documentation": "\n quickfix list identifier |quickfix-ID|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -94,10 +100,12 @@
         {
             "documentation": " index of the current entry in the quickfix\n list specified by \"id\" or \"nr\". If set to '$',\n then the last entry in the list is set as the\n current entry. See |quickfix-index|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -124,13 +132,15 @@
         {
             "documentation": "\n list of quickfix entries. Same as the {list}\n argument.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "vim.quickfix.entry"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "vim.quickfix.entry"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "vim.quickfix.entry[]?"
             },
@@ -157,13 +167,15 @@
         {
             "documentation": "\n use 'errorformat' to parse a list of lines and\n add the resulting entries to the quickfix list\n {nr} or {id}. Only a |List| value is supported.\n See |quickfix-parse|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "builtin",
-                        "value": "string"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "builtin",
+                            "value": "string"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "string[]?"
             },
@@ -190,19 +202,21 @@
         {
             "documentation": "\n list number in the quickfix stack; zero\n means the current quickfix list and \"$\" means\n the last quickfix list.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "integer"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'$'"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "integer"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'$'"
+                            }
+                        ]
+                    }
                 },
                 "view": "(integer|'$')?"
             },
@@ -229,19 +243,21 @@
         {
             "documentation": "\n function to get the text to display in the\n quickfix window. The value can be the name of\n a function or a funcref or a lambda. Refer\n to |quickfix-window-function| for an explanation\n of how to write the function and an example.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        },
-                        {
-                            "kind": "builtin",
-                            "value": "function"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "builtin",
+                                "value": "function"
+                            }
+                        ]
+                    }
                 },
                 "view": "(string|function)?"
             },
@@ -268,10 +284,12 @@
         {
             "documentation": "\n quickfix list title text. See |quickfix-title|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },

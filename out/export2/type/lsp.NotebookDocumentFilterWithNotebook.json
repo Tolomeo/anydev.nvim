@@ -4,13 +4,15 @@
         {
             "documentation": "\nThe cells of the matching notebook to be synced.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.NotebookCellLanguage"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.NotebookCellLanguage"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.NotebookCellLanguage[]?"
             },
@@ -37,7 +39,6 @@
         {
             "documentation": "\nThe notebook to be synced If a string\nvalue is provided it matches against the\nnotebook type. '*' matches every notebook.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "union",
                     "types": [

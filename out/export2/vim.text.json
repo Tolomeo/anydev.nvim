@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Run diff on strings {a} and {b}. Any indices returned by this function,\n either directly or via callback arguments, are 1-based.\n\n Examples:\n\n ```lua\n vim.text.diff('a\\n', 'b\\nc\\n')\n -- =>\n -- @@ -1 +1,2 @@\n -- -a\n -- +b\n -- +c\n\n vim.text.diff('a\\n', 'b\\nc\\n', {result_type = 'indices'})\n -- =>\n -- {\n --   {1, 1, 1, 2}\n -- }\n ```\n\n@*param* `a` — First string to compare\n\n@*param* `b` — Second string to compare\n\n@*return* — See {opts.result_type}. `nil` if {opts.on_hunk} is given.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "unknown"
@@ -30,25 +27,27 @@
                                 {
                                     "documentation": "See {opts.result_type}. `nil` if {opts.on_hunk} is given.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "builtin",
-                                                    "value": "string"
-                                                },
-                                                {
-                                                    "items": {
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "union",
+                                                "types": [
+                                                    {
+                                                        "kind": "builtin",
+                                                        "value": "string"
+                                                    },
+                                                    {
                                                         "items": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                                            "items": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "kind": "array"
                                                         },
                                                         "kind": "array"
-                                                    },
-                                                    "kind": "array"
-                                                }
-                                            ]
+                                                    }
+                                                ]
+                                            }
                                         },
                                         "view": "(string|integer[][])?"
                                     },
@@ -81,13 +80,11 @@
                 {
                     "documentation": " Hex decode a string.\n\n@*param* `enc` — String to decode\n\n@*return* — : Decoded string\n\n@*return* — : Error message, if any",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "String to decode",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -104,10 +101,12 @@
                                 {
                                     "documentation": ": Decoded string",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -116,10 +115,12 @@
                                 {
                                     "documentation": ": Error message, if any",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -152,13 +153,11 @@
                 {
                     "documentation": " Hex encode a string.\n\n@*param* `str` — String to encode\n\n@*return* — : Hex encoded string",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "String to encode",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -175,7 +174,6 @@
                                 {
                                     "documentation": ": Hex encoded string",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -211,13 +209,11 @@
                 {
                     "documentation": " Sets the indent (i.e. the common leading whitespace) of non-empty lines in `text` to `size`\n spaces/tabs.\n\n Indent is calculated by number of consecutive indent chars.\n - The first indented, non-empty line decides the indent char (space/tab):\n   - `SPC SPC TAB …` = two-space indent.\n   - `TAB SPC …` = one-tab indent.\n - Set `opts.expandtab` to treat tabs as spaces.\n\n To \"dedent\" (remove the common indent), pass `size=0`:\n ```lua\n vim.print(vim.text.indent(0, ' a\\n  b\\n'))\n ```\n\n To adjust relative-to an existing indent, call indent() twice:\n ```lua\n local indented, old_indent = vim.text.indent(0, ' a\\n b\\n')\n indented = vim.text.indent(old_indent + 2, indented)\n vim.print(indented)\n ```\n\n To ignore the final, blank line when calculating the indent, use gsub() before calling indent():\n ```lua\n local text = '  a\\n  b\\n '\n vim.print(vim.text.indent(0, (text:gsub('\\n[\\t ]+\\n?$', '\\n'))))\n ```\n\n@*param* `size` — Number of spaces.\n\n@*param* `text` — Text to indent.\n\n@*return* — Indented text.\n\n@*return* — Indent size _before_ modification.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Number of spaces.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -229,7 +225,6 @@
                                 {
                                     "documentation": "Text to indent.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -241,24 +236,28 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "fields": [
-                                                {
-                                                    "documentation": "",
-                                                    "infer": {
-                                                        "optional": true,
-                                                        "type": {
-                                                            "kind": "builtin",
-                                                            "value": "integer"
+                                            "kind": "optional",
+                                            "type": {
+                                                "fields": [
+                                                    {
+                                                        "documentation": "",
+                                                        "infer": {
+                                                            "type": {
+                                                                "kind": "optional",
+                                                                "type": {
+                                                                    "kind": "builtin",
+                                                                    "value": "integer"
+                                                                }
+                                                            },
+                                                            "view": "integer?"
                                                         },
-                                                        "view": "integer?"
-                                                    },
-                                                    "kind": "property",
-                                                    "name": "expandtab"
-                                                }
-                                            ],
-                                            "kind": "table"
+                                                        "kind": "property",
+                                                        "name": "expandtab"
+                                                    }
+                                                ],
+                                                "kind": "table"
+                                            }
                                         },
                                         "view": "{ expandtab: integer }?"
                                     },
@@ -272,7 +271,6 @@
                                 {
                                     "documentation": "Indented text.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -284,7 +282,6 @@
                                 {
                                     "documentation": "Indent size _before_ modification.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"

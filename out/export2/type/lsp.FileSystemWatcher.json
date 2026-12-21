@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe glob pattern to watch. See {@link GlobPattern glob pattern} for more detail.\n",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.GlobPattern"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nThe kind of events of interest. If omitted it defaults\nto WatchKind.Create | WatchKind.Change | WatchKind.Delete\nwhich is 7.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.WatchKind"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.WatchKind"
+                    }
                 },
                 "view": "(lsp.WatchKind)?"
             },

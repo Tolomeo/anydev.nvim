@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Highlight the yanked text during a |TextYankPost| event.\n\n Add the following to your `init.vim`:\n\n ```vim\n autocmd TextYankPost * silent! lua vim.hl.on_yank {higroup='Visual', timeout=300}\n ```\n\n@*param* `opts` — Optional parameters\n\n              - event     event structure (default vim.v.event)\n              - higroup   highlight group for yanked region (default \"IncSearch\")\n              - on_macro  highlight when executing macro (default false)\n              - on_visual highlight when yanking visual selection (default true)\n              - priority  integer priority (default |vim.hl.priorities|`.user`)\n              - timeout   time in ms before highlight is cleared (default 150)",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Optional parameters",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -62,13 +59,11 @@
                 {
                     "documentation": " Apply highlight group to range of text.\n\n@*param* `buf` — Buffer number to apply highlighting to\n\n@*param* `ns` — Namespace to add highlight to\n\n@*param* `higroup` — Highlight group to use for highlighting\n\n@*param* `start` — Start of region as a (line, column) tuple or string accepted by |getpos()|\n\n@*param* `finish` — End of region as a (line, column) tuple or string accepted by |getpos()|\n\n@*return* `range_timer` — A timer which manages how much time the\n\n highlight has left\n\n@*return* `range_clear` — A function which allows clearing the highlight manually.\n\n nil is returned if timeout is not specified",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer number to apply highlighting to",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -80,7 +75,6 @@
                                 {
                                     "documentation": "Namespace to add highlight to",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -92,7 +86,6 @@
                                 {
                                     "documentation": "Highlight group to use for highlighting",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -104,7 +97,6 @@
                                 {
                                     "documentation": "Start of region as a (line, column) tuple or string accepted by |getpos()|",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -117,7 +109,6 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
-                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -130,7 +121,6 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
-                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -152,7 +142,6 @@
                                 {
                                     "documentation": "End of region as a (line, column) tuple or string accepted by |getpos()|",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -165,7 +154,6 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
-                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -178,7 +166,6 @@
                                                         {
                                                             "documentation": "",
                                                             "infer": {
-                                                                "optional": false,
                                                                 "type": {
                                                                     "kind": "builtin",
                                                                     "value": "integer"
@@ -200,10 +187,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.hl.range.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.hl.range.Opts"
+                                            }
                                         },
                                         "view": "(vim.hl.range.Opts)?"
                                     },
@@ -217,10 +206,12 @@
                                 {
                                     "documentation": "A timer which manages how much time the",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "uv.uv_timer_t"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "uv.uv_timer_t"
+                                            }
                                         },
                                         "view": "(uv.uv_timer_t)?"
                                     },
@@ -229,12 +220,14 @@
                                 {
                                     "documentation": "A function which allows clearing the highlight manually.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "arguments": [],
-                                            "generics": [],
-                                            "kind": "function",
-                                            "returns": []
+                                            "kind": "optional",
+                                            "type": {
+                                                "arguments": [],
+                                                "generics": [],
+                                                "kind": "function",
+                                                "returns": []
+                                            }
                                         },
                                         "view": "fun()?"
                                     },

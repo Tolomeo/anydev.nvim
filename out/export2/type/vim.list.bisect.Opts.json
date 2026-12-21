@@ -4,19 +4,21 @@
         {
             "documentation": "\n Specifies the search variant.\n   - \"lower\": returns the first position\n     where inserting {val} keeps the list sorted.\n   - \"upper\": returns the last position\n     where inserting {val} keeps the list sorted..\n (default: `'lower'`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "stringliteral",
-                            "value": "'lower'"
-                        },
-                        {
-                            "kind": "stringliteral",
-                            "value": "'upper'"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "stringliteral",
+                                "value": "'lower'"
+                            },
+                            {
+                                "kind": "stringliteral",
+                                "value": "'upper'"
+                            }
+                        ]
+                    }
                 },
                 "view": "('lower'|'upper')?"
             },
@@ -43,10 +45,12 @@
         {
             "documentation": "\n End index of the list, exclusive.\n (default: `#t + 1`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },
@@ -73,36 +77,36 @@
         {
             "documentation": "\n Optional, compare the return value instead of the {val} itself if provided.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "any"
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "any"
+                                    },
+                                    "view": "any"
                                 },
-                                "view": "any"
-                            },
-                            "name": "val"
-                        }
-                    ],
-                    "generics": [],
-                    "kind": "function",
-                    "returns": [
-                        {
-                            "infer": {
-                                "optional": false,
-                                "type": {
-                                    "kind": "builtin",
-                                    "value": "any"
+                                "name": "val"
+                            }
+                        ],
+                        "generics": [],
+                        "kind": "function",
+                        "returns": [
+                            {
+                                "infer": {
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "any"
+                                    },
+                                    "view": "any"
                                 },
-                                "view": "any"
-                            },
-                            "name": ""
-                        }
-                    ]
+                                "name": ""
+                            }
+                        ]
+                    }
                 },
                 "view": "(fun(val: any):any)?"
             },
@@ -129,10 +133,12 @@
         {
             "documentation": "\n Start index of the list.\n (default: `1`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "integer"
+                    }
                 },
                 "view": "integer?"
             },

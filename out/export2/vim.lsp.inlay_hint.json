@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Enables or disables inlay hints for the {filter}ed scope.\n\n To \"toggle\", pass the inverse of `is_enabled()`:\n\n ```lua\n vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())\n ```\n\n@*param* `enable` — true/nil to enable, false to disable\n\n @since 12",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "true/nil to enable, false to disable",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -34,10 +31,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.inlay_hint.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.inlay_hint.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.inlay_hint.enable.Filter)?"
                                     },
@@ -74,16 +73,17 @@
                 {
                     "documentation": " Get the list of inlay hints, (optionally) restricted by buffer or range.\n\n Example usage:\n\n ```lua\n local hint = vim.lsp.inlay_hint.get({ bufnr = 0 })[1] -- 0 for current buffer\n\n local client = vim.lsp.get_client_by_id(hint.client_id)\n local resp = client:request_sync('inlayHint/resolve', hint.inlay_hint, 100, 0)\n local resolved_hint = assert(resp and resp.result, resp.err)\n vim.lsp.util.apply_text_edits(resolved_hint.textEdits, 0, client.encoding)\n\n location = resolved_hint.label[1].location\n client:request('textDocument/hover', {\n   textDocument = { uri = location.uri },\n   position = location.range.start,\n })\n ```\n\n @since 12",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.inlay_hint.get.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.inlay_hint.get.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.inlay_hint.get.Filter)?"
                                     },
@@ -97,7 +97,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "typereference",
@@ -136,16 +135,17 @@
                 {
                     "documentation": " Query whether inlay hint is enabled in the {filter}ed scope\n @since 12",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.lsp.inlay_hint.enable.Filter"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.lsp.inlay_hint.enable.Filter"
+                                            }
                                         },
                                         "view": "(vim.lsp.inlay_hint.enable.Filter)?"
                                     },
@@ -159,7 +159,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "boolean"
@@ -195,13 +194,11 @@
                 {
                     "documentation": " |lsp-handler| for the method `textDocument/inlayHint`\n Store hints for a specific buffer and client",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
@@ -213,13 +210,15 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "items": {
-                                                "kind": "typereference",
-                                                "value": "lsp.InlayHint"
-                                            },
-                                            "kind": "array"
+                                            "kind": "optional",
+                                            "type": {
+                                                "items": {
+                                                    "kind": "typereference",
+                                                    "value": "lsp.InlayHint"
+                                                },
+                                                "kind": "array"
+                                            }
                                         },
                                         "view": "lsp.InlayHint[]?"
                                     },
@@ -228,7 +227,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
@@ -268,13 +266,11 @@
                 {
                     "documentation": " |lsp-handler| for the method `workspace/inlayHint/refresh`",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
@@ -286,7 +282,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "any"
@@ -298,7 +293,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "lsp.HandlerContext"
@@ -315,7 +309,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.NIL"

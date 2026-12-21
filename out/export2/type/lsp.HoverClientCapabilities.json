@@ -4,13 +4,15 @@
         {
             "documentation": "\nClient supports the following content formats for the content\nproperty. The order describes the preferred format of the client.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.MarkupKind"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.MarkupKind"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.MarkupKind[]?"
             },
@@ -37,10 +39,12 @@
         {
             "documentation": "\nWhether hover supports dynamic registration.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },

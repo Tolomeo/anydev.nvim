@@ -4,72 +4,74 @@
         {
             "documentation": "\n Options for floating windows. See |vim.diagnostic.Opts.Float|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "union",
-                                            "types": [
-                                                {
-                                                    "kind": "builtin",
-                                                    "value": "integer"
-                                                },
-                                                {
-                                                    "items": {
-                                                        "kind": "builtin",
-                                                        "value": "integer"
-                                                    },
-                                                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "union",
+                                                    "types": [
+                                                        {
+                                                            "kind": "builtin",
+                                                            "value": "integer"
+                                                        },
+                                                        {
+                                                            "items": {
+                                                                "kind": "builtin",
+                                                                "value": "integer"
+                                                            },
+                                                            "kind": "array"
+                                                        }
+                                                    ]
                                                 }
-                                            ]
+                                            },
+                                            "view": "(integer|integer[])?"
                                         },
-                                        "view": "(integer|integer[])?"
+                                        "name": "namespace"
                                     },
-                                    "name": "namespace"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "bufnr"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.diagnostic.Opts.Float"
+                                        "name": "bufnr"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.diagnostic.Opts.Float"
+                                            },
+                                            "view": "vim.diagnostic.Opts.Float"
                                         },
-                                        "view": "vim.diagnostic.Opts.Float"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.diagnostic.Opts.Float"
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.diagnostic.Opts.Float"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(namespace?: integer|integer[], bufnr: integer):vim.diagnostic.Opts.Float|vim.diagnostic.Opts.Float)?"
             },
@@ -96,10 +98,12 @@
         {
             "documentation": "\n Default values for |vim.diagnostic.jump()|. See |vim.diagnostic.Opts.Jump|.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.Opts.Jump"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.Opts.Jump"
+                    }
                 },
                 "view": "(vim.diagnostic.Opts.Jump)?"
             },
@@ -126,33 +130,37 @@
         {
             "documentation": "\n Sort diagnostics by severity. This affects the order in which signs,\n virtual text, and highlights are displayed. When true, higher severities are\n displayed before lower severities (e.g. ERROR is displayed before WARN).\n Options:\n   - {reverse}? (boolean) Reverse sort order\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "fields": [
-                                {
-                                    "documentation": "",
-                                    "infer": {
-                                        "optional": true,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "fields": [
+                                    {
+                                        "documentation": "",
+                                        "infer": {
+                                            "type": {
+                                                "kind": "optional",
+                                                "type": {
+                                                    "kind": "builtin",
+                                                    "value": "boolean"
+                                                }
+                                            },
+                                            "view": "boolean?"
                                         },
-                                        "view": "boolean?"
-                                    },
-                                    "kind": "property",
-                                    "name": "reverse"
-                                }
-                            ],
-                            "kind": "table"
-                        }
-                    ]
+                                        "kind": "property",
+                                        "name": "reverse"
+                                    }
+                                ],
+                                "kind": "table"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|{ reverse: boolean })?"
             },
@@ -179,60 +187,59 @@
         {
             "documentation": "\n Use signs for diagnostics |diagnostic-signs|.\n (default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
+                                        "name": "namespace"
                                     },
-                                    "name": "namespace"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "bufnr"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.diagnostic.Opts.Signs"
+                                        "name": "bufnr"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.diagnostic.Opts.Signs"
+                                            },
+                                            "view": "vim.diagnostic.Opts.Signs"
                                         },
-                                        "view": "vim.diagnostic.Opts.Signs"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.diagnostic.Opts.Signs"
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.diagnostic.Opts.Signs"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.Signs|vim.diagnostic.Opts.Signs)?"
             },
@@ -259,10 +266,12 @@
         {
             "documentation": "\n Options for the statusline component.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "vim.diagnostic.Opts.Status"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "vim.diagnostic.Opts.Status"
+                    }
                 },
                 "view": "(vim.diagnostic.Opts.Status)?"
             },
@@ -289,60 +298,59 @@
         {
             "documentation": "\n Used to call attention to a diagnostic (\"underline\" is a misnomer).\n Controls the |hl-DiagnosticUnnecessary| and |hl-DiagnosticDeprecated| highlights.\n (default: `true`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
+                                        "name": "namespace"
                                     },
-                                    "name": "namespace"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "bufnr"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.diagnostic.Opts.Underline"
+                                        "name": "bufnr"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.diagnostic.Opts.Underline"
+                                            },
+                                            "view": "vim.diagnostic.Opts.Underline"
                                         },
-                                        "view": "vim.diagnostic.Opts.Underline"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.diagnostic.Opts.Underline"
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.diagnostic.Opts.Underline"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.Underline|vim.diagnostic.Opts.Underline)?"
             },
@@ -369,10 +377,12 @@
         {
             "documentation": "\n Update diagnostics in Insert mode\n (if `false`, diagnostics are updated on |InsertLeave|)\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -399,60 +409,59 @@
         {
             "documentation": "\n Use virtual lines for diagnostics.\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
+                                        "name": "namespace"
                                     },
-                                    "name": "namespace"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "bufnr"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.diagnostic.Opts.VirtualLines"
+                                        "name": "bufnr"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.diagnostic.Opts.VirtualLines"
+                                            },
+                                            "view": "vim.diagnostic.Opts.VirtualLines"
                                         },
-                                        "view": "vim.diagnostic.Opts.VirtualLines"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.diagnostic.Opts.VirtualLines"
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.diagnostic.Opts.VirtualLines"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.VirtualLines|vim.diagnostic.Opts.VirtualLines)?"
             },
@@ -479,60 +488,59 @@
         {
             "documentation": "\n Use virtual text for diagnostics. If multiple diagnostics are set for a\n namespace, one prefix per diagnostic + the last diagnostic message are\n shown.\n (default: `false`)",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "arguments": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "arguments": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
+                                        "name": "namespace"
                                     },
-                                    "name": "namespace"
-                                },
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "builtin",
-                                            "value": "integer"
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "integer"
+                                            },
+                                            "view": "integer"
                                         },
-                                        "view": "integer"
-                                    },
-                                    "name": "bufnr"
-                                }
-                            ],
-                            "generics": [],
-                            "kind": "function",
-                            "returns": [
-                                {
-                                    "infer": {
-                                        "optional": false,
-                                        "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.diagnostic.Opts.VirtualText"
+                                        "name": "bufnr"
+                                    }
+                                ],
+                                "generics": [],
+                                "kind": "function",
+                                "returns": [
+                                    {
+                                        "infer": {
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.diagnostic.Opts.VirtualText"
+                                            },
+                                            "view": "vim.diagnostic.Opts.VirtualText"
                                         },
-                                        "view": "vim.diagnostic.Opts.VirtualText"
-                                    },
-                                    "name": ""
-                                }
-                            ]
-                        },
-                        {
-                            "kind": "typereference",
-                            "value": "vim.diagnostic.Opts.VirtualText"
-                        }
-                    ]
+                                        "name": ""
+                                    }
+                                ]
+                            },
+                            {
+                                "kind": "typereference",
+                                "value": "vim.diagnostic.Opts.VirtualText"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|fun(namespace: integer, bufnr: integer):vim.diagnostic.Opts.VirtualText|vim.diagnostic.Opts.VirtualText)?"
             },

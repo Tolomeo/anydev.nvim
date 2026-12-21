@@ -4,13 +4,15 @@
         {
             "documentation": " @inlinedoc\n\n Inferred from the current position if not provided.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.Diagnostic"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.Diagnostic"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.Diagnostic[]?"
             },
@@ -37,13 +39,15 @@
         {
             "documentation": "\n `CodeActionKind`s used to filter the code actions. Most servers support values like \"refactor\" or \"quickfix\".",
             "infer": {
-                "optional": true,
                 "type": {
-                    "items": {
-                        "kind": "typereference",
-                        "value": "lsp.CodeActionKind"
-                    },
-                    "kind": "array"
+                    "kind": "optional",
+                    "type": {
+                        "items": {
+                            "kind": "typereference",
+                            "value": "lsp.CodeActionKind"
+                        },
+                        "kind": "array"
+                    }
                 },
                 "view": "lsp.CodeActionKind[]?"
             },
@@ -70,10 +74,12 @@
         {
             "documentation": "\n Why code actions were requested.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.CodeActionTriggerKind"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.CodeActionTriggerKind"
+                    }
                 },
                 "view": "(lsp.CodeActionTriggerKind)?"
             },

@@ -4,13 +4,11 @@
         {
             "documentation": " Matches line at `line_idx` (zero-based) in buffer `buf`. Match is restricted to byte index\n range `start` and `end_` if given, otherwise see |regex:match_str()|. Returned byte indices are\n relative to `start` if given.\n\n@*return* — match start (byte index) relative to `start`, or `nil` if no match\n\n@*return* — match end (byte index) relative to `start`, or `nil` if no match",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.regex"
@@ -22,7 +20,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -34,7 +31,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "integer"
@@ -46,10 +42,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -58,10 +56,12 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -75,10 +75,12 @@
                         {
                             "documentation": "match start (byte index) relative to `start`, or `nil` if no match",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -87,10 +89,12 @@
                         {
                             "documentation": "match end (byte index) relative to `start`, or `nil` if no match",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -124,13 +128,11 @@
         {
             "documentation": " Matches string `str` against this regex. To match the string precisely, surround the regex with\n \"^\" and \"$\". Returns the byte indices for the start and end of the match, or `nil` if there is\n no match. Because any integer is \"truthy\", `regex:match_str()` can be directly used as\n a condition in an if-statement.\n\n@*return* — match start (byte index), or `nil` if no match\n\n@*return* — match end (byte index), or `nil` if no match",
             "infer": {
-                "optional": false,
                 "type": {
                     "arguments": [
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "typereference",
                                     "value": "vim.regex"
@@ -142,7 +144,6 @@
                         {
                             "documentation": "",
                             "infer": {
-                                "optional": false,
                                 "type": {
                                     "kind": "builtin",
                                     "value": "string"
@@ -159,10 +160,12 @@
                         {
                             "documentation": "match start (byte index), or `nil` if no match",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },
@@ -171,10 +174,12 @@
                         {
                             "documentation": "match end (byte index), or `nil` if no match",
                             "infer": {
-                                "optional": true,
                                 "type": {
-                                    "kind": "builtin",
-                                    "value": "integer"
+                                    "kind": "optional",
+                                    "type": {
+                                        "kind": "builtin",
+                                        "value": "integer"
+                                    }
                                 },
                                 "view": "integer?"
                             },

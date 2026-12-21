@@ -4,7 +4,6 @@
         {
             "documentation": "\nThe identifier of the moniker. The value is opaque in LSIF however\nschema owners are allowed to define the structure if they want.",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -34,10 +33,12 @@
         {
             "documentation": "\nThe moniker kind if known.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "typereference",
-                    "value": "lsp.MonikerKind"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "typereference",
+                        "value": "lsp.MonikerKind"
+                    }
                 },
                 "view": "(lsp.MonikerKind)?"
             },
@@ -64,7 +65,6 @@
         {
             "documentation": "\nThe scheme of the moniker. For example tsc or .Net",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -94,7 +94,6 @@
         {
             "documentation": "\nThe scope in which the moniker is unique",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.UniquenessLevel"

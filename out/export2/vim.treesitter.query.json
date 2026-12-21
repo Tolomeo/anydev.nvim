@@ -1,19 +1,16 @@
 {
     "documentation": "",
     "infer": {
-        "optional": false,
         "type": {
             "fields": [
                 {
                     "documentation": " Adds a new directive to be used in queries\n\n Handlers can set match level data by setting directly on the\n metadata object `metadata.key = value`. Additionally, handlers\n can set node level data by using the capture id on the\n metadata table `metadata[capture_id].key = value`\n\n@*param* `name` — Name of the directive, without leading #\n\n@*param* `handler` — \n\n   - match: A table mapping capture IDs to a list of captured nodes\n   - pattern: the index of the matching pattern in the query file\n   - predicate: list of strings containing the full directive being called, e.g.\n     `(node (#set! conceal \"-\"))` would get the predicate `{ \"#set!\", \"conceal\", \"-\" }`",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Name of the directive, without leading #",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -25,12 +22,10 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "arguments": [
                                                                 {
@@ -57,7 +52,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -68,7 +62,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "union",
                                                             "types": [
@@ -88,7 +81,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "items": {
                                                                 "kind": "builtin",
@@ -102,7 +94,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "vim.treesitter.query.TSMetadata"
@@ -123,7 +114,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.treesitter.query.add_predicate.Opts"
@@ -163,13 +153,11 @@
                 {
                     "documentation": " Adds a new predicate to be used in queries\n\n@*param* `name` — Name of the predicate, without leading #\n\n@*param* `handler` — \n\n   - see |vim.treesitter.query.add_directive()| for argument meanings",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Name of the predicate, without leading #",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -181,12 +169,10 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "arguments": [
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "arguments": [
                                                                 {
@@ -213,7 +199,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "builtin",
                                                             "value": "integer"
@@ -224,7 +209,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "union",
                                                             "types": [
@@ -244,7 +228,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "items": {
                                                                 "kind": "builtin",
@@ -258,7 +241,6 @@
                                                 },
                                                 {
                                                     "infer": {
-                                                        "optional": false,
                                                         "type": {
                                                             "kind": "typereference",
                                                             "value": "vim.treesitter.query.TSMetadata"
@@ -273,10 +255,12 @@
                                             "returns": [
                                                 {
                                                     "infer": {
-                                                        "optional": true,
                                                         "type": {
-                                                            "kind": "builtin",
-                                                            "value": "boolean"
+                                                            "kind": "optional",
+                                                            "type": {
+                                                                "kind": "builtin",
+                                                                "value": "boolean"
+                                                            }
                                                         },
                                                         "view": "boolean?"
                                                     },
@@ -291,10 +275,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.treesitter.query.add_predicate.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.treesitter.query.add_predicate.Opts"
+                                            }
                                         },
                                         "view": "(vim.treesitter.query.add_predicate.Opts)?"
                                     },
@@ -331,16 +317,17 @@
                 {
                     "documentation": " Opens a live editor to query the buffer you started from.\n\n Can also be shown with the [:EditQuery](file:///usr/local/share/nvim/runtime/lua/vim/treesitter) command. `:EditQuery <tab>` completes available\n parsers.\n\n If you move the cursor to a capture name (\"@foo\"), text matching the capture is highlighted\n with |hl-DiagnosticVirtualTextHint| in the source buffer. The query editor is a scratch buffer,\n use `:write` to save it. You can find example queries at `$VIMRUNTIME/queries/`.\n\n@*param* `lang` — language to open the query editor for. If omitted, inferred from the current buffer's filetype.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "language to open the query editor for. If omitted, inferred from the current buffer's filetype.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "string"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "string"
+                                            }
                                         },
                                         "view": "string?"
                                     },
@@ -377,13 +364,11 @@
                 {
                     "documentation": " Returns the runtime query {query_name} for {lang}.\n\n",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Language to use for the query",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -395,7 +380,6 @@
                                 {
                                     "documentation": "Name of the query (e.g. \"highlights\")",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -412,10 +396,12 @@
                                 {
                                     "documentation": ": Parsed query. `nil` if no query files are found.",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.treesitter.Query"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.treesitter.Query"
+                                            }
                                         },
                                         "view": "(vim.treesitter.Query)?"
                                     },
@@ -448,13 +434,11 @@
                 {
                     "documentation": " Gets the list of files used to make up a query\n\n@*param* `lang` — Language to get query for\n\n@*param* `query_name` — Name of the query to load (e.g., \"highlights\")\n\n@*param* `is_included` — Internal parameter, most of the time left as `nil`\n\n@*return* `query_files` — List of files to load for given query and language",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Language to get query for",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -466,7 +450,6 @@
                                 {
                                     "documentation": "Name of the query to load (e.g., \"highlights\")",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -478,10 +461,12 @@
                                 {
                                     "documentation": "Internal parameter, most of the time left as `nil`",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "builtin",
-                                            "value": "boolean"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "builtin",
+                                                "value": "boolean"
+                                            }
                                         },
                                         "view": "boolean?"
                                     },
@@ -495,7 +480,6 @@
                                 {
                                     "documentation": "List of files to load for given query and language",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -534,13 +518,11 @@
                 {
                     "documentation": " Lint treesitter queries using installed parser, or clear lint errors.\n\n Use |treesitter-parsers| in runtimepath to check the query file in {buf} for errors:\n\n   - verify that used nodes are valid identifiers in the grammar.\n   - verify that predicates and directives are valid.\n   - verify that top-level s-expressions are valid.\n\n The found diagnostics are reported using |diagnostic-api|.\n By default, the parser used for verification is determined by the containing folder\n of the query file, e.g., if the path ends in `/lua/highlights.scm`, the parser for the\n `lua` language will be used.\n\n@*param* `buf` — Buffer handle",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Buffer handle",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "integer"
@@ -552,10 +534,12 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": true,
                                         "type": {
-                                            "kind": "typereference",
-                                            "value": "vim.treesitter.query.lint.Opts"
+                                            "kind": "optional",
+                                            "type": {
+                                                "kind": "typereference",
+                                                "value": "vim.treesitter.query.lint.Opts"
+                                            }
                                         },
                                         "view": "(vim.treesitter.query.lint.Opts)?"
                                     },
@@ -592,7 +576,6 @@
                 {
                     "documentation": " Lists the currently available directives to use in queries.\n\n@*return* — : Supported directives.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -602,7 +585,6 @@
                                 {
                                     "documentation": ": Supported directives.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -641,7 +623,6 @@
                 {
                     "documentation": " Lists the currently available predicates to use in queries.\n\n@*return* — : Supported predicates.",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [],
                             "generics": [],
@@ -651,7 +632,6 @@
                                 {
                                     "documentation": ": Supported predicates.",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "items": {
                                                 "kind": "builtin",
@@ -690,13 +670,11 @@
                 {
                     "documentation": " Omnifunc for completing node names and predicates in treesitter queries.\n\n Use via\n\n ```lua\n vim.bo.omnifunc = 'v:lua.vim.treesitter.query.omnifunc'\n ```\n\n\n```lua\nfindstart:\n    | 0\n    | 1\n```",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -717,7 +695,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -734,7 +711,6 @@
                                 {
                                     "documentation": "",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "union",
                                             "types": [
@@ -779,13 +755,11 @@
                 {
                     "documentation": " Parses a {query} string and returns a `Query` object (|lua-treesitter-query|), which can be used\n to search the tree for the query patterns (via |Query:iter_captures()|, |Query:iter_matches()|),\n or inspect/modify the query via these fields:\n   - `captures`: a list of unique capture names defined in the query (alias: `info.captures`).\n   - `info.patterns`: information about predicates.\n   - `query`: the underlying |TSQuery| which can be used to disable patterns or captures.\n\n Example:\n ```lua\n local query = vim.treesitter.query.parse('vimdoc', [[\n   ; query\n   ((h1) @str\n     (#trim! @str 1 1 1 1))\n ]])\n local tree = vim.treesitter.get_parser():parse()[1]\n for id, node, metadata in query:iter_captures(tree:root(), 0) do\n    -- Print the node name and source text.\n    vim.print({node:type(), vim.treesitter.get_node_text(node, vim.api.nvim_get_current_buf())})\n end\n ```\n\n\n",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Language to use for the query",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -797,7 +771,6 @@
                                 {
                                     "documentation": "Query text, in s-expr syntax",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -814,7 +787,6 @@
                                 {
                                     "documentation": ": Parsed query",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "typereference",
                                             "value": "vim.treesitter.Query"
@@ -850,13 +822,11 @@
                 {
                     "documentation": " Sets the runtime query named {query_name} for {lang}\n\n This allows users to override or extend any runtime files and/or configuration\n set by plugins.\n\n For example, you could enable spellchecking of `C` identifiers with the\n following code:\n ```lua\n vim.treesitter.query.set(\n   'c',\n   'highlights',\n   [[;inherits c\n   (identifier) @spell]]\n )\n ```\n\n@*param* `lang` — Language to use for the query\n\n@*param* `query_name` — Name of the query (e.g., \"highlights\")\n\n@*param* `text` — Query text (unparsed).",
                     "infer": {
-                        "optional": false,
                         "type": {
                             "arguments": [
                                 {
                                     "documentation": "Language to use for the query",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -868,7 +838,6 @@
                                 {
                                     "documentation": "Name of the query (e.g., \"highlights\")",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"
@@ -880,7 +849,6 @@
                                 {
                                     "documentation": "Query text (unparsed).",
                                     "infer": {
-                                        "optional": false,
                                         "type": {
                                             "kind": "builtin",
                                             "value": "string"

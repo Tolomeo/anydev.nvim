@@ -4,10 +4,12 @@
         {
             "documentation": "Working directory for the LSP server process",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -34,10 +36,12 @@
         {
             "documentation": "Detach the LSP server process from the current process",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "boolean"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "boolean"
+                    }
                 },
                 "view": "boolean?"
             },
@@ -64,23 +68,25 @@
         {
             "documentation": "Additional environment variables for LSP server process. See |vim.system()|",
             "infer": {
-                "optional": true,
                 "type": {
-                    "arguments": [
-                        {
+                    "kind": "optional",
+                    "type": {
+                        "arguments": [
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            },
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            }
+                        ],
+                        "base": {
                             "kind": "builtin",
-                            "value": "string"
+                            "value": "table"
                         },
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        }
-                    ],
-                    "base": {
-                        "kind": "builtin",
-                        "value": "table"
-                    },
-                    "kind": "typegenericreference"
+                        "kind": "typegenericreference"
+                    }
                 },
                 "view": "table<string, string>?"
             },

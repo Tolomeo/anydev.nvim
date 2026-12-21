@@ -4,7 +4,6 @@
         {
             "documentation": "Resolved HEX color",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "string"
@@ -34,10 +33,12 @@
         {
             "documentation": "Highlight group name. Won't be present if the style is a custom function.",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "builtin",
-                    "value": "string"
+                    "kind": "optional",
+                    "type": {
+                        "kind": "builtin",
+                        "value": "string"
+                    }
                 },
                 "view": "string?"
             },
@@ -64,7 +65,6 @@
         {
             "documentation": "Unprocessed LSP color information",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "lsp.ColorInformation"
@@ -94,7 +94,6 @@
         {
             "documentation": "Range of the highlight",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.Range"

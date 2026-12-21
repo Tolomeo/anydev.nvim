@@ -4,7 +4,6 @@
         {
             "documentation": "Argument value",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "builtin",
                     "value": "any"
@@ -34,7 +33,6 @@
         {
             "documentation": "Argument validator",
             "infer": {
-                "optional": false,
                 "type": {
                     "kind": "typereference",
                     "value": "vim.validate.Validator"
@@ -64,19 +62,21 @@
         {
             "documentation": "Optional flag or error message",
             "infer": {
-                "optional": true,
                 "type": {
-                    "kind": "union",
-                    "types": [
-                        {
-                            "kind": "builtin",
-                            "value": "boolean"
-                        },
-                        {
-                            "kind": "builtin",
-                            "value": "string"
-                        }
-                    ]
+                    "kind": "optional",
+                    "type": {
+                        "kind": "union",
+                        "types": [
+                            {
+                                "kind": "builtin",
+                                "value": "boolean"
+                            },
+                            {
+                                "kind": "builtin",
+                                "value": "string"
+                            }
+                        ]
+                    }
                 },
                 "view": "(boolean|string)?"
             },
