@@ -190,15 +190,33 @@ export.typeMetaObject = function(source, meta)
 end
 
 local builtin = {
-	["nil"] = { kind = "builtin", value = "nil" },
-	unknown = { kind = "builtin", value = "unknown" },
-	any = { kind = "builtin", value = "any" },
-	boolean = { kind = "builtin", value = "boolean" },
-	string = { kind = "builtin", value = "string" },
-	number = { kind = "builtin", value = "number" },
-	integer = { kind = "builtin", value = "integer" },
-	table = { kind = "builtin", value = "table" },
-	["function"] = { kind = "builtin", value = "function" },
+	["nil"] = function()
+		return { kind = "builtin", value = "nil" }
+	end,
+	unknown = function()
+		return { kind = "builtin", value = "unknown" }
+	end,
+	any = function()
+		return { kind = "builtin", value = "any" }
+	end,
+	boolean = function()
+		return { kind = "builtin", value = "boolean" }
+	end,
+	string = function()
+		return { kind = "builtin", value = "string" }
+	end,
+	number = function()
+		return { kind = "builtin", value = "number" }
+	end,
+	integer = function()
+		return { kind = "builtin", value = "integer" }
+	end,
+	table = function()
+		return { kind = "builtin", value = "table" }
+	end,
+	["function"] = function()
+		return { kind = "builtin", value = "function" }
+	end,
 }
 
 local function optional(type)
@@ -211,33 +229,21 @@ end
 local function union(types)
 	return {
 		kind = "union",
-		types = types
+		types = types,
 	}
 end
 
-export.makeTypeObject["nil"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["nil"] = builtin["nil"]
 
-export.makeTypeObject["any"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["any"] = builtin.any
 
-export.makeTypeObject["boolean"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["boolean"] = builtin.boolean
 
-export.makeTypeObject["string"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["string"] = builtin.string
 
-export.makeTypeObject["number"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["number"] = builtin.number
 
-export.makeTypeObject["integer"] = function(source)
-	return util.deepCopy(builtin[source.type])
-end
+export.makeTypeObject["integer"] = builtin.integer
 
 export.makeTypeObject["global"] = function(source)
 	if source.cate ~= "type" then
@@ -245,7 +251,7 @@ export.makeTypeObject["global"] = function(source)
 	end
 
 	if builtin[source.name] then
-		return util.deepCopy(builtin[source.name])
+		return builtin[source.name]()
 	else
 		return {
 			kind = "typereference",
@@ -312,7 +318,7 @@ export.makeTypeObject["table"] = function(source, uri)
 		return ("%s[]"):format(node)
 	end ]]
 
-	return util.deepCopy(builtin["table"])
+	return builtin.table()
 end
 
 export.makeTypeObject["function"] = function(source, uri)
@@ -356,7 +362,7 @@ export.makeTypeObject["function"] = function(source, uri)
 			or ""
 
 		local argType = export.inferObject({ arg }, function(_, _, view)
-			return view == "table" and util.deepCopy(builtin["table"]) or nil
+			return view == "table" and builtin.table() or nil
 		end)
 
 		table.insert(arguments, { name = name, documentation = documentation, infer = argType })
@@ -373,7 +379,7 @@ export.makeTypeObject["function"] = function(source, uri)
 		local name = ret.name or ""
 		local documentation = ret.comment and getDesc(ret.comment) or ""
 		local retType = export.inferObject({ ret }, function(_, _, view)
-			return (view == "table" and not ret.comment) and util.deepCopy(builtin["table"]) or nil
+			return (view == "table" and not ret.comment) and builtin.table() or nil
 		end)
 
 		table.insert(returns, { name = name, documentation = documentation, infer = retType })
@@ -428,7 +434,7 @@ export.makeTypeObject["doc.type.name"] = function(source, uri)
 	local value = source[1]
 
 	if builtin[value] then
-		return util.deepCopy(builtin[value])
+		return builtin[value]()
 	else
 		return {
 			kind = "typereference",
@@ -565,7 +571,7 @@ export.makeTypeObject["doc.type.function"] = function(source, uri)
 	for _, arg in ipairs(source.args) do
 		local name = arg.name[1]
 		--[[ local argType, argInfer = export.inferObject({ arg }, function(_, _, view)
-			return view == "table" and util.deepCopy(builtins["table"]) or nil
+			return view == "table" and builtin.table() or nil
 		end) ]]
 		local argType = export.inferObject({ arg })
 
@@ -577,7 +583,7 @@ export.makeTypeObject["doc.type.function"] = function(source, uri)
 	for _, ret in ipairs(source.returns) do
 		local name = ret.name and ret.name[1] or ""
 		--[[ local retType = export.inferObject({ ret }, function(_, _, view)
-			return view == "table" and util.deepCopy(builtins["table"]) or nil
+			return view == "table" and builtins.table() or nil
 		end) ]]
 		local retType = export.inferObject({ ret })
 
@@ -609,7 +615,7 @@ function export.inferObject(sources, resolveType)
 		local isOptional = infer.node:isOptional()
 
 		if view == "any" then
-			local any = util.deepCopy(builtin["any"])
+			local any = builtin.any()
 			local type = isOptional and optional(any) or any
 			return { view = view, type = type }, infer, source
 		end
@@ -645,7 +651,7 @@ function export.inferObject(sources, resolveType)
 				local fields = export.fieldsObject(source)
 
 				if #fields == 0 then
-					table.insert(types, util.deepCopy(builtin["table"]))
+					table.insert(types, builtin.table())
 					goto continue
 				end
 
@@ -673,7 +679,7 @@ function export.inferObject(sources, resolveType)
 		end
 	end
 
-	local type = util.deepCopy(builtin["unknown"])
+	local type = builtin.unknown()
 	return { view = "unknown", type = type }, nil, nil
 end
 
@@ -1108,7 +1114,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 		doc.meta = export.typeMetaObject(source)
 		doc.infer = {
 			view = "any",
-			type = util.deepCopy(builtin["any"]),
+			type = builtin.any(),
 		}
 		doc.generics = {}
 
