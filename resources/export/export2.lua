@@ -278,10 +278,15 @@ export.makeTypeObject["table"] = function(source, uri)
 				--
 				local fields = {}
 				for _, field in ipairs(vm.getFields(source)) do
+					local fieldDocumentation = export.documentationOf(field)
+
 					if field.type == "tablefield" then
 						local kind = "property"
 						local name = field.field[1]
-						table.insert(fields, { kind = kind, name = name, meta = meta, infer = infer })
+						table.insert(
+							fields,
+							{ kind = kind, documentation = fieldDocumentation, name = name, meta = meta, infer = infer }
+						)
 						goto continue
 					end
 
@@ -293,7 +298,10 @@ export.makeTypeObject["table"] = function(source, uri)
 							kind = "index"
 						end
 						local name = field.index[1]
-						table.insert(fields, { kind = kind, name = name, meta = meta, infer = infer })
+						table.insert(
+							fields,
+							{ kind = kind, documentation = fieldDocumentation, name = name, meta = meta, infer = infer }
+						)
 						goto continue
 					end
 
@@ -595,7 +603,7 @@ export.makeTypeObject["doc.type.function"] = function(source, uri)
 		generics = generics,
 		arguments = arguments,
 		returns = returns,
-		overloads = {}
+		overloads = {},
 	}
 end
 
@@ -1126,12 +1134,16 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 	for _, field in ipairs(bindSource or {}) do
 		local fieldType = export.makeTypeObject[field.value.type](field.value)
 		local fieldValue = type(field.value) == "string" and field.value or string.format("%s", field.value[1])
+		local fieldDocumentation = export.documentationOf(field)
 
 		if field.type == "tablefield" then
 			local kind = "property"
 			local name = type(field.field[1]) == "string" and field.field[1] or string.format("%d", field.field[1])
 
-			table.insert(fields, { kind = kind, name = name, type = fieldType, value = fieldValue })
+			table.insert(
+				fields,
+				{ kind = kind, documentation = fieldDocumentation, name = name, type = fieldType, value = fieldValue }
+			)
 			goto continue
 		end
 
@@ -1144,7 +1156,10 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 			end
 			local name = type(field.index[1]) == "string" and field.index[1] or string.format("%d", field.index[1])
 
-			table.insert(fields, { kind = kind, name = name, type = fieldType, value = fieldValue })
+			table.insert(
+				fields,
+				{ kind = kind, documentation = fieldDocumentation, name = name, type = fieldType, value = fieldValue }
+			)
 			goto continue
 		end
 
