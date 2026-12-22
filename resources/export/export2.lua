@@ -595,6 +595,7 @@ export.makeTypeObject["doc.type.function"] = function(source, uri)
 		generics = generics,
 		arguments = arguments,
 		returns = returns,
+		overloads = {}
 	}
 end
 
