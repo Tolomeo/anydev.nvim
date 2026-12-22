@@ -1152,7 +1152,7 @@ export.makeDocObject["doc.enum"] = function(source, origin)
 		::continue::
 	end
 
-	doc.kind = "enum"
+	doc.kind = "enumerator"
 	doc.documentation = export.documentationOf(source)
 	doc.name = enum[1]
 	doc.meta = export.variableMetaObject(source)
@@ -1266,7 +1266,7 @@ export.serializeAndExport = function(docs, outputDir)
 	local typeJsons = {}
 	for i = 1, #docs do
 		local doc = docs[i]
-		if doc.kind == "class" or doc.kind == "alias" or doc.kind == "enum" then
+		if doc.kind == "class" or doc.kind == "alias" or doc.kind == "enumerator" then
 			table.insert(typeJsons, doc)
 		end
 	end
