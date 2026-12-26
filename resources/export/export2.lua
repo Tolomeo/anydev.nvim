@@ -488,6 +488,8 @@ end
 
 export.makeTypeObject["doc.type.table"] = function(source, uri)
 	local fields = {}
+	local meta = { "public" }
+
 	for i, field in ipairs(source.fields) do
 		local name
 		local kind
@@ -510,7 +512,10 @@ export.makeTypeObject["doc.type.table"] = function(source, uri)
 		local documentation = ""
 		local fieldType = export.inferObject({ field })
 
-		table.insert(fields, { kind = kind, name = name, documentation = documentation, infer = fieldType })
+		table.insert(
+			fields,
+			{ kind = kind, name = name, documentation = documentation, meta = meta, infer = fieldType }
+		)
 
 		::continue::
 	end
